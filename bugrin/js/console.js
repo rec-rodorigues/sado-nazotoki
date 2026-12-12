@@ -71,7 +71,7 @@
         else if (r.lock.id === "F2") { print('<span class="c-m">  ★ ホームでバグリンの「充電ケーブル」が見えるようになりました！</span>'); B.say("そ、そのケーブルにはさわらないで！", "aseri", 4000); break; }
         else {
           const sec = r.lock.sec, p = B.progress(sec, st);
-          print('<span class="c-dim">  ' + (sec === 1 ? "ごみ箱" : "？？？") + "が少し見えるようになった…気がする。（" + p.done + "/" + p.total + "）</span>");
+          print('<span class="c-dim">  ' + "隠されていたものが少し見えるようになった…気がする。（" + p.done + "/" + p.total + "）</span>");
           if (p.finalOpen && !p.finalSolved) print('<span class="c-y">  ！ 最後のロックが現れました。問題は「修理手順書」の下に追加されています。</span>');
         }
         B.say.apply(null, pick(SAY.ok));
