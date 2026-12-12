@@ -13,18 +13,24 @@
   };
 
   // ---------- 進み具合 ----------
+  // localStorage が使えない環境（埋め込み表示など）では window.name に退避
   function load() {
     try {
       const v = JSON.parse(localStorage.getItem(KEY));
-      if (v && v.solved) return v;
+      return (v && v.solved) ? v : { solved: {}, introSeen: false, defeated: false };
+    } catch (e) { /* localStorage が使えない → window.name を見る */ }
+    try {
+      const w = JSON.parse(window.name || "null");
+      if (w && w[KEY] && w[KEY].solved) return w[KEY];
     } catch (e) { /* 読めなければ最初から */ }
     return { solved: {}, introSeen: false, defeated: false };
   }
   function save(st) {
-    try { localStorage.setItem(KEY, JSON.stringify(st)); }
-    catch (e) { alert("この端末に保存できませんでした。プライベートモードを切ってください。"); }
+    try { window.name = JSON.stringify({ [KEY]: st }); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* window.name のみ */ }
   }
   function reset() {
+    try { window.name = ""; } catch (e) {}
     try { localStorage.removeItem(KEY); } catch (e) { /* なにもしない */ }
   }
 
@@ -75,7 +81,7 @@
 
   // ---------- 画面 ----------
   const NAV = [
-    ["index.html", "ホーム"], ["katsudo.html", "活動記録"], ["gallery.html", "ギャラリー"], ["manual.html", "修理手順書"]
+    ["index.html", "ホーム"], ["katsudo.html", "活動記録"], ["gallery.html", "ギャラリー"], ["manual.html", '<span class="n">修理手順書</span><span class="h">見ないでいいやつ</span>']
   ];
   function renderChrome() {
     const here = location.pathname.split("/").pop() || "index.html";

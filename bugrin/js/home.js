@@ -50,7 +50,8 @@
   const DRAIN_MS = 10000;     // ケーブルを抜いてから電池が0になるまで
 
   const s = {
-    x: 600, y: 120, tx: 600, ty: 120, speed: 2.2,
+    x: 600, y: 120, tx: 600, ty: 120, speed: 2.6,
+    vx: 0, vy: 0, mode: "move", modeUntil: 0, boost: 1, lastT: 0,
     trashReady: false, cableReady: false,
     plugged: true, plugX: 0, plugY: 0, unpluggedAt: 0, battery: 100,
     weak: false, weakUntil: 0, dragging: null, defeated: false
@@ -85,19 +86,20 @@
   }
   function outletPoint() { return [W() - 24 - 27, H() - 40 - 37]; }
 
-  // ---------- 進み具合の反映（ごみ箱・ケーブルが少しずつ見えてくる） ----------
+  // ---------- 進み具合の反映（ごみ箱・ケーブルは最後のロックまで見えない） ----------
   function refresh(st) {
     st = st || B.load();
     s.defeated = !!st.defeated;
     const p1 = B.progress(1, st), p2 = B.progress(2, st);
     s.trashReady = p1.finalSolved;
     s.cableReady = p2.finalSolved;
-    const o1 = s.trashReady ? 1 : 0.06 + 0.6 * (p1.done / Math.max(1, p1.total));
-    const o2 = s.cableReady ? 1 : 0.06 + 0.6 * (p2.done / Math.max(1, p2.total));
-    trash.style.opacity = o1; trash.classList.toggle("ready", s.trashReady);
-    [outlet, cable, plug].forEach(function (el) { el.style.opacity = o2; el.classList.toggle("ready", s.cableReady); });
-    document.getElementById("trash-gauge").textContent = s.trashReady ? "ごみ箱：使える！" : "ごみ箱 " + p1.done + "/" + p1.total;
-    document.getElementById("cable-gauge").textContent = s.cableReady ? "充電ケーブル：見えた！" : "？？？ " + p2.done + "/" + p2.total;
+    // 最後のロックが外れるまでは完全に見えない（ゲージも名前を出さない）
+    trash.classList.toggle("ready", s.trashReady);
+    [outlet, cable, plug].forEach(function (el) { el.classList.toggle("ready", s.cableReady); });
+    document.getElementById("trash-gauge").textContent = "ごみ箱：使える！";
+    document.getElementById("cable-gauge").textContent = "充電ケーブル：見えた！";
+    document.getElementById("trash-gauge").style.display = s.trashReady ? "" : "none";
+    document.getElementById("cable-gauge").style.display = s.cableReady ? "" : "none";
   }
   document.addEventListener("bugrin:apply", function (e) { refresh(e.detail); });
 
@@ -114,15 +116,22 @@
       }
     }
     if (s.weak && now > s.weakUntil && !s.dragging) recharge();
-    // 移動
-    if (!s.dragging) {
-      const sp = s.weak ? 0.25 : s.speed * (s.plugged ? 1 : 0.35 + 0.65 * s.battery / 100);
-      const dx = s.tx - s.x, dy = s.ty - s.y, d = Math.hypot(dx, dy);
-      if (d < 4) newTarget(); else { s.x += dx / d * Math.min(sp, d); s.y += dy / d * Math.min(sp, d); }
-    }
+    // 移動（加速・減速・ひと休み・ダッシュ・寄り道を混ぜる）
+    const dt = Math.min(3, s.lastT ? (now - s.lastT) / 16.7 : 1); s.lastT = now;
+    if (!s.dragging) move(now, dt);
     s.x = Math.max(0, Math.min(W() - SIZE, s.x));
     s.y = Math.max(0, Math.min(H() - SIZE * 0.7, s.y));
-    boss.style.transform = "translate(" + s.x + "px," + s.y + "px)" + (s.weak ? " rotate(" + Math.sin(now / 300) * 4 + "deg)" : "");
+    const v = Math.hypot(s.vx, s.vy);
+    let look = "";
+    if (s.dragging) look = " rotate(" + Math.sin(now / 60) * 8 + "deg)";
+    else if (s.weak) look = " rotate(" + Math.sin(now / 300) * 4 + "deg) scale(1.04,.92)";
+    else if (s.mode === "pause") { const b = Math.sin(now / 160) * 0.05; look = " scale(" + (1 + b) + "," + (1 - b) + ")"; }
+    else {
+      const k = Math.min(0.18, v * 0.025);  // 速いほど横にのびる
+      const hop = s.mode === "dash" ? 0 : Math.abs(Math.sin(now / 140)) * -10 * Math.min(1, v / 2);
+      look = " translateY(" + hop + "px) rotate(" + Math.max(-14, Math.min(14, s.vx * 3)) + "deg) scale(" + (1 + k) + "," + (1 - k) + ")";
+    }
+    boss.style.transform = "translate(" + s.x + "px," + s.y + "px)" + look;
     bub.style.transform = "translate(" + Math.min(s.x + 40, W() - 260) + "px," + Math.max(0, s.y - 40) + "px)";
     if (now > faceLock && !s.dragging) {
       boss.src = B.face(s.weak ? "guttari2" : (!s.plugged ? (s.battery < 40 ? "guttari1" : "aseri") : "niyari"));
@@ -147,6 +156,33 @@
     requestAnimationFrame(tick);
   }
 
+  function move(now, dt) {
+    const power = s.weak ? 0.12 : (s.plugged ? 1 : 0.35 + 0.65 * s.battery / 100);
+    const dx = s.tx - s.x, dy = s.ty - s.y, d = Math.hypot(dx, dy);
+    if (s.mode === "pause") {
+      s.vx *= Math.pow(0.8, dt); s.vy *= Math.pow(0.8, dt);
+      if (now > s.modeUntil) { s.mode = "move"; newTarget(); }
+    } else if (d < 10) {
+      // 着いたら、ひと休み・ダッシュ・すぐ次へ のどれか
+      const r = Math.random();
+      if (!s.weak && r < 0.45) { s.mode = "pause"; s.modeUntil = now + 400 + Math.random() * 1400; }
+      else if (!s.weak && r < 0.65) { s.mode = "dash"; s.boost = 2.6; newTarget([s.x + SIZE / 2, s.y + SIZE / 2]); }
+      else { s.mode = "move"; s.boost = 0.7 + Math.random() * 0.8; newTarget(); }
+    } else {
+      // 目的地に向かって加速し、近づくとブレーキ
+      const max = s.speed * s.boost * power * Math.min(1, d / 120 + 0.15);
+      // ぐねぐね蛇行しながら、ぐっ・ぐっと緩急をつけて進む
+      const surge = s.mode === "dash" ? 1 : 0.7 + 0.45 * Math.sin(now / 260);
+      const wig = s.mode === "dash" ? 0 : Math.sin(now / 420) * 0.9 * max;
+      const ax = (dx / d * max * surge - dy / d * wig) - s.vx, ay = (dy / d * max * surge + dx / d * wig) - s.vy;
+      const grip = s.mode === "dash" ? 0.12 : 0.05;
+      s.vx += ax * grip * dt; s.vy += ay * grip * dt;
+      // ときどき気まぐれに寄り道
+      if (!s.weak && Math.random() < 0.004 * dt) { newTarget(); s.boost = 0.7 + Math.random() * 0.8; s.mode = "move"; }
+    }
+    s.x += s.vx * dt; s.y += s.vy * dt;
+  }
+
   function recharge() {
     s.weak = false; s.plugged = true; s.battery = 100;
     talk("ふっかーつ！ 充電完了〜 ぷぷっ", "doya", 3000);
@@ -168,7 +204,10 @@
     if (!s.weak && Math.hypot(p[0] - (s.x + SIZE / 2), p[1] - (s.y + SIZE / 2)) < 130 && Date.now() - lastDodge > 600) {
       lastDodge = Date.now();
       newTarget(p);
-      s.x += (s.tx - s.x) * 0.25; s.y += (s.ty - s.y) * 0.25; // ひょいっとよける
+      // ひょいっとよける（指と反対向きにはじける）
+      const ax = s.x + SIZE / 2 - p[0], ay = s.y + SIZE / 2 - p[1], ad = Math.hypot(ax, ay) || 1;
+      s.vx = ax / ad * 11; s.vy = ay / ad * 11;
+      s.mode = "dash"; s.boost = 2.6;
       if (Math.random() < 0.5) talk(["さわらせないよ〜", "おっと、あぶない", "ぷぷっ、おそーい", "そっちじゃないよ"][Math.floor(Math.random() * 4)], "nigeru", 1500);
     }
   });
