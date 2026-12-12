@@ -97,8 +97,6 @@
     // 最後のロックが外れるまでは完全に見えない（ゲージも名前を出さない）
     trash.classList.toggle("ready", s.trashReady);
     [outlet, cable, plug].forEach(function (el) { el.classList.toggle("ready", s.cableReady); });
-    document.getElementById("trash-gauge").textContent = "ごみ箱：使える！";
-    document.getElementById("trash-gauge").style.display = s.trashReady ? "" : "none";
   }
   document.addEventListener("bugrin:apply", function (e) { refresh(e.detail); });
   // 全ページ共通のセリフ・居眠り（js/fun.js）をホームのバグリンでも
