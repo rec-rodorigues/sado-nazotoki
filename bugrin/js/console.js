@@ -1,0 +1,109 @@
+// =========================================
+// 修理用画面（コンソール）
+//   status            … ロックの一覧と進み具合
+//   unlock 番号 答え  … ロックを外す
+//   help / clear      … おまけ
+//   staffreset 合言葉 … 運営用：この端末の進み具合を消す
+// =========================================
+(function () {
+  const B = window.Bugrin;
+  const out = document.getElementById("out");
+  const input = document.getElementById("cmd");
+  let history = [], hi = 0;
+
+  function esc(t) { return String(t).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+  function print(html) { out.insertAdjacentHTML("beforeend", html + "\n"); out.scrollTop = out.scrollHeight; }
+  function bar(done, total) { let s = ""; for (let i = 0; i < total; i++) s += i < done ? "■" : "□"; return s; }
+
+  function status() {
+    const st = B.load();
+    const name = { 0: "修理手順書", 1: "ごみ箱", 2: "充電ケーブル" };
+    for (const sec of [0, 1, 2]) {
+      const list = B.LOCKS.filter(function (l) { return l.sec === sec; });
+      const normal = list.filter(function (l) { return !l.final; });
+      const done = normal.filter(function (l) { return st.solved[l.id]; }).length;
+      let state;
+      if (sec === 0) state = st.solved["0"] ? '<span class="c-ok">解除済み</span>' : '<span class="c-ng">ロック中</span>';
+      else if (sec >= 1 && !st.solved["0"]) state = '<span class="c-ng">未開放（先にセクション0）</span>';
+      else if (sec === 2 && B.CONFIG.sequential && !B.progress(1, st).finalSolved) state = '<span class="c-ng">未開放（先にセクション1）</span>';
+      else state = "ロック " + done + "/" + normal.length + " 解除  " + bar(done, normal.length);
+      print('<span class="c-y">[セクション' + sec + "] " + name[sec] + "</span>  " + state);
+      if (sec === 0 || st.solved["0"]) {
+        list.forEach(function (l) {
+          const mark = st.solved[l.id] ? '<span class="c-ok">✓</span>' : (l.final && !B.progress(sec, st).finalOpen ? '<span class="c-dim">…</span>' : '<span class="c-ng">🔒</span>');
+          const label = l.final && !B.progress(sec, st).finalOpen ? "？？？（ほかのロックを全部外すと現れる）" : esc(l.label);
+          print('   ' + mark + " ロック" + esc(l.id) + "  " + label);
+        });
+      }
+    }
+    if (st.defeated) print('<span class="c-ok">★ バグリンは退治されました。</span>');
+  }
+
+  const SAY = {
+    ok: [["ちっ、正解かよ…", "chi"], ["な、なんでわかったの！？", "bikkuri"], ["ま、まぐれでしょ", "aseri"]],
+    wrong: [["ぷぷっ、ちがいまーす", "pupu"], ["ざんねーん！", "pupu"], ["それ本気で言ってる？", "niyari"], ["おしい…わけないじゃん", "pupu"]]
+  };
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  async function unlock(args) {
+    if (args.length < 2) { print('<span class="c-ng">✕ 書き方がちがいます。</span><span class="c-dim">（手順書を読んだ？）</span>'); B.say("手順書、ちゃんと読んだ？ ぷぷっ", "pupu"); return; }
+    const id = args[0], ans = args.slice(1).join("");
+    const r = await B.tryUnlock(id, ans);
+    const L = r.lock ? "ロック" + esc(r.lock.id) : "";
+    switch (r.status) {
+      case "nolock": print('<span class="c-ng">✕ ロック' + esc(id) + ' は見つかりません。</span>'); B.say("そんなロック、かけてないよ〜", "niyari"); break;
+      case "already": print('<span class="c-dim">' + L + " はもう解除されています。</span>"); break;
+      case "closed0": print('<span class="c-ng">✕ まずセクション0（修理手順書）のロックを外してください。</span>'); break;
+      case "closed1": print('<span class="c-ng">✕ セクション2はまだ開いていません。先にごみ箱を取り戻してください。</span>'); break;
+      case "notyet": print('<span class="c-ng">✕ ' + L + " は、同じセクションのほかのロックを全部外すと解除できます。</span>"); B.say("まだまだだね〜", "niyari"); break;
+      case "wrong": print('<span class="c-ng">✕ 解除キーがちがいます</span>'); B.say.apply(null, pick(SAY.wrong)); break;
+      case "ok": {
+        print('<span class="c-ok">✓ ' + L + "（" + esc(r.lock.label) + "）を解除しました。サイトの一部が修理されました。</span>");
+        const st = B.load();
+        if (r.lock.id === "0") print('<span class="c-m">  セクション1・2のロックが外せるようになりました。</span>');
+        else if (r.lock.id === "F1") { print('<span class="c-m">  ★ ホームに「ごみ箱」が戻ってきました！</span>'); B.say("ご、ごみ箱だけはやめて…！", "aseri", 4000); break; }
+        else if (r.lock.id === "F2") { print('<span class="c-m">  ★ ホームでバグリンの「充電ケーブル」が見えるようになりました！</span>'); B.say("そ、そのケーブルにはさわらないで！", "aseri", 4000); break; }
+        else {
+          const sec = r.lock.sec, p = B.progress(sec, st);
+          print('<span class="c-dim">  ' + (sec === 1 ? "ごみ箱" : "？？？") + "が少し見えるようになった…気がする。（" + p.done + "/" + p.total + "）</span>");
+          if (p.finalOpen && !p.finalSolved) print('<span class="c-y">  ！ 最後のロックが現れました。status で確認してください。</span>');
+        }
+        B.say.apply(null, pick(SAY.ok));
+      }
+    }
+  }
+
+  async function run(line) {
+    const raw = line.trim();
+    if (!raw) return;
+    print('<span class="c-dim">&gt; ' + esc(raw) + "</span>");
+    const parts = raw.normalize("NFKC").split(/\s+/);
+    const cmd = parts[0].toLowerCase(), args = parts.slice(1);
+    if (cmd === "status") status();
+    else if (cmd === "unlock") await unlock(args);
+    else if (cmd === "help") { print('<span class="c-ng">help は使えません（バグリンに消されました）</span>'); B.say("教えるわけないじゃーん", "pupu"); }
+    else if (cmd === "clear") out.innerHTML = "";
+    else if (cmd === "staffreset") {
+      if (await B.staffReset(args.join(""))) { print('<span class="c-ok">進み具合を消しました。（運営用）</span>'); }
+      else print('<span class="c-ng">そんなコマンドはありません。</span>');
+    }
+    else if (cmd === "sutats") { print('<span class="c-ng">そんなコマンドはありません。</span>'); B.say("ぷぷっ、ひっかかった〜", "pupu"); }
+    else { print('<span class="c-ng">そんなコマンドはありません。</span>'); B.say(pick(["そんなコマンドありませーん", "なにそれ？", "ちゃんと手順書読んだ？"]), "pupu"); }
+  }
+
+  document.getElementById("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const v = input.value;
+    if (v.trim()) { history.push(v); hi = history.length; }
+    input.value = "";
+    run(v);
+  });
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowUp" && hi > 0) { hi--; input.value = history[hi]; e.preventDefault(); }
+    if (e.key === "ArrowDown") { hi = Math.min(history.length, hi + 1); input.value = history[hi] || ""; e.preventDefault(); }
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest("a, .resident")) input.focus(); });
+
+  print('<span class="c-dim">REC repair console</span>');
+  print('<span class="c-dim">（ここにコマンドを入力して Enter）</span>\n');
+})();
