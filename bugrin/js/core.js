@@ -11,7 +11,9 @@
   const LOGKEY = "bugrin-console-v1";   // 修理用画面の履歴
   const PUZZLES = window.BUGRIN_PUZZLES || {};
   const CONFIG = {
-    sequential: true // true: セクション1が終わるまでセクション2のロックは外せない
+    sequential: true, // true: セクション1が終わるまでセクション2のロックは外せない
+    // 総当たり対策：同じロックを windowMs 以内に misses 回まちがえると、lockMs のあいだ受け付けない
+    jam: { misses: 5, windowMs: 2 * 60 * 1000, lockMs: 60 * 1000 }
   };
 
   // ---------- 進み具合 ----------
@@ -71,7 +73,11 @@
       finalSolved: !!fin && !!st.solved[fin.id]
     };
   }
-  // 戻り値 status: ok / wrong / nolock / already / closed0 / closed1 / notyet
+  function ratio(st) {
+    st = st || load();
+    return LOCKS.filter(function (l) { return st.solved[l.id]; }).length / Math.max(1, LOCKS.length);
+  }
+  // 戻り値 status: ok / wrong / nolock / already / closed0 / closed1 / notyet / jammed
   async function tryUnlock(id, answer) {
     const st = load();
     const lock = findLock(id);
@@ -80,7 +86,21 @@
     if (lock.sec >= 1 && !st.solved["0"]) return { status: "closed0", lock: lock };
     if (CONFIG.sequential && lock.sec === 2 && !progress(1, st).finalSolved) return { status: "closed1", lock: lock };
     if (lock.final && !progress(lock.sec, st).finalOpen) return { status: "notyet", lock: lock };
-    if ((await hash(lock.id, answer)) !== lock.hash) return { status: "wrong", lock: lock };
+    st.miss = st.miss || {}; st.jam = st.jam || {};
+    const now = Date.now();
+    if (st.jam[lock.id] && st.jam[lock.id] > now) return { status: "jammed", lock: lock, wait: Math.ceil((st.jam[lock.id] - now) / 1000) };
+    if ((await hash(lock.id, answer)) !== lock.hash) {
+      const J = CONFIG.jam;
+      const list = (st.miss[lock.id] || []).filter(function (t) { return now - t < J.windowMs; });
+      list.push(now);
+      let jammed = false;
+      if (list.length >= J.misses) { st.jam[lock.id] = now + J.lockMs; st.miss[lock.id] = []; jammed = true; }
+      else st.miss[lock.id] = list;
+      st.wrongStreak = (st.wrongStreak || 0) + 1;
+      save(st);
+      return { status: "wrong", lock: lock, jammedNow: jammed, wait: Math.ceil(J.lockMs / 1000), streak: st.wrongStreak };
+    }
+    st.wrongStreak = 0;
     st.solved[lock.id] = Date.now();
     save(st);
     return { status: "ok", lock: lock };
@@ -160,7 +180,8 @@
     });
   }
   function say(text, f, ms) {
-    if (!resImg || load().defeated) return;
+    if (load().defeated) return;
+    if (!resImg) { document.dispatchEvent(new CustomEvent("bugrin:say", { detail: { text: text, face: f, ms: ms } })); return; }
     resImg.src = face(f || "niyari");
     resBub.textContent = text;
     resBub.classList.add("show");
@@ -205,7 +226,7 @@
     }
     ov.innerHTML = '<div class="pz-card">' + puzzleHTML(lock, st) +
       '<div class="pz-foot">' + (first ? "📋 この問題は「修理手順書」の下にまとめておいたよ。" : "📋 この問題は「修理手順書」の下でも見られます。") +
-      '<button class="pz-close" type="button">とじる ✕</button></div>' +
+      '<button class="pz-close dodgy" type="button">とじる ✕</button></div>' +
       '<img class="pz-bug" src="' + face("niyari") + '" alt=""><div class="pz-bub">' + TAUNT[Math.floor(Math.random() * TAUNT.length)] + "</div></div>";
     ov.classList.add("show");
   }
@@ -259,6 +280,6 @@
   window.Bugrin = {
     LOCKS: LOCKS, CONFIG: CONFIG, load: load, save: save, reset: reset, normalize: normalize,
     findLock: findLock, progress: progress, tryUnlock: tryUnlock, staffReset: staffReset,
-    apply: apply, say: say, face: face, getItem: getItem, setItem: setItem, LOGKEY: LOGKEY, showPuzzle: showPuzzle
+    apply: apply, say: say, face: face, ratio: ratio, getItem: getItem, setItem: setItem, LOGKEY: LOGKEY, showPuzzle: showPuzzle
   };
 })();

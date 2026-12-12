@@ -45,11 +45,38 @@
     if (st.defeated) print('<span class="c-ok">★ バグリンは退治されました。</span>');
   }
 
+  // 進み具合（解いたロックの割合）でバグリンの反応が変わる
+  //   正解 … 解けば解くほど焦る ／ まちがい … 追いつめられているほど大喜び
   const SAY = {
-    ok: [["ちっ、正解かよ…", "chi"], ["な、なんでわかったの！？", "bikkuri"], ["ま、まぐれでしょ", "aseri"]],
-    wrong: [["ぷぷっ、ちがいまーす", "pupu"], ["ざんねーん！", "pupu"], ["それ本気で言ってる？", "niyari"], ["おしい…わけないじゃん", "pupu"]]
+    ok: [
+      [["ちっ、正解かよ…", "chi"], ["ま、まぐれでしょ", "shibushibu"], ["ふーん、やるじゃん", "chi"]],
+      [["な、なんでわかったの！？", "bikkuri"], ["ちょ、ちょっと待って…", "aseri"], ["そ、それ以上はダメ！", "aseri"]],
+      [["や、やめて…！ ボクのサイトが…！", "aseri"], ["うそでしょ…もう許して…", "guttari1"], ["こ、こんなはずじゃ…", "guttari1"]]
+    ],
+    wrong: [
+      [["ぷぷっ、ちがいまーす", "pupu"], ["ざんねーん！", "pupu"], ["それ本気で言ってる？", "niyari"]],
+      [["あっぶなー！ セーフ！ ぷぷっ", "pupu"], ["ほらね、やっぱりムリなんだって", "doya"], ["おしい…わけないじゃん", "pupu"]],
+      [["やったー！ まちがえたー！ ぷぷぷぷっ", "peace"], ["助かった〜！ その調子でまちがえてね♡", "wink"], ["ボクの勝ちが見えてきたな〜", "doya"]]
+    ],
+    // 連続でまちがえたとき（3回・6回・10回〜）
+    streak: { 3: ["3回連続〜！ ぷぷっ", "pupu"], 6: ["…だいじょうぶ？ 手順書読んだ？", "shibushibu"], 10: ["ここまでくると、ちょっとかわいそうになってきた…", "shibushibu"] }
   };
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function tier() { const r = B.ratio(); return r < 0.34 ? 0 : (r < 0.7 ? 1 : 2); }
+  function react(kind, ms) { const s = pick(SAY[kind][tier()]); B.say(s[0], s[1], ms); }
+
+  // 入力中にのぞき込む（unlock の答えを打って手が止まったとき、ときどき）
+  const PEEK = ["ん〜？ それで合ってる？", "ほんとにそれでいいの〜？", "ふーん……", "ドキドキしてきた？ ぷぷっ", "あ、そこ…いや、なんでもない", "それ、ボクも知らないや〜"];
+  let peekTimer, peekedLine = "";
+  input.addEventListener("input", function () {
+    clearTimeout(peekTimer);
+    const v = input.value.trim();
+    if (!/^unlock\s+\S+\s+\S/i.test(v.normalize("NFKC"))) return;
+    peekTimer = setTimeout(function () {
+      if (input.value.trim() !== v || peekedLine === v.split(/\s+/)[1]) return;
+      if (Math.random() < 0.45) { peekedLine = v.split(/\s+/)[1]; B.say(pick(PEEK), "niyari", 2200); }
+    }, 1300);
+  });
 
   async function unlock(args) {
     if (args.length < 2) { print('<span class="c-ng">✕ 書き方がちがいます。</span><span class="c-dim">（手順書を読んだ？）</span>'); B.say("手順書、ちゃんと読んだ？ ぷぷっ", "pupu"); return; }
@@ -62,7 +89,19 @@
       case "closed0": print('<span class="c-ng">✕ まずセクション0（修理手順書）のロックを外してください。</span>'); break;
       case "closed1": print('<span class="c-ng">✕ セクション2はまだ開いていません。先にごみ箱を取り戻してください。</span>'); break;
       case "notyet": print('<span class="c-ng">✕ ' + L + " は、同じセクションのほかのロックを全部外すと解除できます。</span>"); B.say("まだまだだね〜", "niyari"); break;
-      case "wrong": print('<span class="c-ng">✕ 解除キーがちがいます</span>'); B.say.apply(null, pick(SAY.wrong)); break;
+      case "jammed":
+        print('<span class="c-ng">✕ ' + L + ' はバグリンにいじられていて、今は受け付けません。（あと ' + r.wait + ' 秒）</span>');
+        B.say(pick(["まだいじってる途中だよ〜", "ちょっと待ってて〜 ぷぷっ", "連打するからだよ〜"]), "pupu");
+        break;
+      case "wrong":
+        print('<span class="c-ng">✕ 解除キーがちがいます</span>');
+        if (r.jammedNow) {
+          print('<span class="c-m">  ⚠ 何度もまちがえたので、バグリンが' + L + 'をいじりました。' + r.wait + ' 秒間、このロックは解除できません。</span>');
+          B.say("そんなに連打してもムダだよ〜。しばらく" + L + "はボクがいじっとくね♪", "doya", 5000);
+        } else if (SAY.streak[r.streak] || r.streak > 10) {
+          const s = SAY.streak[r.streak] || SAY.streak[10]; B.say(s[0], s[1], 4000);
+        } else react("wrong");
+        break;
       case "ok": {
         print('<span class="c-ok">✓ ' + L + "（" + esc(r.lock.label) + "）を解除しました。サイトの一部が修理されました。</span>");
         const st = B.load();
@@ -74,7 +113,7 @@
           print('<span class="c-dim">  ' + "隠されていたものが少し見えるようになった…気がする。（" + p.done + "/" + p.total + "）</span>");
           if (p.finalOpen && !p.finalSolved) print('<span class="c-y">  ！ 最後のロックが現れました。問題は「修理手順書」の下に追加されています。</span>');
         }
-        B.say.apply(null, pick(SAY.ok));
+        react("ok");
       }
     }
   }
@@ -102,6 +141,7 @@
     const v = input.value;
     if (v.trim()) { history.push(v); hi = history.length; keep(); }
     input.value = "";
+    clearTimeout(peekTimer); peekedLine = "";
     run(v);
   });
   input.addEventListener("keydown", function (e) {

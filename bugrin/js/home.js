@@ -54,7 +54,8 @@
     vx: 0, vy: 0, mode: "move", modeUntil: 0, boost: 1, lastT: 0,
     trashReady: false, cableReady: false,
     plugged: true, plugX: 0, plugY: 0, unpluggedAt: 0, battery: 100,
-    weak: false, weakUntil: 0, dragging: null, defeated: false
+    weak: false, weakUntil: 0, dragging: null, defeated: false,
+    sleeping: false, split: false, minis: [], drag: null
   };
   let bubTimer, faceLock = 0;
 
@@ -102,6 +103,11 @@
     document.getElementById("cable-gauge").style.display = s.cableReady ? "" : "none";
   }
   document.addEventListener("bugrin:apply", function (e) { refresh(e.detail); });
+  // 全ページ共通のセリフ・居眠り（js/fun.js）をホームのバグリンでも
+  document.addEventListener("bugrin:say", function (e) { if (!s.defeated) talk(e.detail.text, e.detail.face, e.detail.ms); });
+  document.addEventListener("bugrin:sleep", function () { s.sleeping = true; });
+  document.addEventListener("bugrin:wake", function () { s.sleeping = false; faceLock = Math.min(faceLock, Date.now() + 2500); });
+  window.BugrinBattle = { busy: function () { return !s.plugged || s.weak || !!s.dragging || s.split; } };
 
   // ---------- 毎フレームの動き ----------
   function tick() {
@@ -115,10 +121,11 @@
         talk("もう…うごけない……", "guttari2", 3000);
       }
     }
-    if (s.weak && now > s.weakUntil && !s.dragging) recharge();
+    if (s.weak && now > s.weakUntil && !s.dragging && !s.split) recharge();
     // 移動（加速・減速・ひと休み・ダッシュ・寄り道を混ぜる）
     const dt = Math.min(3, s.lastT ? (now - s.lastT) / 16.7 : 1); s.lastT = now;
     if (!s.dragging) move(now, dt);
+    if (s.split) tickMinis(dt);
     s.x = Math.max(0, Math.min(W() - SIZE, s.x));
     s.y = Math.max(0, Math.min(H() - SIZE * 0.7, s.y));
     const v = Math.hypot(s.vx, s.vy);
@@ -133,6 +140,7 @@
     }
     boss.style.transform = "translate(" + s.x + "px," + s.y + "px)" + look;
     bub.style.transform = "translate(" + Math.min(s.x + 40, W() - 260) + "px," + Math.max(0, s.y - 40) + "px)";
+    if (s.split) bub.style.transform = "translate(" + Math.min(Math.max(0, bubAt[0]), W() - 260) + "px," + Math.max(0, bubAt[1] - 40) + "px)";
     if (now > faceLock && !s.dragging) {
       boss.src = B.face(s.weak ? "guttari2" : (!s.plugged ? (s.battery < 40 ? "guttari1" : "aseri") : "niyari"));
     }
@@ -152,11 +160,12 @@
     const ey = (s.dragging === "plug" ? parseFloat(plug.style.top) : py) + 20;
     cablePath.setAttribute("d", "M" + bx + " " + by + " C" + (bx + 60) + " " + (by + 80) + " " + (ex - 60) + " " + (ey + 60) + " " + ex + " " + ey);
     // ごみ箱の上に来たら光る
-    trash.classList.toggle("hot", s.dragging === "boss" && overTrash());
+    trash.classList.toggle("hot", (s.dragging === "boss" && overTrash(boss)) || (s.dragging === "mini" && s.drag && overTrash(s.drag.el)));
     requestAnimationFrame(tick);
   }
 
   function move(now, dt) {
+    if (s.sleeping) { s.vx *= 0.85; s.vy *= 0.85; s.x += s.vx * dt; s.y += s.vy * dt; return; }
     const power = s.weak ? 0.12 : (s.plugged ? 1 : 0.35 + 0.65 * s.battery / 100);
     const dx = s.tx - s.x, dy = s.ty - s.y, d = Math.hypot(dx, dy);
     if (s.mode === "pause") {
@@ -187,8 +196,8 @@
     s.weak = false; s.plugged = true; s.battery = 100;
     talk("ふっかーつ！ 充電完了〜 ぷぷっ", "doya", 3000);
   }
-  function overTrash() {
-    const t = trash.getBoundingClientRect(), b = boss.getBoundingClientRect();
+  function overTrash(el) {
+    const t = trash.getBoundingClientRect(), b = (el || boss).getBoundingClientRect();
     const cx = b.left + b.width / 2, cy = b.top + b.height / 2;
     return cx > t.left - 20 && cx < t.right + 20 && cy > t.top - 30 && cy < t.bottom + 20;
   }
@@ -199,9 +208,10 @@
   arena.addEventListener("pointermove", function (e) {
     const p = local(e);
     if (s.dragging === "boss") { s.x = p[0] - SIZE / 2; s.y = p[1] - SIZE / 2; return; }
+    if (s.dragging === "mini") { s.drag.x = p[0] - MINI / 2; s.drag.y = p[1] - MINI / 2; bubAt = [s.drag.x + 30, s.drag.y]; return; }
     if (s.dragging === "plug") { plug.style.left = (p[0] - 22) + "px"; plug.style.top = (p[1] - 20) + "px"; return; }
     // 近づくと逃げる（弱っていなければ）
-    if (!s.weak && Math.hypot(p[0] - (s.x + SIZE / 2), p[1] - (s.y + SIZE / 2)) < 130 && Date.now() - lastDodge > 600) {
+    if (!s.weak && !s.sleeping && Math.hypot(p[0] - (s.x + SIZE / 2), p[1] - (s.y + SIZE / 2)) < 130 && Date.now() - lastDodge > 600) {
       lastDodge = Date.now();
       newTarget(p);
       // ひょいっとよける（指と反対向きにはじける）
@@ -224,6 +234,7 @@
     faceLock = Date.now() + 100000;
     arena.setPointerCapture(e.pointerId);
     talk("ちょ、はなせー！", null, 1500);
+    startBeg();
   });
   plug.addEventListener("pointerdown", function (e) {
     if (!s.cableReady || !s.plugged) return;
@@ -242,12 +253,98 @@
     } else if (s.dragging === "boss") {
       boss.classList.remove("dragging");
       faceLock = 0;
-      if (overTrash() && s.trashReady) { defeat(); }
-      else if (overTrash()) { talk("ぷぷっ、ごみ箱がないと捨てられないよ", "pupu", 2500); }
+      stopBeg();
+      if (overTrash(boss) && s.trashReady) { splitUp(); }
+      else if (overTrash(boss)) { talk("ぷぷっ、ごみ箱がないと捨てられないよ", "pupu", 2500); }
       else { talk("はぁ…はぁ……", "guttari1", 1500); }
+    } else if (s.dragging === "mini") {
+      stopBeg();
+      const m = s.drag; m.el.classList.remove("dragging");
+      if (overTrash(m.el)) throwMini(m);
+      else talk(pick(["は、はなしてくれた…？", "いまのうちに逃げろ〜", "ふぅ…あぶなかった"]), null, 1500);
+      s.drag = null;
     }
     s.dragging = null;
   });
+
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  // ---------- 命乞い（つかまれている間） ----------
+  const BEG = [
+    "お菓子あげるから！",
+    "宿題やってあげるから！",
+    "ボクを見逃してくれたら企画長がおごってくれるって！",
+    "もういたずらしないから〜！",
+    "ごみ箱だけは…ごみ箱だけはやめて…！",
+    "このサイト、半分あげるから！"
+  ];
+  let begTimer, begI = 0;
+  function startBeg() {
+    clearInterval(begTimer);
+    begTimer = setInterval(function () { talk(BEG[begI++ % BEG.length], null, 1500); }, 1400);
+  }
+  function stopBeg() { clearInterval(begTimer); }
+
+  // ---------- 最後のあがき：分裂 ----------
+  const MINI = 72;
+  let bubAt = [0, 0];
+  function splitUp() {
+    s.split = true;
+    s.weakUntil = Infinity;
+    const bx = s.x, by = s.y;
+    boss.style.display = "none";
+    battery.style.display = "none";
+    cable.style.display = "none"; plug.style.display = "none";
+    const faces = ["aseri", "nigeru", "guttari1"];
+    for (let i = 0; i < 3; i++) {
+      const el = document.createElement("img");
+      el.className = "mini";
+      el.alt = "バグリン";
+      el.draggable = false;
+      el.src = B.face(faces[i]);
+      arena.appendChild(el);
+      const a = -Math.PI / 2 + (i - 1) * 1.1;
+      const m = { el: el, x: bx + SIZE / 2 - MINI / 2, y: by + SIZE / 2 - MINI / 2, vx: Math.cos(a) * 9 + 4, vy: Math.sin(a) * 9, ph: Math.random() * 6 };
+      el.addEventListener("pointerdown", function (e) {
+        e.preventDefault();
+        s.dragging = "mini"; s.drag = m;
+        el.classList.add("dragging");
+        arena.setPointerCapture(e.pointerId);
+        talk("ひぃっ！", null, 1200);
+        startBeg();
+      });
+      s.minis.push(m);
+    }
+    bubAt = [bx + 40, by];
+    talk("ぶ、分裂の術ーっ！ 全部つかまえられるかな！？", "bikkuri", 3500);
+  }
+  function tickMinis(dt) {
+    const now = Date.now();
+    s.minis.forEach(function (m) {
+      if (s.drag === m) { m.el.style.transform = "translate(" + m.x + "px," + m.y + "px) rotate(" + Math.sin(now / 60) * 10 + "deg)"; return; }
+      // ふらふらと逃げ回る（弱っているのでゆっくり）
+      m.ph += 0.03 * dt;
+      m.vx += (Math.cos(m.ph * 1.3) * 0.08) * dt; m.vy += (Math.sin(m.ph) * 0.08) * dt;
+      m.vx *= Math.pow(0.97, dt); m.vy *= Math.pow(0.97, dt);
+      m.x += m.vx * dt; m.y += m.vy * dt;
+      if (m.x < 0 || m.x > W() - MINI) { m.vx *= -1; m.x = Math.max(0, Math.min(W() - MINI, m.x)); }
+      if (m.y < 0 || m.y > H() - MINI) { m.vy *= -1; m.y = Math.max(0, Math.min(H() - MINI, m.y)); }
+      const hop = Math.abs(Math.sin(now / 120 + m.ph)) * -8;
+      m.el.style.transform = "translate(" + m.x + "px," + (m.y + hop) + "px)";
+    });
+  }
+  function throwMini(m) {
+    const t = trash.getBoundingClientRect(), r = arena.getBoundingClientRect();
+    m.el.style.transition = "transform .5s ease-in, opacity .5s";
+    m.el.style.transform = "translate(" + (t.left - r.left + 20) + "px," + (t.top - r.top) + "px) scale(.3) rotate(240deg)";
+    m.el.style.opacity = 0;
+    s.minis = s.minis.filter(function (x) { return x !== m; });
+    setTimeout(function () { m.el.remove(); }, 600);
+    trash.classList.add("gulp"); setTimeout(function () { trash.classList.remove("gulp"); }, 400);
+    bubAt = [t.left - r.left + 40, t.top - r.top - 50];
+    if (s.minis.length === 0) { defeat(); return; }
+    talk(s.minis.length === 2 ? "ひとり捨てられたー！？" : "あ、あとひとり…！ 逃げろーっ！", "aseri", 2000);
+  }
 
   // ---------- 退治 ----------
   function defeat() {
@@ -261,11 +358,18 @@
     bub.classList.add("show");
     battery.style.display = "none";
     setTimeout(function () { boss.style.opacity = 0; }, 900);
+    // ごみ箱のふたが一瞬カタッ……
+    setTimeout(function () {
+      trash.classList.add("rattle");
+      bub.textContent = "……";
+      bub.classList.add("show");
+    }, 2200);
+    setTimeout(function () { trash.classList.remove("rattle"); bub.classList.remove("show"); }, 3400);
     setTimeout(function () {
       const st = B.load(); st.defeated = Date.now(); B.save(st);
       B.apply();
       document.getElementById("ending").classList.add("show");
-    }, 2200);
+    }, 3800);
   }
   document.getElementById("ending-close").addEventListener("click", function () {
     document.getElementById("ending").classList.remove("show");
