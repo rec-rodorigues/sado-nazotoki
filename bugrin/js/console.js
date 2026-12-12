@@ -12,7 +12,13 @@
   let history = [], hi = 0;
 
   function esc(t) { return String(t).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
-  function print(html) { out.insertAdjacentHTML("beforeend", html + "\n"); out.scrollTop = out.scrollHeight; }
+  // 画面を閉じても履歴が残るように保存（長くなりすぎたら古い方から捨てる）
+  function keep() {
+    let html = out.innerHTML;
+    if (html.length > 60000) { html = html.slice(html.length - 60000); html = html.slice(html.indexOf("\n") + 1); out.innerHTML = html; }
+    B.setItem(B.LOGKEY, { html: html, history: history.slice(-50) });
+  }
+  function print(html) { out.insertAdjacentHTML("beforeend", html + "\n"); out.scrollTop = out.scrollHeight; keep(); }
   function bar(done, total) { let s = ""; for (let i = 0; i < total; i++) s += i < done ? "■" : "□"; return s; }
 
   function status() {
@@ -66,7 +72,7 @@
         else {
           const sec = r.lock.sec, p = B.progress(sec, st);
           print('<span class="c-dim">  ' + (sec === 1 ? "ごみ箱" : "？？？") + "が少し見えるようになった…気がする。（" + p.done + "/" + p.total + "）</span>");
-          if (p.finalOpen && !p.finalSolved) print('<span class="c-y">  ！ 最後のロックが現れました。status で確認してください。</span>');
+          if (p.finalOpen && !p.finalSolved) print('<span class="c-y">  ！ 最後のロックが現れました。問題は「修理手順書」の下に追加されています。</span>');
         }
         B.say.apply(null, pick(SAY.ok));
       }
@@ -82,9 +88,9 @@
     if (cmd === "status") status();
     else if (cmd === "unlock") await unlock(args);
     else if (cmd === "help") { print('<span class="c-ng">help は使えません（バグリンに消されました）</span>'); B.say("教えるわけないじゃーん", "pupu"); }
-    else if (cmd === "clear") out.innerHTML = "";
+    else if (cmd === "clear") { out.innerHTML = ""; keep(); }
     else if (cmd === "staffreset") {
-      if (await B.staffReset(args.join(""))) { print('<span class="c-ok">進み具合を消しました。（運営用）</span>'); }
+      if (await B.staffReset(args.join(""))) { history = []; hi = 0; out.innerHTML = ""; print('<span class="c-ok">進み具合と画面の履歴を消しました。（運営用）</span>'); }
       else print('<span class="c-ng">そんなコマンドはありません。</span>');
     }
     else if (cmd === "sutats") { print('<span class="c-ng">そんなコマンドはありません。</span>'); B.say("ぷぷっ、ひっかかった〜", "pupu"); }
@@ -94,7 +100,7 @@
   document.getElementById("form").addEventListener("submit", function (e) {
     e.preventDefault();
     const v = input.value;
-    if (v.trim()) { history.push(v); hi = history.length; }
+    if (v.trim()) { history.push(v); hi = history.length; keep(); }
     input.value = "";
     run(v);
   });
@@ -104,6 +110,13 @@
   });
   document.addEventListener("click", function (e) { if (!e.target.closest("a, .resident")) input.focus(); });
 
-  print('<span class="c-dim">REC repair console</span>');
-  print('<span class="c-dim">（ここにコマンドを入力して Enter）</span>\n');
+  const saved = B.getItem(B.LOGKEY);
+  if (saved && saved.html) {
+    out.innerHTML = saved.html;
+    history = saved.history || []; hi = history.length;
+    print('<span class="c-dim">──── 再接続しました（前回の続き）────</span>');
+  } else {
+    print('<span class="c-dim">REC repair console</span>');
+    print('<span class="c-dim">（ここにコマンドを入力して Enter）</span>\n');
+  }
 })();

@@ -8,31 +8,43 @@
 (function () {
   const LOCKS = window.BUGRIN_LOCKS || [];
   const KEY = "bugrin-progress-v1";
+  const LOGKEY = "bugrin-console-v1";   // 修理用画面の履歴
+  const PUZZLES = window.BUGRIN_PUZZLES || {};
   const CONFIG = {
     sequential: true // true: セクション1が終わるまでセクション2のロックは外せない
   };
 
   // ---------- 進み具合 ----------
-  // localStorage が使えない環境（埋め込み表示など）では window.name に退避
+  // ふつうは localStorage。使えない環境（埋め込み表示など）では window.name に退避
+  const LS = (function () {
+    try { localStorage.setItem("bugrin-test", "1"); localStorage.removeItem("bugrin-test"); return true; }
+    catch (e) { return false; }
+  })();
+  function nameObj() {
+    try { const w = JSON.parse(window.name || "{}"); return (w && typeof w === "object") ? w : {}; }
+    catch (e) { return {}; }
+  }
+  function getItem(k) {
+    if (LS) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+    const v = nameObj()[k]; return v === undefined ? null : v;
+  }
+  function setItem(k, v) {
+    if (LS) {
+      try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); return; }
+      catch (e) { /* 下へ */ }
+    }
+    const w = nameObj();
+    if (v == null) delete w[k]; else w[k] = v;
+    try { window.name = JSON.stringify(w); } catch (e) { /* あきらめる */ }
+  }
   function load() {
-    try {
-      const v = JSON.parse(localStorage.getItem(KEY));
-      return (v && v.solved) ? v : { solved: {}, introSeen: false, defeated: false };
-    } catch (e) { /* localStorage が使えない → window.name を見る */ }
-    try {
-      const w = JSON.parse(window.name || "null");
-      if (w && w[KEY] && w[KEY].solved) return w[KEY];
-    } catch (e) { /* 読めなければ最初から */ }
-    return { solved: {}, introSeen: false, defeated: false };
+    const v = getItem(KEY);
+    const st = (v && v.solved) ? v : { solved: {}, introSeen: false, defeated: false };
+    st.seen = st.seen || {};
+    return st;
   }
-  function save(st) {
-    try { window.name = JSON.stringify({ [KEY]: st }); } catch (e) {}
-    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* window.name のみ */ }
-  }
-  function reset() {
-    try { window.name = ""; } catch (e) {}
-    try { localStorage.removeItem(KEY); } catch (e) { /* なにもしない */ }
-  }
+  function save(st) { setItem(KEY, st); }
+  function reset() { setItem(KEY, null); setItem(LOGKEY, null); }
 
   // ---------- 答えの判定 ----------
   function normalize(text) {
@@ -91,7 +103,8 @@
         '<header class="site">' +
         '<a class="logo" href="index.html" data-lock="1">' +
         '<span class="rec">REC</span><span class="bug h">BUG</span>' +
-        '<small><span class="old">環境×地域活性</span><span class="new h">感情×地域破壊</span></small></a>' +
+        '<small><span class="old">環境×地域活性</span><span class="new h">感情×地域破壊</span></small>' +
+        '<span class="lockmark">🔒 ロック1</span><span class="fixedmark">修理済み</span></a>' +
         "<nav>" + NAV.map(function (n) {
           const on = (here === n[0] || (n[0] === "katsudo.html" && here === "natsu.html")) ? ' class="on"' : "";
           return '<a href="' + n[0] + '"' + on + ">" + n[1] + "</a>";
@@ -112,6 +125,7 @@
     document.querySelectorAll("[data-lock]").forEach(function (el) {
       el.classList.toggle("fixed", done || !!st.solved[el.getAttribute("data-lock")]);
     });
+    renderPuzzleList(st);
     document.dispatchEvent(new CustomEvent("bugrin:apply", { detail: st }));
   }
 
@@ -157,6 +171,69 @@
     }, ms || 3500);
   }
 
+  // ---------- 問題（ロックの🔒を押すと出る） ----------
+  const TAUNT = ["ぷぷっ、解けるもんなら解いてみな", "これはむずかしいよ〜", "ボクの自信作だよ", "ヒント？ あげないよ〜"];
+  function puzzleOf(lock) {
+    const p = PUZZLES[lock.id] || {};
+    return {
+      title: p.title || lock.label,
+      body: p.body || '<p class="pz-tbd">（問題はあとで入れる）</p>'
+    };
+  }
+  function puzzleHTML(lock, st) {
+    const p = puzzleOf(lock);
+    const done = !!st.solved[lock.id];
+    return '<div class="pz-head"><span class="pz-no">' + (lock.final ? "最後のロック " : "ロック") + lock.id + '</span>' +
+      '<span class="pz-title">' + p.title + '</span>' +
+      '<span class="pz-state ' + (done ? "ok" : "ng") + '">' + (done ? "解除済み" : "ロック中") + "</span></div>" +
+      '<div class="pz-body">' + p.body + "</div>";
+  }
+  function showPuzzle(id) {
+    const lock = findLock(id);
+    if (!lock) return;
+    const st = load();
+    const first = !st.seen[lock.id];
+    st.seen[lock.id] = st.seen[lock.id] || Date.now();
+    save(st);
+    let ov = document.getElementById("pz-overlay");
+    if (!ov) {
+      ov = document.createElement("div");
+      ov.id = "pz-overlay";
+      ov.className = "pz-overlay";
+      ov.addEventListener("click", function (e) { if (e.target === ov || e.target.closest(".pz-close")) ov.classList.remove("show"); });
+      document.body.appendChild(ov);
+    }
+    ov.innerHTML = '<div class="pz-card">' + puzzleHTML(lock, st) +
+      '<div class="pz-foot">' + (first ? "📋 この問題は「修理手順書」の下にまとめておいたよ。" : "📋 この問題は「修理手順書」の下でも見られます。") +
+      '<button class="pz-close" type="button">とじる ✕</button></div>' +
+      '<img class="pz-bug" src="' + face("niyari") + '" alt=""><div class="pz-bub">' + TAUNT[Math.floor(Math.random() * TAUNT.length)] + "</div></div>";
+    ov.classList.add("show");
+  }
+  // 修理手順書の下：一度見た問題の一覧
+  function renderPuzzleList(st) {
+    const box = document.getElementById("pz-items");
+    if (!box) return;
+    const list = LOCKS.filter(function (l) {
+      return st.seen[l.id] || (l.final && progress(l.sec, st).finalOpen);
+    });
+    box.innerHTML = list.length ? list.map(function (l) {
+      return '<div class="pz-item' + (st.solved[l.id] ? " solved" : "") + '">' + puzzleHTML(l, st) + "</div>";
+    }).join("") : '<p class="pz-empty">まだ確認した問題はありません。サイトのあちこちにある「🔒 ロック」を押すと、問題がここに集まります。</p>';
+  }
+  document.addEventListener("click", function (e) {
+    const m = e.target.closest(".lockmark");
+    if (!m) return;
+    const host = m.closest("[data-lock]");
+    if (!host) return;
+    e.preventDefault(); e.stopPropagation();
+    showPuzzle(host.getAttribute("data-lock"));
+    renderPuzzleList(load());
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    const ov = document.getElementById("pz-overlay");
+    if (e.key === "Escape" && ov) ov.classList.remove("show");
+  });
+
   // ---------- 謎のある写真をモザイクにする ----------
   function mosaic(img, block) {
     const c = document.createElement("canvas");
@@ -182,6 +259,6 @@
   window.Bugrin = {
     LOCKS: LOCKS, CONFIG: CONFIG, load: load, save: save, reset: reset, normalize: normalize,
     findLock: findLock, progress: progress, tryUnlock: tryUnlock, staffReset: staffReset,
-    apply: apply, say: say, face: face
+    apply: apply, say: say, face: face, getItem: getItem, setItem: setItem, LOGKEY: LOGKEY, showPuzzle: showPuzzle
   };
 })();
