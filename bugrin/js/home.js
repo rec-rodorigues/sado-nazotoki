@@ -53,7 +53,7 @@
     x: 600, y: 120, tx: 600, ty: 120, speed: 2.6,
     vx: 0, vy: 0, mode: "move", modeUntil: 0, boost: 1, lastT: 0,
     trashReady: false, cableReady: false,
-    plugged: true, plugX: 0, plugY: 0, unpluggedAt: 0, battery: 100,
+    plugged: true, replugAt: 0, plugX: 0, plugY: 0, unpluggedAt: 0, battery: 100,
     weak: false, weakUntil: 0, dragging: null, defeated: false,
     sleeping: false, split: false, minis: [], drag: null
   };
@@ -98,9 +98,7 @@
     trash.classList.toggle("ready", s.trashReady);
     [outlet, cable, plug].forEach(function (el) { el.classList.toggle("ready", s.cableReady); });
     document.getElementById("trash-gauge").textContent = "ごみ箱：使える！";
-    document.getElementById("cable-gauge").textContent = "充電ケーブル：見えた！";
     document.getElementById("trash-gauge").style.display = s.trashReady ? "" : "none";
-    document.getElementById("cable-gauge").style.display = s.cableReady ? "" : "none";
   }
   document.addEventListener("bugrin:apply", function (e) { refresh(e.detail); });
   // 全ページ共通のセリフ・居眠り（js/fun.js）をホームのバグリンでも
@@ -121,7 +119,11 @@
         talk("もう…うごけない……", "guttari2", 3000);
       }
     }
-    if (s.weak && now > s.weakUntil && !s.dragging && !s.split) recharge();
+    // 時間がたつと、バグリンが自分でケーブルを差し直す
+    if (!s.plugged && !s.replugAt && s.weak && now > s.weakUntil && !s.dragging && !s.split) {
+      s.replugAt = now;
+      talk("じ、自分で差しちゃお〜っと…", "shibushibu", 1500);
+    }
     // 移動（加速・減速・ひと休み・ダッシュ・寄り道を混ぜる）
     const dt = Math.min(3, s.lastT ? (now - s.lastT) / 16.7 : 1); s.lastT = now;
     if (!s.dragging) move(now, dt);
@@ -145,7 +147,7 @@
       boss.src = B.face(s.weak ? "guttari2" : (!s.plugged ? (s.battery < 40 ? "guttari1" : "aseri") : "niyari"));
     }
     // 電池の表示
-    battery.style.display = (!s.plugged || s.weak) ? "block" : "none";
+    battery.style.display = ((!s.plugged || s.weak) && !s.split) ? "block" : "none";
     battery.style.transform = "translate(" + (s.x + 30) + "px," + (s.y - 22) + "px)";
     battery.firstElementChild.style.width = (s.weak ? 0 : s.battery) + "%";
     battery.classList.toggle("low", s.battery < 40);
@@ -153,6 +155,12 @@
     const o = outletPoint();
     let px, py;
     if (s.plugged) { px = o[0] - 22; py = o[1] - 20; }
+    else if (s.replugAt) {
+      // プラグがすーっとコンセントに戻る
+      const t = Math.min(1, (now - s.replugAt) / 900), e = t * t * (3 - 2 * t);
+      px = s.plugX + (o[0] - 22 - s.plugX) * e; py = s.plugY + (o[1] - 20 - s.plugY) * e;
+      if (t >= 1) recharge();
+    }
     else { px = s.plugX; py = s.plugY; }
     if (s.dragging !== "plug") { plug.style.left = px + "px"; plug.style.top = py + "px"; }
     const bx = s.x + SIZE * 0.85, by = s.y + SIZE * 0.6;
@@ -192,9 +200,10 @@
     s.x += s.vx * dt; s.y += s.vy * dt;
   }
 
-  function recharge() {
-    s.weak = false; s.plugged = true; s.battery = 100;
-    talk("ふっかーつ！ 充電完了〜 ぷぷっ", "doya", 3000);
+  function recharge(byPlayer) {
+    s.weak = false; s.plugged = true; s.battery = 100; s.replugAt = 0;
+    if (byPlayer) talk("え、差してくれるの？ やさし〜♡ 充電完了〜", "wink", 3000);
+    else talk("ふっかーつ！ 充電完了〜 ぷぷっ", "doya", 3000);
   }
   function overTrash(el) {
     const t = trash.getBoundingClientRect(), b = (el || boss).getBoundingClientRect();
@@ -237,7 +246,7 @@
     startBeg();
   });
   plug.addEventListener("pointerdown", function (e) {
-    if (!s.cableReady || !s.plugged) return;
+    if (!s.cableReady || s.replugAt || s.split) return;
     e.preventDefault();
     s.dragging = "plug";
     arena.setPointerCapture(e.pointerId);
@@ -246,9 +255,14 @@
     if (s.dragging === "plug") {
       const o = outletPoint();
       const x = parseFloat(plug.style.left) + 22, y = parseFloat(plug.style.top) + 20;
-      if (Math.hypot(x - o[0], y - o[1]) > 70) {
+      const near = Math.hypot(x - o[0], y - o[1]) <= 70;
+      if (s.plugged && !near) {
         s.plugged = false; s.unpluggedAt = Date.now(); s.plugX = x - 22; s.plugY = y - 20;
         talk("ちょ、充電させて…！", "aseri", 2500);
+      } else if (!s.plugged && near) {
+        recharge(true);            // 自分で差し直した
+      } else if (!s.plugged) {
+        s.plugX = x - 22; s.plugY = y - 20;   // 抜いたまま置き直した
       }
     } else if (s.dragging === "boss") {
       boss.classList.remove("dragging");
