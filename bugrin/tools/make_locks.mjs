@@ -11,7 +11,6 @@ import { dirname, join } from "path";
 
 const normalize = (text) => {
   let t = String(text || "").normalize("NFKC").toLowerCase();
-  t = t.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
   return t.replace(/[\s・、。,.!！?？「」『』()（）\-]/g, "");
 };
 const sha = (s) => createHash("sha256").update(s).digest();

@@ -52,7 +52,6 @@
   // ---------- 答えの判定 ----------
   function normalize(text) {
     let t = String(text || "").normalize("NFKC").toLowerCase();
-    t = t.replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); });
     return t.replace(/[\s・、。,.!！?？「」『』()（）\-]/g, "");
   }
   async function sha(text) {
