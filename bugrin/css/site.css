@@ -1,7 +1,7 @@
 /* =========================================
-   バグリン謎解き：見た目
+   バグりん謎解き：見た目
    ・ふだんは「正常なRECサイト」（クリーム×緑、明朝体）
-   ・body.hacked のあいだは、バグリンにいたずらされた見た目（ネオン×チェック柄）
+   ・body.hacked のあいだは、バグりんにいたずらされた見た目（ネオン×チェック柄）
    ・data-lock のついた場所は、ロックが外れると .fixed がつき、元の内容に戻る
    ========================================= */
 @import url("https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Shippori+Mincho:wght@500;800&family=Dela+Gothic+One&family=RocknRoll+One&family=Yomogi&family=DotGothic16&display=swap");
@@ -50,7 +50,7 @@ body.hacked [data-lock]:not(.fixed) > .lockmark { display: inline-block; positio
 body.hacked .fixed > .fixedmark { display: inline-block; position: absolute; z-index: 4; top: 10px; right: 12px; background: var(--green);
   color: #fff; border-radius: 10px; padding: 2px 10px; font-size: 12px; font-weight: 700; }
 
-/* ---------- 画面の端にいるバグリン ---------- */
+/* ---------- 画面の端にいるバグりん ---------- */
 .resident { position: fixed; right: 16px; bottom: 50px; width: 170px; z-index: 50; cursor: pointer; filter: drop-shadow(0 6px 10px #0005); transition: transform .2s; }
 .resident:hover { transform: scale(1.06) rotate(-4deg); }
 .resident-bub { position: fixed; right: 170px; bottom: 190px; max-width: 320px; background: var(--yellow); color: var(--neon-bg); border: 3px solid var(--neon-bg);
@@ -105,11 +105,11 @@ body.hacked .hero:not(.fixed) .hills path:nth-child(4) { fill: #3a1d6e; }
 body.hacked .hero:not(.fixed) h1 { top: 20px; font-size: 22px; color: #fff6; }
 body.hacked .hero:not(.fixed) h1 .oldh { text-decoration: line-through 4px var(--yellow); }
 .newh { display: block; font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 38px; line-height: 1.2; color: var(--yellow); text-shadow: 4px 4px 0 var(--neon-bg); transform: rotate(-3deg); margin-top: 30px; }
-.rule { position: absolute; left: 56px; top: 236px; z-index: 3; background: #fff; color: var(--neon-bg); padding: 10px 16px; border-radius: 14px; transform: rotate(-2deg); font-size: 15px; max-width: 560px; line-height: 1.6; }
+.rule { position: absolute; left: 56px; top: 236px; z-index: 7; background: #fff; color: var(--neon-bg); padding: 10px 16px; border-radius: 14px; transform: rotate(-2deg); font-size: 15px; max-width: 560px; line-height: 1.6; }
 .rule button { margin-top: 6px; font: inherit; font-size: 13px; background: var(--pink); color: #fff; border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
 .hero.fixed .rule { display: none; }
 
-/* バグリンとごみ箱・充電ケーブル（ホームのヒーローの上） */
+/* バグりんとごみ箱・充電ケーブル（ホームのヒーローの上） */
 .arena { position: absolute; inset: 0; z-index: 6; touch-action: none; }
 .arena .boss { position: absolute; width: 150px; left: 0; top: 0; cursor: grab; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 6px 10px #0006); }
 .arena .boss.weak { cursor: grab; }
@@ -161,7 +161,7 @@ body.hacked .cards:not(.fixed) .card:nth-child(2) { transform: rotate(3deg) tran
 body.hacked .cards:not(.fixed) .card:nth-child(3) { transform: rotate(-2deg); }
 body.hacked .cards:not(.fixed) .card:nth-child(4) { transform: rotate(5deg) translateY(8px); }
 
-/* 説明（オープニングの代わりにバグリンがしゃべる） */
+/* 説明（オープニングの代わりにバグりんがしゃべる） */
 .intro { position: fixed; inset: 0; z-index: 100; background: #1b1030cc; display: none; align-items: center; justify-content: center; }
 .intro.show { display: flex; }
 .intro .panel { display: flex; align-items: center; gap: 24px; max-width: 900px; padding: 0 30px; }
@@ -274,7 +274,6 @@ body.restored .pz-empty { color: var(--ink); background: #fff; }
 
 /* ---------- いたずら（js/fun.js） ---------- */
 body.cursor-bug, body.cursor-bug * { cursor: url("../assets/bugrin/cursor.png") 6 6, auto !important; }
-body.dozing::after { content: ""; position: fixed; inset: 0; background: #0a0320; opacity: .45; pointer-events: none; z-index: 40; animation: doze 3s ease-in-out infinite alternate; }
 @keyframes doze { from { opacity: .35; } to { opacity: .55; } }
 .dodgy { position: relative; }
 .fakewarn { position: fixed; inset: 0; z-index: 300; display: none; align-items: center; justify-content: center; background: #0006; }

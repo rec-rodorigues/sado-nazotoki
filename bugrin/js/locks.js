@@ -79,10 +79,10 @@ window.BUGRIN_LOCKS = [
   "label": "夏合宿の写真の順番",
   "final": false,
   "hash": [
-   "c1ca0eb1beb7c8fd0a5252844047fff1ecb4d64d3b94b37c733ef288c36bf0d3"
+   "b40a2155873fca31b20ede9d1229526b625fdb1fbcfba59209094855112aedd4"
   ],
   "enc": [
-   "00b62c6177c4974424a9ea641fca95131a9d45610770c47c"
+   "77c9bb61573447ac3233da68ecb94945e43cb426605997c6"
   ],
   "mark": [
    3,
@@ -195,7 +195,7 @@ window.BUGRIN_LOCKS = [
  {
   "id": "12",
   "sec": 2,
-  "label": "ギャラリー：バグリンのお部屋",
+  "label": "ギャラリー：バグりんのお部屋",
   "final": false,
   "hash": [
    "afef46041b5f2b9afaa5ae4872bfb19a805d5c7f8553ac75c893790bb489ce6d"

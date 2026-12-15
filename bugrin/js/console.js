@@ -7,6 +7,8 @@
 // =========================================
 (function () {
   const B = window.Bugrin;
+  // 「サイトにもどる」は3回に1回くらい逃げる
+  if (Math.random() < 1 / 3) document.getElementById("back-link").classList.add("dodgy");
   const out = document.getElementById("out");
   const input = document.getElementById("cmd");
   let history = [], hi = 0;
@@ -43,10 +45,10 @@
         });
       }
     }
-    if (st.defeated) print('<span class="c-ok">★ バグリンは退治されました。</span>');
+    if (st.defeated) print('<span class="c-ok">★ バグりんは退治されました。</span>');
   }
 
-  // 進み具合（解いたロックの割合）でバグリンの反応が変わる
+  // 進み具合（解いたロックの割合）でバグりんの反応が変わる
   //   正解 … 解けば解くほど焦る ／ まちがい … 追いつめられているほど大喜び
   const SAY = {
     ok: [
@@ -96,13 +98,13 @@
       case "closed1": print('<span class="c-ng">✕ セクション2はまだ開いていません。先にごみ箱を取り戻してください。</span>'); break;
       case "notyet": print('<span class="c-ng">✕ ' + L + " は、同じセクションのほかのロックを全部外すと解除できます。</span>"); B.say("それはまだはやいんじゃない〜", "niyari"); break;
       case "jammed":
-        print('<span class="c-ng">✕ ' + L + ' はバグリンにいじられていて、今は受け付けません。（あと ' + r.wait + ' 秒）</span>');
+        print('<span class="c-ng">✕ ' + L + ' はバグりんにいじられていて、今は受け付けません。（あと ' + r.wait + ' 秒）</span>');
         B.say(pick(["まだいじってる途中だよ〜", "ちょっと待ってて〜 ぷぷっ", "連打するからだよ〜"]), "pupu");
         break;
       case "wrong":
         print('<span class="c-ng">✕ 解除キーがちがいます</span>');
         if (r.jammedNow) {
-          print('<span class="c-m">  ⚠ 何度もまちがえたので、バグリンが' + L + 'をいじりました。' + r.wait + ' 秒間、このロックは解除できません。</span>');
+          print('<span class="c-m">  ⚠ 何度もまちがえたので、バグりんが' + L + 'をいじりました。' + r.wait + ' 秒間、このロックは解除できません。</span>');
           B.say("そんなに連打してもムダだよ〜。しばらく" + L + "はボクがいじっとくね♪", "doya", 5000);
         } else if (SAY.streak[r.streak] || r.streak > 10) {
           const s = SAY.streak[r.streak] || SAY.streak[10]; B.say(s[0], s[1], 4000);
@@ -114,7 +116,7 @@
         if (r.lock.mark.length && st.keys[r.lock.id]) print('<span class="c-dim">  解除キー：</span>' + B.keyHTML(r.lock, st) + '<span class="c-dim">　← 光った文字は、最後のロックで使います</span>');
         if (r.lock.id === "0") print('<span class="c-m">  セクション1・2のロックが外せるようになりました。</span>');
         else if (r.lock.id === "F1") { print('<span class="c-m">  ★ ホームに「ごみ箱」が戻ってきました！</span>'); B.say(okLine(r.lock) || "ご、ごみ箱だけはやめて…！", "aseri", 4000); break; }
-        else if (r.lock.id === "F2") { print('<span class="c-m">  ★ ホームでバグリンの「充電ケーブル」が見えるようになりました！</span>'); B.say(okLine(r.lock) || "そ、そのケーブルにはさわらないで！", "aseri", 4000); break; }
+        else if (r.lock.id === "F2") { print('<span class="c-m">  ★ ホームでバグりんの「充電ケーブル」が見えるようになりました！</span>'); B.say(okLine(r.lock) || "そ、そのケーブルにはさわらないで！", "aseri", 4000); break; }
         else {
           const sec = r.lock.sec, p = B.progress(sec, st);
           print('<span class="c-dim">  ' + "隠されていたものが少し見えるようになった…気がする。（" + p.done + "/" + p.total + "）</span>");
@@ -134,7 +136,7 @@
     const cmd = parts[0].toLowerCase(), args = parts.slice(1);
     if (cmd === "status") status();
     else if (cmd === "unlock") await unlock(args);
-    else if (cmd === "help") { print('<span class="c-ng">help は使えません（バグリンに消されました）</span>'); B.say("教えるわけないじゃーん", "pupu"); }
+    else if (cmd === "help") { print('<span class="c-ng">help は使えません（バグりんに消されました）</span>'); B.say("教えるわけないじゃーん", "pupu"); }
     else if (cmd === "clear") { out.innerHTML = ""; keep(); }
     else if (cmd === "staffreset") {
       if (await B.staffReset(args.join(""))) { history = []; hi = 0; out.innerHTML = ""; print('<span class="c-ok">進み具合と画面の履歴を消しました。（運営用）</span>'); }

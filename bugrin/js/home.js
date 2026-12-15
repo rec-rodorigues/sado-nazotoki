@@ -1,12 +1,12 @@
 // =========================================
-// ホーム：バグリンの説明、ごみ箱と充電ケーブル、バグリン退治
+// ホーム：バグりんの説明、ごみ箱と充電ケーブル、バグりん退治
 // =========================================
 (function () {
   const B = window.Bugrin;
 
-  // ---------- バグリンの説明（オープニングの代わり） ----------
+  // ---------- バグりんの説明（オープニングの代わり） ----------
   const INTRO = [
-    ["doya", "やあ。ボクはバグリン。<br>この REC のサイトは、ボクがのっとったよ！"],
+    ["doya", "やあ。ボクはバグりん。<br>この REC のサイトは、ボクがのっとったよ！"],
     ["niyari", "サイトのあちこちに、ボクがロックをかけておいた。<br>なぞを解いて答えがわかったら、ロックを外せる…らしいよ。"],
     ["shibushibu", "答えを入れる「修理用画面」の使い方は、「修理手順書」に書いてある。<br>…けど、ちょっとだけ書き換えといた。ぷぷっ"],
     ["pupu", "ロックをぜんぶ外したら、ボクを追い出せる…かもね。<br>まあ、ムリだけど！"],
@@ -35,7 +35,7 @@
   });
   document.getElementById("replay-intro").addEventListener("click", showIntro);
 
-  // ---------- バグリンの部屋 ----------
+  // ---------- バグりんの部屋 ----------
   const arena = document.getElementById("arena");
   const boss = document.getElementById("boss");
   const bub = document.getElementById("boss-bub");
@@ -99,7 +99,7 @@
     [outlet, cable, plug].forEach(function (el) { el.classList.toggle("ready", s.cableReady); });
   }
   document.addEventListener("bugrin:apply", function (e) { refresh(e.detail); });
-  // 全ページ共通のセリフ・居眠り（js/fun.js）をホームのバグリンでも
+  // 全ページ共通のセリフ・居眠り（js/fun.js）をホームのバグりんでも
   document.addEventListener("bugrin:say", function (e) { if (!s.defeated) talk(e.detail.text, e.detail.face, e.detail.ms); });
   document.addEventListener("bugrin:sleep", function () { s.sleeping = true; });
   document.addEventListener("bugrin:wake", function () { s.sleeping = false; faceLock = Math.min(faceLock, Date.now() + 2500); });
@@ -117,7 +117,7 @@
         talk("もう…うごけない……", "guttari2", 3000);
       }
     }
-    // 時間がたつと、バグリンが自分でケーブルを差し直す
+    // 時間がたつと、バグりんが自分でケーブルを差し直す
     if (!s.plugged && !s.replugAt && s.weak && now > s.weakUntil && !s.dragging && !s.split) {
       s.replugAt = now;
       talk("じ、自分で差しちゃお〜っと…", "shibushibu", 1500);
@@ -311,7 +311,7 @@
     for (let i = 0; i < 3; i++) {
       const el = document.createElement("img");
       el.className = "mini";
-      el.alt = "バグリン";
+      el.alt = "バグりん";
       el.draggable = false;
       el.src = B.face(faces[i]);
       arena.appendChild(el);

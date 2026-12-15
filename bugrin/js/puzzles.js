@@ -2,7 +2,7 @@
 // 問題の中身（ロックの「🔒」を押すと出る／修理手順書の下にまとまる）
 //   title … 問題のタイトル　body … 問題文（HTML）
 //   hints … ヒント（順に開く）。12/15 の決定で今は使わない（書けば表示される）
-//   open  … 問題を開いたときのバグリンのセリフ　ok … 正解したときのセリフ
+//   open  … 問題を開いたときのバグりんのセリフ　ok … 正解したときのセリフ
 //   init  … 問題に動きがあるとき（間違い探しなど）に呼ばれる
 //   ※ 答えはここに書かない（答えは locks.js のハッシュで判定）
 //   ※ 図は問題ページ「修正版と追加の謎」から書き出したもの
@@ -10,7 +10,7 @@
 window.BUGRIN_PUZZLES = {
  "0": {
   "title": "修理手順書をもとに戻せ",
-  "body": "<p>修理手順書が、バグリンにめちゃくちゃに書き換えられている。手順書を読み解いて、<b>ロック0の解除キー</b>を見つけよう。</p><p class=\"pz-sub\">手順書は上のメニューの「修理手順書」から見られます。</p>",
+  "body": "<p>修理手順書が、バグりんにめちゃくちゃに書き換えられている。手順書を読み解いて、<b>ロック0の解除キー</b>を見つけよう。</p><p class=\"pz-sub\">手順書は上のメニューの「修理手順書」から見られます。</p>",
   "open": "手順書？ ボクがちょっとアレンジしといたよ。おしゃれでしょ？",
   "ok": "え、見えないインク見つけたの？ 目、よすぎない？"
  },
@@ -40,13 +40,13 @@ window.BUGRIN_PUZZLES = {
  },
  "5": {
   "title": "夏合宿の写真の順番がバラバラ！",
-  "body": "<p>夏佐渡合宿の記事の写真8枚が、バグリンにバラバラにされている。<b>正しい順番</b>に並べ替えよう。</p><p class=\"pz-sub\">記事のページで、写真を2枚えらぶと入れ替わります。</p>",
+  "body": "<p>夏佐渡合宿の記事の写真8枚が、バグりんにバラバラにされている。<b>正しい順番</b>に並べ替えよう。</p><p class=\"pz-sub\">記事のページで、写真を2枚えらぶと入れ替わります。</p>",
   "open": "夏合宿の写真、シャッフルしといた〜。思い出、ぐちゃぐちゃ〜",
-  "ok": "夏のごみ拾い…ボク、ごみじゃないからね！？"
+  "ok": "佐渡のごみ拾い…ボク、ごみじゃないからね！？"
  },
  "6": {
   "title": "いたずらされた活動記録",
-  "body": "<div class=\"pz-fig\"><svg viewBox=\"0 0 360 400\" role=\"img\" aria-label=\"バグリンの5つの発言と、活動記録の5つの記事\"><rect x=\"8\" y=\"10\" width=\"64\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#141414\" stroke-width=\"2\"></rect><text x=\"40\" y=\"35\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#141414\">夏佐渡合宿</text><rect x=\"78\" y=\"10\" width=\"64\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#141414\" stroke-width=\"2\"></rect><text x=\"110\" y=\"35\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#141414\">地域ソン</text><rect x=\"148\" y=\"10\" width=\"64\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#141414\" stroke-width=\"2\"></rect><text x=\"180\" y=\"35\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#141414\">佐渡下見</text><rect x=\"218\" y=\"10\" width=\"64\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#141414\" stroke-width=\"2\"></rect><text x=\"250\" y=\"35\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#141414\">春佐渡合宿</text><rect x=\"288\" y=\"10\" width=\"64\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#141414\" stroke-width=\"2\"></rect><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#141414\">交流会</text><circle cx=\"36\" cy=\"96\" r=\"22\" fill=\"#6b2fb3\"></circle><circle cx=\"28\" cy=\"92\" r=\"4\" fill=\"#fff\"></circle><circle cx=\"44\" cy=\"92\" r=\"4\" fill=\"#fff\"></circle><path d=\"M28 104 q8 6 16 0\" stroke=\"#fff\" stroke-width=\"2.5\" fill=\"none\"></path><text x=\"110\" y=\"102\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"900\" fill=\"#6b2fb3\">ぷぷっ</text><circle cx=\"24\" cy=\"150\" r=\"12\" fill=\"#e0402a\"></circle><text x=\"24\" y=\"154.68\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"900\" fill=\"#fff\">1</text><rect x=\"44\" y=\"136\" width=\"310\" height=\"30\" rx=\"14\" fill=\"#ffffff\" stroke=\"#6b2fb3\" stroke-width=\"2\"></rect><text x=\"52\" y=\"156\" font-size=\"11.8\" fill=\"#141414\">「いたずらしたのは、「合宿」がつく記事だよ」</text><circle cx=\"24\" cy=\"200\" r=\"12\" fill=\"#e0402a\"></circle><text x=\"24\" y=\"204.68\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"900\" fill=\"#fff\">2</text><rect x=\"44\" y=\"186\" width=\"310\" height=\"30\" rx=\"14\" fill=\"#ffffff\" stroke=\"#6b2fb3\" stroke-width=\"2\"></rect><text x=\"52\" y=\"206\" font-size=\"11.8\" fill=\"#141414\">「地域ソンには、いたずらしてないよ」</text><circle cx=\"24\" cy=\"250\" r=\"12\" fill=\"#e0402a\"></circle><text x=\"24\" y=\"254.68\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"900\" fill=\"#fff\">3</text><rect x=\"44\" y=\"236\" width=\"310\" height=\"30\" rx=\"14\" fill=\"#ffffff\" stroke=\"#6b2fb3\" stroke-width=\"2\"></rect><text x=\"52\" y=\"256\" font-size=\"11.8\" fill=\"#141414\">「いたずらしたのは、交流会だよ」</text><circle cx=\"24\" cy=\"300\" r=\"12\" fill=\"#e0402a\"></circle><text x=\"24\" y=\"304.68\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"900\" fill=\"#fff\">4</text><rect x=\"44\" y=\"286\" width=\"310\" height=\"30\" rx=\"14\" fill=\"#ffffff\" stroke=\"#6b2fb3\" stroke-width=\"2\"></rect><text x=\"52\" y=\"306\" font-size=\"11.8\" fill=\"#141414\">「いたずらしたのは、佐渡下見か交流会だよ」</text><circle cx=\"24\" cy=\"350\" r=\"12\" fill=\"#e0402a\"></circle><text x=\"24\" y=\"354.68\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"900\" fill=\"#fff\">5</text><rect x=\"44\" y=\"336\" width=\"310\" height=\"30\" rx=\"14\" fill=\"#ffffff\" stroke=\"#6b2fb3\" stroke-width=\"2\"></rect><text x=\"52\" y=\"356\" font-size=\"11.8\" fill=\"#141414\">「夏佐渡合宿にも交流会にも、いたずらしてないよ」</text></svg></div><p class=\"pz-ask\">バグリンが、活動記録の5つの記事のうち1つにいたずらした。バグリンの発言のうち、本当のことは2つだけ。いたずらされた記事は？（記事の名前をひらがなで）</p>",
+  "body": "<div class=\"pz-fig\"><svg viewBox=\"0 0 360 400\" role=\"img\" aria-label=\"バグりんの5つの発言と、活動記録の5つの記事\"><rect x=\"8\" y=\"10\" width=\"64\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#141414\" stroke-width=\"2\"></rect><text x=\"40\" y=\"35\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#141414\">夏佐渡合宿</text><rect x=\"78\" y=\"10\" width=\"64\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#141414\" stroke-width=\"2\"></rect><text x=\"110\" y=\"35\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#141414\">地域ソン</text><rect x=\"148\" y=\"10\" width=\"64\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#141414\" stroke-width=\"2\"></rect><text x=\"180\" y=\"35\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#141414\">佐渡下見</text><rect x=\"218\" y=\"10\" width=\"64\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#141414\" stroke-width=\"2\"></rect><text x=\"250\" y=\"35\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#141414\">春佐渡合宿</text><rect x=\"288\" y=\"10\" width=\"64\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#141414\" stroke-width=\"2\"></rect><text x=\"320\" y=\"35\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#141414\">交流会</text><circle cx=\"36\" cy=\"96\" r=\"22\" fill=\"#6b2fb3\"></circle><circle cx=\"28\" cy=\"92\" r=\"4\" fill=\"#fff\"></circle><circle cx=\"44\" cy=\"92\" r=\"4\" fill=\"#fff\"></circle><path d=\"M28 104 q8 6 16 0\" stroke=\"#fff\" stroke-width=\"2.5\" fill=\"none\"></path><text x=\"110\" y=\"102\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"900\" fill=\"#6b2fb3\">ぷぷっ</text><circle cx=\"24\" cy=\"150\" r=\"12\" fill=\"#e0402a\"></circle><text x=\"24\" y=\"154.68\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"900\" fill=\"#fff\">1</text><rect x=\"44\" y=\"136\" width=\"310\" height=\"30\" rx=\"14\" fill=\"#ffffff\" stroke=\"#6b2fb3\" stroke-width=\"2\"></rect><text x=\"52\" y=\"156\" font-size=\"11.8\" fill=\"#141414\">「いたずらしたのは、「合宿」がつく記事だよ」</text><circle cx=\"24\" cy=\"200\" r=\"12\" fill=\"#e0402a\"></circle><text x=\"24\" y=\"204.68\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"900\" fill=\"#fff\">2</text><rect x=\"44\" y=\"186\" width=\"310\" height=\"30\" rx=\"14\" fill=\"#ffffff\" stroke=\"#6b2fb3\" stroke-width=\"2\"></rect><text x=\"52\" y=\"206\" font-size=\"11.8\" fill=\"#141414\">「地域ソンには、いたずらしてないよ」</text><circle cx=\"24\" cy=\"250\" r=\"12\" fill=\"#e0402a\"></circle><text x=\"24\" y=\"254.68\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"900\" fill=\"#fff\">3</text><rect x=\"44\" y=\"236\" width=\"310\" height=\"30\" rx=\"14\" fill=\"#ffffff\" stroke=\"#6b2fb3\" stroke-width=\"2\"></rect><text x=\"52\" y=\"256\" font-size=\"11.8\" fill=\"#141414\">「いたずらしたのは、交流会だよ」</text><circle cx=\"24\" cy=\"300\" r=\"12\" fill=\"#e0402a\"></circle><text x=\"24\" y=\"304.68\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"900\" fill=\"#fff\">4</text><rect x=\"44\" y=\"286\" width=\"310\" height=\"30\" rx=\"14\" fill=\"#ffffff\" stroke=\"#6b2fb3\" stroke-width=\"2\"></rect><text x=\"52\" y=\"306\" font-size=\"11.8\" fill=\"#141414\">「いたずらしたのは、佐渡下見か交流会だよ」</text><circle cx=\"24\" cy=\"350\" r=\"12\" fill=\"#e0402a\"></circle><text x=\"24\" y=\"354.68\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"900\" fill=\"#fff\">5</text><rect x=\"44\" y=\"336\" width=\"310\" height=\"30\" rx=\"14\" fill=\"#ffffff\" stroke=\"#6b2fb3\" stroke-width=\"2\"></rect><text x=\"52\" y=\"356\" font-size=\"11.8\" fill=\"#141414\">「夏佐渡合宿にも交流会にも、いたずらしてないよ」</text></svg></div><p class=\"pz-ask\">バグりんが、活動記録の5つの記事のうち1つにいたずらした。バグりんの発言のうち、本当のことは2つだけ。いたずらされた記事は？（記事の名前をひらがなで）</p>",
   "open": "ボク、ウソつかないよ？ …たぶんね",
   "ok": "な、なんでボクのウソがわかったの！？"
  },
@@ -66,7 +66,7 @@ window.BUGRIN_PUZZLES = {
   "title": "3枚のカード",
   "body": "<div class=\"pz-fig\"><svg viewBox=\"0 0 360 172\" role=\"img\" aria-label=\"ハートのエース、ダイヤの2、クラブのエース\"><rect x=\"24\" y=\"16\" width=\"96\" height=\"140\" rx=\"10\" fill=\"#fff\" stroke=\"#141414\" stroke-width=\"2.5\"></rect><text x=\"36\" y=\"42\" font-size=\"22\" font-weight=\"900\" fill=\"#d8262b\">A</text><text x=\"36\" y=\"62\" font-size=\"18\" fill=\"#d8262b\">♥</text><text x=\"72\" y=\"104\" text-anchor=\"middle\" font-size=\"46\" fill=\"#d8262b\">♥</text><rect x=\"136\" y=\"16\" width=\"96\" height=\"140\" rx=\"10\" fill=\"#fff\" stroke=\"#141414\" stroke-width=\"2.5\"></rect><text x=\"148\" y=\"42\" font-size=\"22\" font-weight=\"900\" fill=\"#d8262b\">2</text><text x=\"148\" y=\"62\" font-size=\"18\" fill=\"#d8262b\">♦</text><text x=\"184\" y=\"104\" text-anchor=\"middle\" font-size=\"46\" fill=\"#d8262b\">♦</text><rect x=\"248\" y=\"16\" width=\"96\" height=\"140\" rx=\"10\" fill=\"#fff\" stroke=\"#141414\" stroke-width=\"2.5\"></rect><text x=\"260\" y=\"42\" font-size=\"22\" font-weight=\"900\" fill=\"#141414\">A</text><text x=\"260\" y=\"62\" font-size=\"18\" fill=\"#141414\">♣</text><text x=\"296\" y=\"104\" text-anchor=\"middle\" font-size=\"46\" fill=\"#141414\">♣</text></svg></div><p class=\"pz-ask\">3枚が表す言葉は？（3文字）</p>",
   "open": "トランプしよ〜。ボク、ババ抜きは強いよ？",
-  "ok": "俳句、詠んじゃう？ 「バグリンが　サイトのっとる　ぷぷぷぷっ」"
+  "ok": "俳句、詠んじゃう？ 「バグりんが　サイトのっとる　ぷぷぷぷっ」"
  },
  "10": {
   "title": "3色のブロック",
@@ -81,20 +81,20 @@ window.BUGRIN_PUZZLES = {
   "ok": "金木犀のいいにおい…って、うっとりしてる場合じゃない！"
  },
  "12": {
-  "title": "バグリンのお部屋（間違い探し）",
-  "body": "<div class=\"spot\"><div class=\"spot-pair\"><img src=\"assets/puzzles/spot_L.jpg\" alt=\"バグリンの部屋（左）\"><div class=\"spot-r\"><img src=\"assets/puzzles/spot_R.jpg\" alt=\"バグリンの部屋（右）。ちがうところを押せる\"><div class=\"spot-key\"></div></div></div><p class=\"spot-n\">右の絵でちがうところを押そう：<b>0</b> / 5 こ見つけた</p></div><p class=\"pz-ask\">左と右で、ちがうところが5つある。ぜんぶ見つけたら…？ ぷぷっ</p>",
+  "title": "バグりんのお部屋（間違い探し）",
+  "body": "<div class=\"spot\"><div class=\"spot-pair\"><img src=\"assets/puzzles/spot_L.jpg\" alt=\"バグりんの部屋（左）\"><div class=\"spot-r\"><img src=\"assets/puzzles/spot_R.jpg\" alt=\"バグりんの部屋（右）。ちがうところを押せる\"><div class=\"spot-key\"></div></div></div><p class=\"spot-n\">右の絵でちがうところを押そう：<b>0</b> / 5 こ見つけた</p></div><p class=\"pz-ask\">左と右で、ちがうところが5つある。ぜんぶ見つけたら…？ ぷぷっ</p>",
   "open": "ボクのお部屋、勝手にのぞかないでよ〜。かわいいでしょ？",
   "ok": "電気いっぱい…ボクのおやつ、見られちゃった…"
  },
  "F1": {
   "title": "ごみ箱を取り戻せ",
-  "body": "<p>ロック1〜5の解除キーで<b class=\"glow\">光った文字</b>を並べ替えると、バグリンがいちばん言われたくない言葉になる。（6文字）</p>",
+  "body": "<p>ロック1〜5の解除キーで<b class=\"glow\">光った文字</b>を並べ替えると、バグりんがいちばん言われたくない言葉になる。（6文字）</p>",
   "open": "光った文字？ べ、べつに並べなくていいよ…",
   "ok": "その言葉だけは言っちゃダメって言ったのに〜！"
  },
  "F2": {
   "title": "充電ケーブルを見つけろ",
-  "body": "<p>ロック6〜12の解除キーで<b class=\"glow\">光った文字</b>を並べ替えると、バグリンがいちばん起きてほしくないことになる。（9文字）</p>",
+  "body": "<p>ロック6〜12の解除キーで<b class=\"glow\">光った文字</b>を並べ替えると、バグりんがいちばん起きてほしくないことになる。（9文字）</p>",
   "open": "これ解かれたら、ボク、ほんとにピンチなんだけど…",
   "ok": "ヤバいヤバい！！ボクの弱点がばれちゃう～！"
  }
@@ -102,7 +102,7 @@ window.BUGRIN_PUZZLES = {
 
 // ---------- ロック12：間違い探し ----------
 (function () {
-  // 絵の大きさ 1944×1548 のときの位置と半径（窓の星・時計の長い針・ぷぷつ・本の色・バグリンの「！」）
+  // 絵の大きさ 1944×1548 のときの位置と半径（窓の星・時計の長い針・ぷぷつ・本の色・バグりんの「！」）
   const SPOTS = [[480, 270, 60], [872, 300, 120], [1168, 876, 70], [1672, 322, 80], [262, 1062, 80]];
   const KEY = "7720e3c2daf2b99e7a34b5ecd5941363b2daa31206";
   const SAY = ["げっ、見つかった…", "そ、そこはたまたまだよ", "ちょ、見すぎ！", "あと少しとか言わないで…"];

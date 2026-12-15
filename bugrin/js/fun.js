@@ -1,6 +1,6 @@
 // =========================================
-// バグリンのいたずら（全ページ共通のおまけ）
-//   1. カーソル泥棒        … ときどきカーソルがバグリンになる
+// バグりんのいたずら（全ページ共通のおまけ）
+//   1. カーソル泥棒        … ときどきカーソルがバグりんになる
 //   2. 逃げるボタン        … class="dodgy" のボタンは1回目だけ逃げる（問題の「とじる」は3回に1回くらい）
 //   4. 放置すると寝る      … しばらく操作がないと寝る
 //   6. 偽の警告ポップアップ … たまに出る（変顔つき・最大2回）
@@ -45,8 +45,17 @@
   const dodged = new Set();
   function dodgeKey(el) { return el.id || el.className.replace(/\s+/g, "."); }
   function jump(el) {
-    const dx = (Math.random() < 0.5 ? -1 : 1) * (50 + Math.random() * 60);
-    const dy = (Math.random() < 0.5 ? -1 : 1) * (10 + Math.random() * 20);
+    // 逃げた先が親の枠や画面の外に出て押せなくならないように、行ける方向に逃げる
+    const r = el.getBoundingClientRect(), p = (el.parentElement || document.body).getBoundingClientRect();
+    const box = { l: Math.max(p.left, 0) + 4, r: Math.min(p.right, window.innerWidth) - 4, t: Math.max(p.top, 0) + 2, b: Math.min(p.bottom, window.innerHeight) - 2 };
+    function pickD(lo, hi, minA, maxA) {
+      const a = minA + Math.random() * (maxA - minA);
+      const dirs = [-1, 1].filter(function (s) { return s < 0 ? lo >= a : hi >= a; });
+      if (dirs.length) return dirs[Math.floor(Math.random() * dirs.length)] * a;
+      return lo > hi ? -Math.max(0, lo) : Math.max(0, hi);
+    }
+    const dx = pickD(r.left - box.l, box.r - r.right, 50, 110);
+    const dy = pickD(r.top - box.t, box.b - r.bottom, 10, 30);
     el.style.transition = "transform .18s cubic-bezier(.3,1.6,.6,1)";
     el.style.transform = "translate(" + dx + "px," + dy + "px) rotate(" + (dx > 0 ? 8 : -8) + "deg)";
     B.say(pick(["おっと、押させないよ〜", "ヒョイッ", "そのボタン、逃げまーす"]), "nigeru", 1800);

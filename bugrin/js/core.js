@@ -1,9 +1,9 @@
 // =========================================
-// バグリン謎解き：全ページ共通
+// バグりん謎解き：全ページ共通
 //   ・進み具合の保存（この端末の localStorage）
 //   ・答えの判定（js/locks.js のハッシュと照合）
 //   ・ヘッダー／フッターの表示、直った部分の切り替え
-//   ・画面の端にいるバグリン
+//   ・画面の端にいるバグりん
 // =========================================
 (function () {
   const LOCKS = window.BUGRIN_LOCKS || [];
@@ -11,7 +11,7 @@
   const LOGKEY = "bugrin-console-v1";   // 修理用画面の履歴
   const PUZZLES = window.BUGRIN_PUZZLES || {};
   const CONFIG = {
-    sequential: true, // true: セクション1が終わるまでセクション2のロックは外せない
+    sequential: false, // true: セクション1が終わるまでセクション2のロックは外せない（12/15：同時に進められるように false）
     // 総当たり対策：同じロックを windowMs 以内に misses 回まちがえると、lockMs のあいだ受け付けない
     jam: { misses: 5, windowMs: 2 * 60 * 1000, lockMs: 60 * 1000 }
   };
@@ -124,7 +124,7 @@
 
   // ---------- 画面 ----------
   const NAV = [
-    ["index.html", "ホーム"], ["katsudo.html", "活動記録"], ["gallery.html", "ギャラリー"], ["manual.html", '<span class="n">修理手順書</span><span class="h">見ないでいいやつ</span>']
+    ["index.html", "ホーム"], ["katsudo.html", "活動記録"], ["gallery.html", "ギャラリー"], ["manual.html", "MANUAL"]
   ];
   function renderChrome() {
     const here = location.pathname.split("/").pop() || "index.html";
@@ -138,14 +138,15 @@
         '<span class="lockmark">🔒 ロック1</span><span class="fixedmark">修理済み</span></a>' +
         "<nav>" + NAV.map(function (n) {
           const on = (here === n[0] || (n[0] === "katsudo.html" && here === "natsu.html")) ? ' class="on"' : "";
-          return '<a href="' + n[0] + '"' + on + ">" + n[1] + "</a>";
+          const label = n[1] !== "MANUAL" ? n[1] : (load().solved["0"] ? "修理手順書" : '<span class="n">修理手順書</span><span class="h">見ないでいいやつ</span>');
+          return '<a href="' + n[0] + '"' + on + ">" + label + "</a>";
         }).join("") + "</nav></header>";
     }
     const f = document.getElementById("site-footer");
     if (f) {
       f.innerHTML =
         '<footer class="site"><a class="copy" href="repair.html" title="">©</a> 2026 ' +
-        '<span class="h">バグリン（無断転載していいよ）</span><span class="n">環境ロドリゲス REC</span></footer>';
+        '<span class="h">バグりん（無断転載していいよ）</span><span class="n">環境ロドリゲス REC</span></footer>';
     }
   }
   function apply() {
@@ -160,7 +161,7 @@
     document.dispatchEvent(new CustomEvent("bugrin:apply", { detail: st }));
   }
 
-  // ---------- バグリン ----------
+  // ---------- バグりん ----------
   const FACES = {
     niyari: "niyari", pupu: "pupu", chi: "chi", wink: "wink", doya: "doya", shibushibu: "shibushibu",
     aseri: "aseri", nigeru: "nigeru", bikkuri: "bikkuri", guttari1: "guttari1", guttari2: "guttari2",
@@ -180,7 +181,7 @@
     if (document.body.hasAttribute("data-no-resident")) return;
     resImg = document.createElement("img");
     resImg.className = "resident";
-    resImg.alt = "バグリン";
+    resImg.alt = "バグりん";
     resImg.src = face("niyari");
     resBub = document.createElement("div");
     resBub.className = "resident-bub";

@@ -10,7 +10,7 @@
   const CAP = {"p_075767": "ビーチクリーン", "p_fa2fe7": "帰りのフェリー", "p_87fdbe": "坂野酒店の前で", "p_abc240": "岩場に登る", "p_c34e27": "フェリーで佐渡へ", "p_28fb5f": "浜焼き", "p_9e08c3": "棚田を見下ろす展望台", "p_509214": "夕暮れの海"};
   const START = ["p_509214", "p_fa2fe7", "p_c34e27", "p_abc240", "p_075767", "p_9e08c3", "p_28fb5f", "p_87fdbe"];
   const OK = "d0cca74cfe33ec352bbffc4c163984a16056752b028e57823f8bef608c0a80b2";
-  const KEY = "ce0d15819c0faf9d05e531e4d35c5d5def0531b8a633431c";
+  const KEY = "ce0d2a819c02af9d05e531e4d35c5d5def0531b8a633431c";
   let sel = -1;
 
   function order() { const st = B.load(); return (st.sort && st.sort.length === START.length) ? st.sort : START.slice(); }
