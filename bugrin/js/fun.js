@@ -1,9 +1,9 @@
 // =========================================
 // バグリンのいたずら（全ページ共通のおまけ）
 //   1. カーソル泥棒        … ときどきカーソルがバグリンになる
-//   2. 逃げるボタン        … class="dodgy" のボタンは1回目だけ逃げる
+//   2. 逃げるボタン        … class="dodgy" のボタンは1回目だけ逃げる（問題の「とじる」は3回に1回くらい）
 //   4. 放置すると寝る      … しばらく操作がないと寝る
-//   6. 偽の警告ポップアップ … たまに出る（変顔つき）
+//   6. 偽の警告ポップアップ … たまに出る（変顔つき・最大2回）
 //  12. 時間経過の煽り      … 開始から○分でひとこと
 // =========================================
 (function () {
@@ -14,7 +14,8 @@
     cursorFor: 5,               // 秒：泥棒されている時間
     sleepAfter: 60,             // 秒：放置で寝るまで
     warnFirst: 4 * 60,          // 秒：最初の偽警告まで（開始から）
-    warnEvery: [5 * 60, 8 * 60] // 秒：偽警告の間隔
+    warnEvery: [5 * 60, 8 * 60], // 秒：偽警告の間隔
+    warnMax: 2                  // 回：偽警告は最大この回数まで
   };
   function active() {
     const st = B.load();
@@ -121,8 +122,10 @@
       const start = st.startedAt || now;
       if (now - start < FUN.warnFirst * 1000) return;
       const next = B.getItem("bugrin-warn-next") || 0;
-      if (now < next) return;
+      if (now < next || (st.warnCount || 0) >= FUN.warnMax) return;
       B.setItem("bugrin-warn-next", now + rand(FUN.warnEvery) * 1000);
+      st.warnCount = (st.warnCount || 0) + 1;
+      B.save(st);
       showWarn();
     }, 5000);
   }

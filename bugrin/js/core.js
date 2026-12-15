@@ -205,7 +205,7 @@
   }
 
   // ---------- 問題（ロックの🔒を押すと出る） ----------
-  const TAUNT = ["ぷぷっ、解けるもんなら解いてみな", "これはむずかしいよ〜", "ボクの自信作だよ", "ヒント？ …どうしてもって言うなら、見れば？"];
+  const TAUNT = ["ぷぷっ、解けるもんなら解いてみな", "これはむずかしいよ〜", "ボクの自信作だよ", "ヒント？ あげないよ〜"];
   function puzzleOf(lock) {
     const p = PUZZLES[lock.id] || {};
     return {
@@ -284,7 +284,7 @@
     }
     ov.innerHTML = '<div class="pz-card">' + puzzleHTML(lock, st) +
       '<div class="pz-foot">' + (first ? "📋 この問題は「修理手順書」の下にまとめておいたよ。" : "📋 この問題は「修理手順書」の下でも見られます。") +
-      '<button class="pz-close dodgy" type="button">とじる ✕</button></div>' +
+      '<button class="pz-close' + (Math.random() < 1 / 3 ? ' dodgy" id="pzc-' + Date.now() : "") + '" type="button">とじる ✕</button></div>' +
       '<img class="pz-bug" src="' + face("niyari") + '" alt=""><div class="pz-bub">' + TAUNT[Math.floor(Math.random() * TAUNT.length)] + "</div></div>";
     ov.classList.add("show");
     initPuzzles(ov);

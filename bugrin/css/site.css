@@ -27,7 +27,7 @@ header.site { display: flex; align-items: center; justify-content: space-between
 .logo small { font-size: 13px; margin-left: 12px; color: var(--sub); letter-spacing: 0; font-family: "Noto Serif JP", serif; }
 .rec { position: relative; }
 nav a { margin-left: 28px; font-weight: 700; font-size: 16px; position: relative; padding-bottom: 4px; }
-nav a.on { border-bottom: 3px solid var(--gold); }
+nav a.on { background: var(--green); color: var(--cream); border-radius: 999px; padding: 4px 14px; }
 footer.site { margin-top: 56px; padding: 22px; text-align: center; background: var(--green); color: var(--cream); font-size: 13px; }
 .copy { cursor: default; }
 
@@ -73,9 +73,7 @@ body.hacked .new { font-size: 16px; color: var(--neon-bg); background: var(--yel
 body.hacked .logo.fixed { background: var(--cream); color: var(--green); padding: 4px 14px; border-radius: 12px; }
 body.hacked .logo.fixed small { color: var(--sub); }
 body.hacked nav a { color: #fff; font-family: "RocknRoll One", sans-serif; transition: transform .15s; }
-body.hacked nav a.on { border: 0; }
-body.hacked nav a.on::after { content: ""; position: absolute; left: 30px; top: 30px; width: 60px; height: 4px; background: var(--yellow); transform: rotate(25deg); transition: .2s; }
-body.hacked nav a:hover::after { left: 80px; top: 40px; transform: rotate(-30deg); } /* 下線が逃げる */
+body.hacked nav a.on { background: var(--yellow); color: var(--neon-bg); border-radius: 999px; padding: 4px 14px; display: inline-block; transform: rotate(-4deg); box-shadow: 3px 3px 0 var(--neon-bg); }
 body.hacked footer.site { background: var(--yellow); color: var(--neon-bg); font-family: "Dela Gothic One", sans-serif; font-size: 18px; }
 body.hacked .page-title { font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 40px; color: var(--yellow); transform: rotate(-2deg); text-shadow: 4px 4px 0 var(--neon-bg); }
 body.hacked .lead { color: #ffd6ec; }
