@@ -38,7 +38,8 @@
         list.forEach(function (l) {
           const mark = st.solved[l.id] ? '<span class="c-ok">✓</span>' : (l.final && !B.progress(sec, st).finalOpen ? '<span class="c-dim">…</span>' : '<span class="c-ng">🔒</span>');
           const label = l.final && !B.progress(sec, st).finalOpen ? "？？？（ほかのロックを全部外すと現れる）" : esc(l.label);
-          print('   ' + mark + " ロック" + esc(l.id) + "  " + label);
+          const key = st.solved[l.id] && st.keys[l.id] ? '  <span class="c-dim">解除キー：</span>' + B.keyHTML(l, st) : "";
+          print('   ' + mark + " ロック" + esc(l.id) + "  " + label + key);
         });
       }
     }
@@ -85,6 +86,10 @@
     const L = r.lock ? "ロック" + esc(r.lock.id) : "";
     switch (r.status) {
       case "nolock": print('<span class="c-ng">✕ ロック' + esc(id) + ' は見つかりません。</span>'); B.say("そんなロック、かけてないよ〜", "niyari"); break;
+      case "noagree":
+        print('<span class="c-ng">✕ 手順書の注意事項に同意していません</span>');
+        B.say("同意もしないで修理する気〜？ ぷぷっ", "pupu", 3500);
+        break;
       case "already": print('<span class="c-dim">' + L + " はもう解除されています。</span>"); break;
       case "closed0": print('<span class="c-ng">✕ まずセクション0（修理手順書）のロックを外してください。</span>'); break;
       case "closed1": print('<span class="c-ng">✕ セクション2はまだ開いていません。先にごみ箱を取り戻してください。</span>'); break;
@@ -105,6 +110,7 @@
       case "ok": {
         print('<span class="c-ok">✓ ' + L + "（" + esc(r.lock.label) + "）を解除しました。サイトの一部が修理されました。</span>");
         const st = B.load();
+        if (r.lock.mark.length && st.keys[r.lock.id]) print('<span class="c-dim">  解除キー：</span>' + B.keyHTML(r.lock, st) + '<span class="c-dim">　← 光った文字は、最後のロックで使います</span>');
         if (r.lock.id === "0") print('<span class="c-m">  セクション1・2のロックが外せるようになりました。</span>');
         else if (r.lock.id === "F1") { print('<span class="c-m">  ★ ホームに「ごみ箱」が戻ってきました！</span>'); B.say("ご、ごみ箱だけはやめて…！", "aseri", 4000); break; }
         else if (r.lock.id === "F2") { print('<span class="c-m">  ★ ホームでバグリンの「充電ケーブル」が見えるようになりました！</span>'); B.say("そ、そのケーブルにはさわらないで！", "aseri", 4000); break; }

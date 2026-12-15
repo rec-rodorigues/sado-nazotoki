@@ -43,6 +43,7 @@
     const v = getItem(KEY);
     const st = (v && v.solved) ? v : { solved: {}, introSeen: false, defeated: false };
     st.seen = st.seen || {};
+    st.keys = st.keys || {};
     return st;
   }
   function save(st) { setItem(KEY, st); }
@@ -54,9 +55,17 @@
     t = t.replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); });
     return t.replace(/[\s・、。,.!！?？「」『』()（）\-]/g, "");
   }
-  async function hash(salt, text) {
-    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("bugrin:" + salt + ":" + normalize(text)));
-    return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+  async function sha(text) {
+    return new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
+  }
+  function hex(bytes) { return Array.from(bytes).map(function (b) { return b.toString(16).padStart(2, "0"); }).join(""); }
+  async function hash(salt, text) { return hex(await sha("bugrin:" + salt + ":" + normalize(text))); }
+  // 暗号化した文字列を、鍵になる文字列で戻す（正解した人だけが中身を読める）
+  async function decrypt(encHex, seed) {
+    const pad = await sha(seed);
+    const b = new Uint8Array(encHex.length / 2);
+    for (let i = 0; i < b.length; i++) b[i] = parseInt(encHex.substr(i * 2, 2), 16) ^ pad[i];
+    try { return new TextDecoder("utf-8", { fatal: true }).decode(b); } catch (e) { return ""; }
   }
   function findLock(id) {
     id = String(id || "").normalize("NFKC").toUpperCase();
@@ -77,19 +86,21 @@
     st = st || load();
     return LOCKS.filter(function (l) { return st.solved[l.id]; }).length / Math.max(1, LOCKS.length);
   }
-  // 戻り値 status: ok / wrong / nolock / already / closed0 / closed1 / notyet / jammed
+  // 戻り値 status: ok / wrong / nolock / already / noagree / closed0 / closed1 / notyet / jammed
   async function tryUnlock(id, answer) {
     const st = load();
     const lock = findLock(id);
     if (!lock) return { status: "nolock" };
     if (st.solved[lock.id]) return { status: "already", lock: lock };
+    if (!st.agreed) return { status: "noagree", lock: lock };
     if (lock.sec >= 1 && !st.solved["0"]) return { status: "closed0", lock: lock };
     if (CONFIG.sequential && lock.sec === 2 && !progress(1, st).finalSolved) return { status: "closed1", lock: lock };
     if (lock.final && !progress(lock.sec, st).finalOpen) return { status: "notyet", lock: lock };
     st.miss = st.miss || {}; st.jam = st.jam || {};
     const now = Date.now();
     if (st.jam[lock.id] && st.jam[lock.id] > now) return { status: "jammed", lock: lock, wait: Math.ceil((st.jam[lock.id] - now) / 1000) };
-    if ((await hash(lock.id, answer)) !== lock.hash) {
+    const k = lock.hash.indexOf(await hash(lock.id, answer));
+    if (k < 0) {
       const J = CONFIG.jam;
       const list = (st.miss[lock.id] || []).filter(function (t) { return now - t < J.windowMs; });
       list.push(now);
@@ -102,8 +113,9 @@
     }
     st.wrongStreak = 0;
     st.solved[lock.id] = Date.now();
+    st.keys[lock.id] = await decrypt(lock.enc[k], "bugrin-enc:" + lock.id + ":" + normalize(answer));
     save(st);
-    return { status: "ok", lock: lock };
+    return { status: "ok", lock: lock, key: st.keys[lock.id] };
   }
   async function staffReset(pass) {
     if ((await hash("staff", pass)) !== window.BUGRIN_STAFF) return false;
@@ -193,22 +205,68 @@
   }
 
   // ---------- 問題（ロックの🔒を押すと出る） ----------
-  const TAUNT = ["ぷぷっ、解けるもんなら解いてみな", "これはむずかしいよ〜", "ボクの自信作だよ", "ヒント？ あげないよ〜"];
+  const TAUNT = ["ぷぷっ、解けるもんなら解いてみな", "これはむずかしいよ〜", "ボクの自信作だよ", "ヒント？ …どうしてもって言うなら、見れば？"];
   function puzzleOf(lock) {
     const p = PUZZLES[lock.id] || {};
     return {
       title: p.title || lock.label,
-      body: p.body || '<p class="pz-tbd">（問題はあとで入れる）</p>'
+      body: p.body || '<p class="pz-tbd">（問題はあとで入れる）</p>',
+      hints: p.hints || [],
+      init: p.init
     };
+  }
+  // 解除キーを、光る文字つきで表示する
+  function keyHTML(lock, st) {
+    const k = st.keys[lock.id];
+    if (!k) return "";
+    return Array.from(k).map(function (c, i) {
+      return lock.mark.indexOf(i) >= 0 ? '<b class="glow">' + c + "</b>" : "<span>" + c + "</span>";
+    }).join("");
+  }
+  // 最後のロック用：同じセクションで光った文字を集める
+  function lettersHTML(sec, st) {
+    const list = LOCKS.filter(function (l) { return l.sec === sec && !l.final; });
+    return '<div class="pz-letters"><span class="lbl">これまでに光った文字</span>' + list.map(function (l) {
+      const k = st.keys[l.id];
+      return l.mark.map(function (i) { return k ? '<b class="glow">' + Array.from(k)[i] + "</b>" : '<b class="empty">？</b>'; }).join("");
+    }).join("") + "</div>";
   }
   function puzzleHTML(lock, st) {
     const p = puzzleOf(lock);
     const done = !!st.solved[lock.id];
+    const hints = p.hints.map(function (h, i) {
+      return '<button type="button" class="pz-hint-btn" data-i="' + i + '">ヒント' + (i + 1) + '</button><p class="pz-hint">' + h + "</p>";
+    }).join("");
     return '<div class="pz-head"><span class="pz-no">' + (lock.final ? "最後のロック " : "ロック") + lock.id + '</span>' +
       '<span class="pz-title">' + p.title + '</span>' +
       '<span class="pz-state ' + (done ? "ok" : "ng") + '">' + (done ? "解除済み" : "ロック中") + "</span></div>" +
-      '<div class="pz-body">' + p.body + "</div>";
+      '<div class="pz-body" data-pz="' + lock.id + '">' + p.body + "</div>" +
+      (lock.final ? lettersHTML(lock.sec, st) : "") +
+      (done && st.keys[lock.id] ? '<div class="pz-key"><span class="lbl">解除キー</span>' + keyHTML(lock, st) + "</div>" : "") +
+      (!done && hints ? '<div class="pz-hints">' + hints + "</div>" : "");
   }
+  // 問題ごとの動き（間違い探しなど）を取りつける
+  function initPuzzles(root) {
+    root.querySelectorAll(".pz-body[data-pz]").forEach(function (el) {
+      const lock = findLock(el.getAttribute("data-pz"));
+      const p = lock && PUZZLES[lock.id];
+      if (p && typeof p.init === "function") p.init(el, lock);
+    });
+  }
+  const HINTSAY = ["しょうがないなぁ…ちょっとだけだよ", "えー、もうヒント見るの？ ぷぷっ", "これで解けなかったら笑うからね", "ヒント見ても解けないと思うけど〜"];
+  document.addEventListener("click", function (e) {
+    const b = e.target.closest(".pz-hint-btn");
+    if (!b) return;
+    b.classList.add("open");
+    const t = b.nextElementSibling;
+    if (t) t.classList.add("open");
+    const line = HINTSAY[Math.floor(Math.random() * HINTSAY.length)];
+    const card = b.closest(".pz-card");
+    if (card && card.querySelector(".pz-bub")) {
+      card.querySelector(".pz-bub").textContent = line;
+      card.querySelector(".pz-bug").src = face("shibushibu");
+    } else say(line, "shibushibu", 3000);
+  });
   function showPuzzle(id) {
     const lock = findLock(id);
     if (!lock) return;
@@ -229,6 +287,7 @@
       '<button class="pz-close dodgy" type="button">とじる ✕</button></div>' +
       '<img class="pz-bug" src="' + face("niyari") + '" alt=""><div class="pz-bub">' + TAUNT[Math.floor(Math.random() * TAUNT.length)] + "</div></div>";
     ov.classList.add("show");
+    initPuzzles(ov);
   }
   // 修理手順書の下：一度見た問題の一覧
   function renderPuzzleList(st) {
@@ -240,6 +299,7 @@
     box.innerHTML = list.length ? list.map(function (l) {
       return '<div class="pz-item' + (st.solved[l.id] ? " solved" : "") + '">' + puzzleHTML(l, st) + "</div>";
     }).join("") : '<p class="pz-empty">まだ確認した問題はありません。サイトのあちこちにある「🔒 ロック」を押すと、問題がここに集まります。</p>';
+    initPuzzles(box);
   }
   document.addEventListener("click", function (e) {
     const m = e.target.closest(".lockmark");
@@ -280,6 +340,6 @@
   window.Bugrin = {
     LOCKS: LOCKS, CONFIG: CONFIG, load: load, save: save, reset: reset, normalize: normalize,
     findLock: findLock, progress: progress, tryUnlock: tryUnlock, staffReset: staffReset,
-    apply: apply, say: say, face: face, ratio: ratio, getItem: getItem, setItem: setItem, LOGKEY: LOGKEY, showPuzzle: showPuzzle
+    apply: apply, say: say, keyHTML: keyHTML, sha: sha, hex: hex, decrypt: decrypt, face: face, ratio: ratio, getItem: getItem, setItem: setItem, LOGKEY: LOGKEY, showPuzzle: showPuzzle
   };
 })();
