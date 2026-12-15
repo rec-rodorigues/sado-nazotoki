@@ -387,6 +387,20 @@
     document.getElementById("ending").classList.remove("show");
   });
 
+  // ---------- 退治したあと：月の右からときどきひょこっと出てくる ----------
+  function peekLoop() {
+    const p = document.getElementById("peek");
+    if (!p) return;
+    setTimeout(function () {
+      if (B.load().defeated && !document.hidden && !document.getElementById("ending").classList.contains("show")) {
+        p.classList.add("out");
+        setTimeout(function () { p.classList.remove("out"); }, 1400 + 1800);
+      }
+      peekLoop();
+    }, 15000 + Math.random() * 25000);
+  }
+  peekLoop();
+
   // ---------- はじめに ----------
   document.addEventListener("DOMContentLoaded", function () {
     const st = B.load();

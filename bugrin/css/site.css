@@ -371,3 +371,20 @@ body.hacked [data-lock="5"]:not(.fixed) .sortcard.sel { transform: translateY(-6
 /* 活動記録：ロック6のおしらせ */
 .note6 { position: relative; padding: 18px 24px; margin-bottom: 18px; }
 .note6 ol { margin: 6px 0 0; padding-left: 1.4em; }
+
+/* ---------- エンディング：手紙・ひょっこりバグりん ---------- */
+.ending-in { max-width: 640px; padding: 20px; }
+.letter { text-align: left; background: #fffdf5; border: 1px solid #d9cfb5; border-radius: 6px; padding: 18px 26px; margin: 16px auto 20px;
+  box-shadow: 0 6px 16px #0002; transform: rotate(-1deg); font-family: "Yomogi", cursive;
+  background-image: repeating-linear-gradient(transparent 0 33px, #e8dfc8 33px 34px); }
+.letter .lt-head { font-family: "Shippori Mincho", serif; font-weight: 800; color: var(--green); margin-bottom: 8px; }
+.letter p { margin: 0; line-height: 34px; font-size: 17px; }
+.letter .lt-sign { text-align: right; margin-top: 6px; }
+.card .ph .trash-pic { object-fit: contain; background: #e9f1df; padding: 10px; }
+.hero .sun { z-index: 2; }
+.peek { display: none; position: absolute; right: 122px; top: 52px; width: 88px; z-index: 1; transition: transform 1.4s ease-in-out; pointer-events: none; }
+body.restored .peek { display: block; }
+.peek.out { transform: translateX(68px) rotate(8deg); }
+.card-new { display: none; order: -1; }
+body.restored .card-new { display: block; }
+body.restored .cards { grid-template-columns: repeat(5, 1fr); }
