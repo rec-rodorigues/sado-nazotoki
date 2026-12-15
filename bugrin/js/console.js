@@ -62,6 +62,7 @@
     // 連続でまちがえたとき（3回・6回・10回〜）
     streak: { 3: ["3回連続〜！ ぷぷっ", "pupu"], 6: ["…だいじょうぶ？ 手順書読んだ？", "shibushibu"], 10: ["ここまでくると、ちょっとかわいそうになってきた…", "shibushibu"] }
   };
+  function okLine(lock) { return ((window.BUGRIN_PUZZLES || {})[lock.id] || {}).ok; }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function tier() { const r = B.ratio(); return r < 0.34 ? 0 : (r < 0.7 ? 1 : 2); }
   function react(kind, ms) { const s = pick(SAY[kind][tier()]); B.say(s[0], s[1], ms); }
@@ -93,7 +94,7 @@
       case "already": print('<span class="c-dim">' + L + " はもう解除されています。</span>"); break;
       case "closed0": print('<span class="c-ng">✕ まずセクション0（修理手順書）のロックを外してください。</span>'); break;
       case "closed1": print('<span class="c-ng">✕ セクション2はまだ開いていません。先にごみ箱を取り戻してください。</span>'); break;
-      case "notyet": print('<span class="c-ng">✕ ' + L + " は、同じセクションのほかのロックを全部外すと解除できます。</span>"); B.say("まだまだだね〜", "niyari"); break;
+      case "notyet": print('<span class="c-ng">✕ ' + L + " は、同じセクションのほかのロックを全部外すと解除できます。</span>"); B.say("それはまだはやいんじゃない〜", "niyari"); break;
       case "jammed":
         print('<span class="c-ng">✕ ' + L + ' はバグリンにいじられていて、今は受け付けません。（あと ' + r.wait + ' 秒）</span>');
         B.say(pick(["まだいじってる途中だよ〜", "ちょっと待ってて〜 ぷぷっ", "連打するからだよ〜"]), "pupu");
@@ -112,14 +113,15 @@
         const st = B.load();
         if (r.lock.mark.length && st.keys[r.lock.id]) print('<span class="c-dim">  解除キー：</span>' + B.keyHTML(r.lock, st) + '<span class="c-dim">　← 光った文字は、最後のロックで使います</span>');
         if (r.lock.id === "0") print('<span class="c-m">  セクション1・2のロックが外せるようになりました。</span>');
-        else if (r.lock.id === "F1") { print('<span class="c-m">  ★ ホームに「ごみ箱」が戻ってきました！</span>'); B.say("ご、ごみ箱だけはやめて…！", "aseri", 4000); break; }
-        else if (r.lock.id === "F2") { print('<span class="c-m">  ★ ホームでバグリンの「充電ケーブル」が見えるようになりました！</span>'); B.say("そ、そのケーブルにはさわらないで！", "aseri", 4000); break; }
+        else if (r.lock.id === "F1") { print('<span class="c-m">  ★ ホームに「ごみ箱」が戻ってきました！</span>'); B.say(okLine(r.lock) || "ご、ごみ箱だけはやめて…！", "aseri", 4000); break; }
+        else if (r.lock.id === "F2") { print('<span class="c-m">  ★ ホームでバグリンの「充電ケーブル」が見えるようになりました！</span>'); B.say(okLine(r.lock) || "そ、そのケーブルにはさわらないで！", "aseri", 4000); break; }
         else {
           const sec = r.lock.sec, p = B.progress(sec, st);
           print('<span class="c-dim">  ' + "隠されていたものが少し見えるようになった…気がする。（" + p.done + "/" + p.total + "）</span>");
           if (p.finalOpen && !p.finalSolved) print('<span class="c-y">  ！ 最後のロックが現れました。問題は「修理手順書」の下に追加されています。</span>');
         }
-        react("ok");
+        const line = okLine(r.lock);
+        if (line) { const s = pick(SAY.ok[tier()]); B.say(line, s[1], 4000); } else react("ok");
       }
     }
   }
