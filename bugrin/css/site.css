@@ -45,7 +45,7 @@ body.hacked [data-lock]:not(.fixed) .mosaic-canvas { display: block !important; 
 .lockmark { display: none; }
 body.hacked [data-lock]:not(.fixed) > .lockmark { display: inline-block; position: absolute; z-index: 4; top: 12px; right: 12px;
   background: var(--neon-bg); color: var(--yellow); border: 3px solid var(--yellow); border-radius: 12px; padding: 3px 10px;
-  font-family: "RocknRoll One", sans-serif; font-size: 13px; max-width: min(440px, 70vw); }
+  font-family: "RocknRoll One", sans-serif; font-size: 13px; white-space: nowrap; }
 .fixedmark { display: none; }
 body.hacked .fixed > .fixedmark { display: inline-block; position: absolute; z-index: 4; top: 10px; right: 12px; background: var(--green);
   color: #fff; border-radius: 10px; padding: 2px 10px; font-size: 12px; font-weight: 700; }
