@@ -388,3 +388,107 @@ body.restored .peek { display: block; }
 .card-new { display: none; order: -1; }
 body.restored .card-new { display: block; }
 body.restored .cards { grid-template-columns: repeat(5, 1fr); }
+
+/* =========================================
+   スマホ（画面の幅が 700px より狭いとき）
+   ========================================= */
+@media (max-width: 700px) {
+  html, body { overflow-x: hidden; }
+  header.site, body.hacked header.site { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 16px; margin: 0; }
+  .logo { font-size: 26px; flex-wrap: wrap; row-gap: 4px; }
+  .logo small { font-size: 11px; margin-left: 8px; }
+  body.hacked .bug { font-size: 28px; }
+  body.hacked [data-lock="1"]:not(.fixed) .old, body.hacked .new { font-size: 12px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  nav a { margin-left: 0; font-size: 14px; }
+  nav a.on, body.hacked nav a.on { padding: 2px 10px; }
+  main { margin: 10px 14px 0; }
+  .page-title, body.hacked .page-title { font-size: 26px; }
+  .lead { font-size: 14px; }
+  footer.site, body.hacked footer.site { font-size: 13px; }
+
+  /* ホーム */
+  .hero { margin: 0 12px; height: 560px; border-radius: 20px; }
+  .hero h1 { left: 20px; top: 24px; font-size: 30px; }
+  .hero .sub { left: 20px; top: 150px; font-size: 14px; right: 20px; }
+  .hero .sun { right: 24px; top: 28px; width: 64px; height: 64px; }
+  .hero .sun-bug { right: 6px; top: 6px; width: 110px; }
+  body.hacked .hero:not(.fixed) h1 { font-size: 16px; right: 20px; }
+  .newh { font-size: 24px; margin-top: 14px; }
+  .rule { left: 12px; right: 12px; top: 210px; max-width: none; font-size: 13px; padding: 8px 12px; }
+  .arena .boss { width: 100px; }
+  .arena .mini { width: 56px; }
+  .arena .trash { width: 84px; height: 92px; left: 12px; }
+  .peek { right: 30px; top: 32px; width: 62px; }
+  .peek.out { transform: translateX(46px) rotate(8deg); }
+  .three { flex-direction: column; gap: 18px; margin: 36px 16px 30px; }
+  body.hacked .three:not(.fixed) > div:nth-child(n) { transform: rotate(-1.5deg); }
+  body.hacked .three:not(.fixed) > div:nth-child(2) { transform: rotate(1.5deg); }
+  .sec-title, body.hacked .sec-title { margin: 10px 16px 14px; font-size: 22px; }
+  .cards, body.restored .cards { grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 0 14px; }
+  .card .ph, .selfie img { height: 110px; }
+  .card .t { padding: 10px 12px; }
+  .card h3 { font-size: 16px; }
+
+  /* 活動記録 */
+  .row { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; }
+  .row .ph { width: 100%; height: 160px; }
+  .row h3 { font-size: 20px; }
+  .note6 { padding: 14px 16px; }
+
+  /* 夏合宿・ギャラリー */
+  .art { padding: 18px 14px; }
+  .art .txt { font-size: 14px; }
+  .sortgrid { gap: 10px; }
+  .gg { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .g .ph { height: 120px; }
+  .g p { padding: 8px 10px; font-size: 13px; }
+
+  /* ロックの札は小さめ */
+  body.hacked [data-lock]:not(.fixed) > .lockmark { font-size: 11px; padding: 2px 7px; top: 8px; right: 8px; border-width: 2px; }
+  body.hacked .logo:not(.fixed) > .lockmark { margin-left: 6px; }
+  body.hacked .logo.fixed > .fixedmark { bottom: auto; top: 50%; left: 100%; margin-left: 8px; transform: translateY(-50%); }
+
+  /* 修理手順書 */
+  .doc { padding: 20px 16px; }
+  .doc .dh { font-size: 17px; }
+  .st { gap: 10px; }
+  .st .no { width: 30px; height: 30px; font-size: 14px; }
+  .st h3 { font-size: 16px; }
+  .st p, .doc .gal, .doc .samurai { font-size: 14px; }
+  body.hacked .doc:not(.fixed) .stamp { right: 12px; top: 48px; font-size: 18px; }
+  .agree-btns { flex-wrap: wrap; }
+
+  /* 問題 */
+  .pz-overlay { padding: 70px 10px 14px; align-items: flex-start; overflow-y: auto; }
+  .pz-card { padding: 18px 14px 14px; box-shadow: 6px 6px 0 #ff3fa4; }
+  .pz-title { font-size: 18px; }
+  .pz-body { max-height: none; font-size: 15px; }
+  .pz-bug { right: -6px; top: -62px; width: 76px; }
+  .pz-bub { right: 70px; top: -48px; font-size: 12px; max-width: 62vw; }
+  .pz-foot { flex-wrap: wrap; }
+  .spot-pair { grid-template-columns: 1fr; }
+  .pz-item { padding: 14px; }
+
+  /* 画面の端のバグりん */
+  .resident { width: 64px; right: 4px; bottom: 10px; }
+  .resident-bub { right: 50px; bottom: 70px; max-width: 70vw; font-size: 13px; }
+  body.console-page .resident { width: 100px; right: 8px; bottom: 10px; }
+  body.console-page .resident-bub { right: 80px; bottom: 100px; font-size: 14px; }
+
+  /* 修理用画面 */
+  .term { margin: 10px auto 0; width: 96vw; height: 74vh; min-height: 0; }
+  .term .bar { font-size: 11px; padding: 8px 10px; flex-wrap: wrap; }
+  .term .out { font-size: 14px; padding: 12px 12px 4px; }
+  .term .line { font-size: 16px; padding: 6px 12px 14px; }
+
+  /* 説明・エンディング */
+  .intro .panel { flex-direction: column; gap: 10px; padding: 0 14px; }
+  .intro img { width: 150px; }
+  .intro .talk { font-size: 16px; padding: 18px; min-height: 0; }
+  .ending { overflow-y: auto; align-items: flex-start; }
+  .ending h2 { font-size: 28px; }
+  .ending p { font-size: 15px; }
+  .letter { padding: 14px 16px; }
+  .letter p { font-size: 14px; }
+}

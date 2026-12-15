@@ -45,7 +45,8 @@
   const cable = document.getElementById("cable");
   const cablePath = document.getElementById("cable-path");
   const battery = document.getElementById("battery");
-  const SIZE = 150;
+  const SMALL = window.innerWidth < 700;   // スマホでは小さめ
+  const SIZE = SMALL ? 100 : 150;
   const WEAK_MS = 20000;      // 弱っていられる時間
   const DRAIN_MS = 10000;     // ケーブルを抜いてから電池が0になるまで
 
@@ -298,7 +299,7 @@
   function stopBeg() { clearInterval(begTimer); }
 
   // ---------- 最後のあがき：分裂 ----------
-  const MINI = 72;
+  const MINI = SMALL ? 56 : 72;
   let bubAt = [0, 0];
   function splitUp() {
     s.split = true;
