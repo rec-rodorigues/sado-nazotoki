@@ -11,7 +11,8 @@ window.BUGRIN_LOCKS = [
   "enc": [
    "7413cc62e4bb3747d8aaa81601a120f4a693e20451"
   ],
-  "mark": []
+  "mark": [],
+  "staff": "b70968bfac4d398e4c56c02c24aeffe5bc138c170d"
  },
  {
   "id": "1",
@@ -26,7 +27,8 @@ window.BUGRIN_LOCKS = [
   ],
   "mark": [
    2
-  ]
+  ],
+  "staff": "763bcd3e04cf1ce554"
  },
  {
   "id": "2",
@@ -41,7 +43,8 @@ window.BUGRIN_LOCKS = [
   ],
   "mark": [
    2
-  ]
+  ],
+  "staff": "a12f3be1225b1a655c"
  },
  {
   "id": "3",
@@ -56,7 +59,8 @@ window.BUGRIN_LOCKS = [
   ],
   "mark": [
    1
-  ]
+  ],
+  "staff": "3d8b377d605c13191204bd0e"
  },
  {
   "id": "4",
@@ -71,7 +75,8 @@ window.BUGRIN_LOCKS = [
   ],
   "mark": [
    4
-  ]
+  ],
+  "staff": "bc8a7fa952c780c5bd46ca10bacca587d3d3"
  },
  {
   "id": "5",
@@ -87,7 +92,8 @@ window.BUGRIN_LOCKS = [
   "mark": [
    3,
    4
-  ]
+  ],
+  "staff": "129c5b8f7b877302ccb4ef391a836e3bb8cc9df6cb7691ea"
  },
  {
   "id": "F1",
@@ -100,7 +106,8 @@ window.BUGRIN_LOCKS = [
   "enc": [
    "bc42904f7c98243a428099c9433ebb9c62fc"
   ],
-  "mark": []
+  "mark": [],
+  "staff": "6b2f058839e0e3fb18b92471e274fb3359f2"
  },
  {
   "id": "6",
@@ -115,7 +122,8 @@ window.BUGRIN_LOCKS = [
   ],
   "mark": [
    7
-  ]
+  ],
+  "staff": "26659b12a46626eb4ebabab3cd146141ea80d14227343201f1dcd1"
  },
  {
   "id": "7",
@@ -130,7 +138,8 @@ window.BUGRIN_LOCKS = [
   ],
   "mark": [
    2
-  ]
+  ],
+  "staff": "1161d3f0d6b936e6f73103a3"
  },
  {
   "id": "8",
@@ -145,7 +154,8 @@ window.BUGRIN_LOCKS = [
   ],
   "mark": [
    1
-  ]
+  ],
+  "staff": "cee2f10e5dfa"
  },
  {
   "id": "9",
@@ -160,7 +170,8 @@ window.BUGRIN_LOCKS = [
   ],
   "mark": [
    1
-  ]
+  ],
+  "staff": "0857b4bdd0fc85ab40"
  },
  {
   "id": "10",
@@ -175,7 +186,8 @@ window.BUGRIN_LOCKS = [
   ],
   "mark": [
    1
-  ]
+  ],
+  "staff": "a993f2b4ca1e"
  },
  {
   "id": "11",
@@ -190,12 +202,13 @@ window.BUGRIN_LOCKS = [
   ],
   "mark": [
    1
-  ]
+  ],
+  "staff": "4554e07ebb1d1fc0a9e9e8dc8e424b32381e"
  },
  {
   "id": "12",
   "sec": 2,
-  "label": "ギャラリー：バグりんのお部屋",
+  "label": "ギャラリー：バグリンのお部屋",
   "final": false,
   "hash": [
    "afef46041b5f2b9afaa5ae4872bfb19a805d5c7f8553ac75c893790bb489ce6d"
@@ -207,7 +220,8 @@ window.BUGRIN_LOCKS = [
    0,
    4,
    5
-  ]
+  ],
+  "staff": "6d8f65eb6bfd6a5cc9568d5559a129a1340aaa9653"
  },
  {
   "id": "F2",
@@ -220,7 +234,8 @@ window.BUGRIN_LOCKS = [
   "enc": [
    "190581a0ff9af5cff53f04884d7715146d7a60732b79b869fd692d"
   ],
-  "mark": []
+  "mark": [],
+  "staff": "771adaf8458abb0bba29fe0d9fdea8d7d7c97a70a05a78432b6af5"
  }
 ];
 window.BUGRIN_STAFF = "aeb6cd670490ee864e0af89857614ba492c04e8b901679402f4b8efa38c47121";

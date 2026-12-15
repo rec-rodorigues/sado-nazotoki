@@ -116,6 +116,34 @@
     save(st);
     return { status: "ok", lock: lock, key: st.keys[lock.id] };
   }
+  // 運営用：進み具合を決まった段階まで一気に進める（合言葉は staffreset と同じ）
+  //   0 … 手順書の同意とロック0まで
+  //   1 … ごみ箱側の問題（ロック1〜5）まで。ごみ箱の最後のロックの直前
+  //   2 … ごみ箱を開放（最後のロック F1 まで）
+  //   3 … ケーブル側の問題（ロック6〜12）まで。ケーブルの最後のロックの直前
+  //   4 … ケーブルを開放（F2 まで）。ホームでの対決の直前
+  //   end … バグりんを退治したあと
+  const STAGES = { "0": ["0"], "1": ["0", "1", "2", "3", "4", "5"], "2": ["F1"], "3": ["6", "7", "8", "9", "10", "11", "12"], "4": ["F2"] };
+  async function staffJump(stage, pass) {
+    if ((await hash("staff", pass)) !== window.BUGRIN_STAFF) return false;
+    const order = ["0", "1", "2", "3", "4"];
+    const upto = stage === "end" ? 4 : order.indexOf(stage);
+    if (upto < 0) return false;
+    reset();
+    const st = load();
+    st.introSeen = true; st.agreed = Date.now(); st.startedAt = Date.now();
+    for (let i = 0; i <= upto; i++) {
+      for (const id of STAGES[order[i]]) {
+        const lock = findLock(id);
+        st.solved[id] = Date.now();
+        st.keys[id] = await decrypt(lock.staff, "bugrin-enc:staff-" + id + ":" + normalize(pass));
+      }
+    }
+    if (upto >= 3) st.spots = [0, 1, 2, 3, 4];
+    if (stage === "end") st.defeated = Date.now();
+    save(st);
+    return true;
+  }
   async function staffReset(pass) {
     if ((await hash("staff", pass)) !== window.BUGRIN_STAFF) return false;
     reset();
@@ -339,7 +367,7 @@
 
   window.Bugrin = {
     LOCKS: LOCKS, CONFIG: CONFIG, load: load, save: save, reset: reset, normalize: normalize,
-    findLock: findLock, progress: progress, tryUnlock: tryUnlock, staffReset: staffReset,
+    findLock: findLock, progress: progress, tryUnlock: tryUnlock, staffReset: staffReset, staffJump: staffJump,
     apply: apply, say: say, keyHTML: keyHTML, sha: sha, hex: hex, decrypt: decrypt, face: face, ratio: ratio, getItem: getItem, setItem: setItem, LOGKEY: LOGKEY, showPuzzle: showPuzzle
   };
 })();

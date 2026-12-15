@@ -30,7 +30,8 @@ const locks = src.locks.map((l) => {
     id: l.id, sec: l.sec, label: l.label, final: !!l.final,
     hash: ans.map((a) => hash(l.id, a)),
     enc: ans.map((a) => enc(l.id, a, canon)),
-    mark: l.mark || []
+    mark: l.mark || [],
+    staff: enc("staff-" + l.id, src.staff_reset, canon)  // 運営用：合言葉で解除キーを戻せる
   };
 });
 const out = "// tools/make_locks.mjs で自動生成。手で直さない。\nwindow.BUGRIN_LOCKS = " + JSON.stringify(locks, null, 1) +

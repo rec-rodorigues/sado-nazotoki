@@ -4,6 +4,7 @@
 //   unlock 番号 答え  … ロックを外す
 //   help / clear      … おまけ
 //   staffreset 合言葉 … 運営用：この端末の進み具合を消す
+//   staffjump 段階 合言葉 … 運営用：進み具合を段階まで一気に進める（0〜4・end。core.js の staffJump）
 // =========================================
 (function () {
   const B = window.Bugrin;
@@ -138,6 +139,13 @@
     else if (cmd === "unlock") await unlock(args);
     else if (cmd === "help") { print('<span class="c-ng">help は使えません（バグりんに消されました）</span>'); B.say("教えるわけないじゃーん", "pupu"); }
     else if (cmd === "clear") { out.innerHTML = ""; keep(); }
+    else if (cmd === "staffjump") {
+      const names = { "0": "ロック0まで", "1": "ごみ箱の最後のロックの直前", "2": "ごみ箱を開放", "3": "ケーブルの最後のロックの直前", "4": "ケーブルを開放（対決の直前）", "end": "退治したあと" };
+      if (args.length >= 2 && await B.staffJump(args[0].toLowerCase(), args.slice(1).join(""))) {
+        history = []; hi = 0; out.innerHTML = "";
+        print('<span class="c-ok">進み具合を「' + names[args[0].toLowerCase()] + '」にしました。（運営用）</span>');
+      } else print('<span class="c-ng">そんなコマンドはありません。</span>');
+    }
     else if (cmd === "staffreset") {
       if (await B.staffReset(args.join(""))) { history = []; hi = 0; out.innerHTML = ""; print('<span class="c-ok">進み具合と画面の履歴を消しました。（運営用）</span>'); }
       else print('<span class="c-ng">そんなコマンドはありません。</span>');
