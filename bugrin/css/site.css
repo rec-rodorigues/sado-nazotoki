@@ -492,3 +492,26 @@ body.restored .cards { grid-template-columns: repeat(5, 1fr); }
   .letter { padding: 14px 16px; }
   .letter p { font-size: 14px; }
 }
+
+/* 退治したあと：乗っ取りの幕が端から消えていく */
+.wipe { position: fixed; inset: 0; z-index: 105; pointer-events: none; display: none;
+  background: var(--neon-bg) repeating-conic-gradient(var(--neon-bg2) 0 25%, var(--neon-bg) 0 50%) 0 0/60px 60px;
+  clip-path: inset(0 0 0 0); }
+.wipe.on { display: block; animation: wipein .4s; }
+@keyframes wipein { from { opacity: 0; } to { opacity: 1; } }
+.wipe.go { clip-path: inset(0 0 0 100%); transition: clip-path 3.2s cubic-bezier(.5,0,.3,1); }
+.wipe::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 26px;
+  background: repeating-linear-gradient(var(--pink) 0 14px, var(--mint) 14px 22px, var(--yellow) 22px 30px); }
+.wipe.go::after { left: 100%; transition: left 3.2s cubic-bezier(.5,0,.3,1); }
+.done-toast { position: fixed; left: 50%; top: 40%; z-index: 106; transform: translate(-50%, -50%) scale(.8); opacity: 0; pointer-events: none;
+  background: #fff; border: 3px solid var(--green); border-radius: 20px; padding: 22px 34px; text-align: center; box-shadow: 0 12px 40px #0003; transition: .4s; }
+.done-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.done-toast b { display: block; font-family: "Shippori Mincho", serif; font-size: 34px; color: var(--green); }
+.done-toast span { font-size: 15px; }
+.mail-note { position: fixed; right: 18px; bottom: 18px; z-index: 90; display: none; text-align: left; cursor: pointer;
+  background: #fff; border: 0; border-left: 6px solid var(--gold); border-radius: 12px; padding: 12px 18px; font: inherit; box-shadow: 0 8px 24px #0003; }
+.mail-note.show { display: block; animation: mailin .5s cubic-bezier(.3,1.5,.6,1); }
+.mail-note b { display: block; color: var(--green); }
+.mail-note span { font-size: 13px; color: var(--sub); }
+@keyframes mailin { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 700px) { .done-toast { width: 86vw; padding: 18px; } .done-toast b { font-size: 26px; } .mail-note { right: 10px; bottom: 10px; } }

@@ -380,10 +380,36 @@
     setTimeout(function () { trash.classList.remove("rattle"); bub.classList.remove("show"); }, 3400);
     setTimeout(function () {
       const st = B.load(); st.defeated = Date.now(); B.save(st);
-      B.apply();
-      document.getElementById("ending").classList.add("show");
+      restoreShow();
     }, 3800);
   }
+  // サイトが端から少しずつ元に戻る → 「修理完了！」 → 10秒ほどして手紙の通知
+  function restoreShow() {
+    const wipe = document.getElementById("wipe");
+    wipe.classList.add("on");          // 乗っ取られた色の幕で画面をおおう（0.4秒でふわっと）
+    setTimeout(function () {
+      B.apply();                        // 幕の下でサイトを元に戻す
+      window.scrollTo(0, 0);
+      wipe.classList.add("go");         // 幕が左から右へ消えていく
+    }, 450);
+    setTimeout(function () {
+      wipe.classList.remove("on", "go");
+      const t = document.getElementById("done-toast");
+      t.classList.add("show");
+      setTimeout(function () { t.classList.remove("show"); }, 4500);
+    }, 450 + 3300);
+    setTimeout(showMail, 450 + 3300 + 10000);
+  }
+  function showMail() {
+    const st = B.load();
+    if (!st.defeated || st.letterRead) return;
+    document.getElementById("mail-note").classList.add("show");
+  }
+  document.getElementById("mail-note").addEventListener("click", function () {
+    this.classList.remove("show");
+    const st = B.load(); st.letterRead = Date.now(); B.save(st);
+    document.getElementById("ending").classList.add("show");
+  });
   document.getElementById("ending-close").addEventListener("click", function () {
     document.getElementById("ending").classList.remove("show");
   });
@@ -393,7 +419,7 @@
     const p = document.getElementById("peek");
     if (!p) return;
     setTimeout(function () {
-      if (B.load().defeated && !document.hidden && !document.getElementById("ending").classList.contains("show")) {
+      if (B.load().letterRead && !document.hidden && !document.getElementById("ending").classList.contains("show")) {
         p.classList.add("out");
         setTimeout(function () { p.classList.remove("out"); }, 1400 + 1800);
       }
@@ -410,7 +436,7 @@
     if (!st.defeated) {
       requestAnimationFrame(tick);
       if (!st.introSeen) showIntro();
-    }
+    } else if (!st.letterRead) setTimeout(showMail, 10000);  // 手紙をまだ開いていなければ、また届く
     // 文字化けをときどき起こす
     setInterval(function () {
       document.querySelectorAll(".glitch").forEach(function (g) {
