@@ -208,7 +208,7 @@ window.BUGRIN_LOCKS = [
  {
   "id": "12",
   "sec": 2,
-  "label": "ギャラリー：バグリンのお部屋",
+  "label": "ギャラリー：バグりんのお部屋",
   "final": false,
   "hash": [
    "afef46041b5f2b9afaa5ae4872bfb19a805d5c7f8553ac75c893790bb489ce6d"
