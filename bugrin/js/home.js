@@ -398,7 +398,7 @@
       t.classList.add("show");
       setTimeout(function () { t.classList.remove("show"); }, 4500);
     }, 450 + 3300);
-    setTimeout(showMail, 450 + 3300 + 10000);
+    setTimeout(showMail, 450 + 3300 + 800);
   }
   function showMail() {
     const st = B.load();
@@ -436,7 +436,7 @@
     if (!st.defeated) {
       requestAnimationFrame(tick);
       if (!st.introSeen) showIntro();
-    } else if (!st.letterRead) setTimeout(showMail, 10000);  // 手紙をまだ開いていなければ、また届く
+    } else if (!st.letterRead) setTimeout(showMail, 800);  // 手紙をまだ開いていなければ、すぐまた届く
     // 文字化けをときどき起こす
     setInterval(function () {
       document.querySelectorAll(".glitch").forEach(function (g) {
