@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>REC 環境×地域活性</title>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-no-resident>
+<div id="site-header"></div>
+
+<!-- ヒーロー（ロック2）＋ バグりんの部屋 -->
+<div class="hero" data-lock="2">
+  <div class="sun n"></div>
+  <img class="peek" id="peek" src="assets/bugrin/niyari.png" alt="">
+  <img class="sun-bug h" src="assets/bugrin/wink.png" alt="">
+  <svg class="hills" viewBox="0 0 1200 260" preserveAspectRatio="none">
+    <path d="M0 120 Q300 60 600 110 T1200 90 V260 H0Z" fill="#9cc58a"/>
+    <path d="M0 160 Q300 110 600 150 T1200 135 V260 H0Z" fill="#7fb06d"/>
+    <path d="M0 200 Q300 160 600 195 T1200 180 V260 H0Z" fill="#5f9551"/>
+    <path d="M0 235 Q300 205 600 232 T1200 222 V260 H0Z" fill="#477a3d"/>
+  </svg>
+  <h1><span class="oldh">佐渡の魅力を、<br>見つけに行こう。</span>
+    <span class="newh h">このサイトは<br>ぼくがいたずらしちゃったもんねー</span></h1>
+  <p class="sub n">環境ロドリゲス REC（29期）の活動記録サイトです。</p>
+  <div class="rule h">このサイトはボクがのっとりました。くやしかったら直してみな。ぷぷっ<br>
+    <small>※ボクがかけたロックを、修理用画面で外せたら返してあげる。…まあムリだけど。</small><br>
+    <button type="button" id="replay-intro" class="dodgy">バグりんの説明をもう一度きく</button></div>
+  <span class="lockmark">🔒 ロック2</span><span class="fixedmark">修理済み</span>
+
+  <div class="arena" id="arena">
+    <svg class="cable" id="cable"><path id="cable-path" d="" fill="none" stroke="#222" stroke-width="7" stroke-linecap="round"/></svg>
+    <div class="outlet" id="outlet"></div>
+    <div class="plug" id="plug" title="充電ケーブル"></div>
+    <svg class="trash" id="trash" viewBox="0 0 110 120">
+      <g id="trash-lid"><rect x="8" y="14" width="94" height="12" rx="4" fill="#b9c0cc" stroke="#3a4150" stroke-width="3"/>
+      <rect x="40" y="4" width="30" height="12" rx="4" fill="#b9c0cc" stroke="#3a4150" stroke-width="3"/></g>
+      <path d="M16 28 H94 L86 116 H24 Z" fill="#d7dce4" stroke="#3a4150" stroke-width="3"/>
+      <path d="M38 40 V104 M55 40 V104 M72 40 V104" stroke="#8a93a3" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <div class="battery" id="battery"><i></i></div>
+    <img class="boss" id="boss" src="assets/bugrin/niyari.png" alt="バグりん" draggable="false">
+    <div class="boss-bub" id="boss-bub"></div>
+  </div>
+</div>
+
+<!-- R・E・C（ロック3） -->
+<div class="three" data-lock="3">
+  <div class="box"><b><span>R</span><span class="n">ediscovery</span><span class="h">e：だめ</span></b>
+    <p><span class="n">再発見：佐渡の環境の素晴らしさを見つけ直す</span><span class="h">好きなもの：電気</span></p></div>
+  <div class="box"><b><span>E</span><span class="n">xperience</span><span class="h">x：ちょっと休憩</span></b>
+    <p><span class="n">体験：棚田整備やビーチクリーンに参加する</span><span class="h">苦手なもの：ごみ箱</span></p></div>
+  <div class="box"><b><span>C</span><span class="n">ommunication</span><span class="h">o：コンビニ行ってくる</span></b>
+    <p><span class="n">交流：地域の方々とのつながりを深める</span><span class="h">特技：なりすまし <span class="glitch">縺ｪ繧翫☆縺ｾ縺</span></span></p></div>
+  <span class="lockmark">🔒 ロック3</span><span class="fixedmark">修理済み</span>
+</div>
+
+<!-- 最近の活動（最後にバグりんを退治すると戻る） -->
+<h2 class="sec-title" data-lock="end"><span class="n">🌾 最近の活動</span><span class="h">★ 最近のボク</span></h2>
+<div class="cards" data-lock="end">
+  <a class="box card" href="natsu.html"><div class="ph n"><img src="assets/photos/p_9e08c3.jpg" alt=""></div><div class="ph selfie h"><img src="assets/bugrin/peace.png" alt=""></div>
+    <div class="t"><div class="d">2026.09</div><h3><span class="n">夏佐渡合宿</span><span class="h">ピース！</span></h3>
+    <p><span class="n">棚田整備・地域の方との交流・ビーチクリーン・観光。14名で佐渡へ。</span><span class="h">今日も元気にのっとり中。</span></p></div></a>
+  <a class="box card" href="katsudo.html"><div class="ph n"><img src="assets/photos/s2.svg" alt=""></div><div class="ph selfie h"><img src="assets/bugrin/kime.png" alt=""></div>
+    <div class="t"><div class="d">2026.06</div><h3><span class="n">地域ソン</span><span class="h">キメ顔</span></h3>
+    <p><span class="n"></span><span class="h">我ながらかっこよすぎる。</span></p></div></a>
+  <a class="box card" href="katsudo.html"><div class="ph n"><img src="assets/photos/s3.svg" alt=""></div><div class="ph selfie h"><img src="assets/bugrin/hengao.png" alt=""></div>
+    <div class="t"><div class="d">2026.06.20</div><h3><span class="n">佐渡下見</span><span class="h">変顔</span></h3>
+    <p><span class="n">夏に向けた下見。棚田整備や金山見学をしてきました。</span><span class="h">これがいちばん盛れた。</span></p></div></a>
+  <a class="box card" href="katsudo.html"><div class="ph n"><img src="assets/photos/s4.svg" alt=""></div><div class="ph selfie h"><img src="assets/bugrin/neoki.png" alt=""></div>
+    <div class="t"><div class="d">2026.03.08</div><h3><span class="n">春佐渡合宿</span><span class="h">寝起き</span></h3>
+    <p><span class="n">棚田での交流、宿根木の街歩き、ビーチクリーンの3日間。</span><span class="h">サイトのっとるの、つかれた…zzz</span></p></div></a>
+  <a class="box card card-new" href="katsudo.html"><div class="ph"><img src="assets/bugrin/taiji.png" alt="" class="trash-pic"></div>
+    <div class="t"><div class="d">2026.12.19</div><h3>交流会：バグりんを退治しました</h3>
+    <p>サイトをのっとったバグりんを、みんなで力を合わせてごみ箱へ。サイトが元に戻りました。</p></div></a>
+</div>
+
+<div id="site-footer"></div>
+
+<!-- バグりんの説明 -->
+<div class="intro" id="intro"><div class="panel">
+  <img id="intro-img" src="assets/bugrin/doya.png" alt="バグりん">
+  <div class="talk"><div id="intro-text"></div><small id="intro-next">クリックで次へ ▶</small></div>
+</div></div>
+
+<!-- エンディング（内容は後で決める） -->
+<!-- 退治したあと：サイトがじわじわ直る → 修理完了 → しばらくして手紙が届く -->
+<div class="wipe" id="wipe"></div>
+<div class="done-toast" id="done-toast"><b>🔧 修理完了！</b><span>バグりんをごみ箱に捨てて、REC のサイトを取り戻しました。</span></div>
+<button type="button" class="mail-note" id="mail-note"><b>✉ 新着メッセージ（1）</b><span>差出人：ごみ箱</span></button>
+<div class="ending" id="ending"><div class="ending-in">
+  <div class="letter">
+    <div class="lt-head">✉ バグりんから手紙が届いています</div>
+    <p>まずは、サイトを勝手にのっとって、ごめんなさい。</p>
+    <p>たくさんロックをかけて、みんなを困らせちゃいました。</p>
+    <p>くやしいけど、みんなのチームワークにはかないませんでした。</p>
+    <p>ルールを守って、これからはいい子にします。</p>
+    <p>ねんのため言っておくと、ごみ箱の中はけっこう快適です。</p>
+    <div class="lt-sign">バグりんより</div>
+  </div>
+  <button type="button" id="ending-close">とじる</button>
+</div></div>
+
+<script src="js/locks.js"></script>
+<script src="js/puzzles.js"></script>
+<script src="js/core.js"></script>
+<script src="js/fun.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

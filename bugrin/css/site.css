@@ -1,0 +1,517 @@
+/* =========================================
+   バグりん謎解き：見た目
+   ・ふだんは「正常なRECサイト」（クリーム×緑、明朝体）
+   ・body.hacked のあいだは、バグりんにいたずらされた見た目（ネオン×チェック柄）
+   ・data-lock のついた場所は、ロックが外れると .fixed がつき、元の内容に戻る
+   ========================================= */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Shippori+Mincho:wght@500;800&family=Dela+Gothic+One&family=RocknRoll+One&family=Yomogi&family=DotGothic16&display=swap");
+
+:root { --cream: #f6f1e4; --green: #3d6b35; --ink: #2f4a2a; --gold: #e2a93b; --sub: #8a7a55; --line: #e6dcc4;
+        --neon-bg: #2a1450; --neon-bg2: #3a1d6e; --pink: #ff3fa4; --yellow: #ffe14d; --mint: #2ee6d6; --purple: #7a3cf0; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: "Noto Serif JP", serif; background: var(--cream); color: var(--ink); min-height: 100vh; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+
+/* ---------- いたずら／正常の切り替え ---------- */
+.h { display: none; }
+body.hacked .h { display: revert; }
+body.hacked .n { display: none; }
+.fixed .h { display: none !important; }
+.fixed .n { display: revert !important; }
+
+/* ---------- ヘッダー ---------- */
+header.site { display: flex; align-items: center; justify-content: space-between; padding: 22px 56px; position: relative; z-index: 5; }
+.logo { font-family: "Shippori Mincho", serif; font-weight: 800; font-size: 34px; letter-spacing: .08em; color: var(--green); display: flex; align-items: center; }
+.logo small { font-size: 13px; margin-left: 12px; color: var(--sub); letter-spacing: 0; font-family: "Noto Serif JP", serif; }
+.rec { position: relative; }
+nav a { margin-left: 28px; font-weight: 700; font-size: 16px; position: relative; padding-bottom: 4px; }
+nav a.on { background: var(--green); color: var(--cream); border-radius: 999px; padding: 4px 14px; }
+footer.site { margin-top: 56px; padding: 22px; text-align: center; background: var(--green); color: var(--cream); font-size: 13px; }
+.copy { cursor: default; }
+
+/* ---------- 共通の部品 ---------- */
+main { margin: 10px 56px 0; position: relative; }
+.page-title { font-family: "Shippori Mincho", serif; font-weight: 800; font-size: 38px; margin: 10px 0 6px; }
+.lead { margin: 0 0 26px; color: #6b6450; }
+.box { background: #fff; border-radius: 20px; box-shadow: 0 3px 0 var(--line); }
+.d { font-size: 13px; color: var(--gold); font-weight: 700; }
+h3 { font-family: "Shippori Mincho", serif; font-weight: 800; margin: 4px 0; }
+.ph { position: relative; overflow: hidden; background: #dfe9cf; }
+.ph img, .ph canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mosaic-canvas { position: absolute; inset: 0; image-rendering: pixelated; display: none !important; }
+body.hacked [data-lock]:not(.fixed) .mosaic-canvas { display: block !important; }
+.lockmark { display: none; }
+body.hacked [data-lock]:not(.fixed) > .lockmark { display: inline-block; position: absolute; z-index: 4; top: 12px; right: 12px;
+  background: var(--neon-bg); color: var(--yellow); border: 3px solid var(--yellow); border-radius: 12px; padding: 3px 10px;
+  font-family: "RocknRoll One", sans-serif; font-size: 13px; white-space: nowrap; }
+.fixedmark { display: none; }
+body.hacked .fixed > .fixedmark { display: inline-block; position: absolute; z-index: 4; top: 10px; right: 12px; background: var(--green);
+  color: #fff; border-radius: 10px; padding: 2px 10px; font-size: 12px; font-weight: 700; }
+
+/* ---------- 画面の端にいるバグりん ---------- */
+.resident { position: fixed; right: 16px; bottom: 50px; width: 170px; z-index: 50; cursor: pointer; filter: drop-shadow(0 6px 10px #0005); transition: transform .2s; }
+.resident:hover { transform: scale(1.06) rotate(-4deg); }
+.resident-bub { position: fixed; right: 170px; bottom: 190px; max-width: 320px; background: var(--yellow); color: var(--neon-bg); border: 3px solid var(--neon-bg);
+  border-radius: 16px; padding: 8px 14px; z-index: 51; font-family: "RocknRoll One", sans-serif; font-size: 15px; opacity: 0; transform: translateY(8px); transition: .2s; pointer-events: none; }
+.resident-bub.show { opacity: 1; transform: none; }
+body.restored .resident, body.restored .resident-bub { display: none; }
+
+/* =========================================
+   いたずら後の見た目（body.hacked）
+   ========================================= */
+body.hacked { background: var(--neon-bg) repeating-conic-gradient(var(--neon-bg2) 0 25%, var(--neon-bg) 0 50%) 0 0/60px 60px; color: #fff; font-family: "RocknRoll One", sans-serif; }
+body.hacked header.site { background: var(--pink); transform: rotate(-1deg); margin: 0 -10px; padding: 22px 66px; }
+body.hacked .logo { color: #fff; }
+body.hacked [data-lock="1"]:not(.fixed) .rec::after { content: ""; position: absolute; left: -4px; right: -4px; top: 40%; height: 4px; background: var(--yellow); box-shadow: 0 9px 0 var(--yellow); }
+body.hacked .bug { font-family: "Dela Gothic One", sans-serif; font-size: 40px; color: var(--yellow); text-shadow: 4px 4px 0 var(--neon-bg); margin-left: 10px; display: inline-block; transform: rotate(-6deg); }
+body.hacked .fixed .bug { display: none; }
+body.hacked .logo small { color: #fff; }
+body.hacked [data-lock="1"]:not(.fixed) .old { text-decoration: line-through double 1.5px var(--yellow); color: #fff; margin-right: 8px; font-size: 16px; }
+body.hacked .new { font-size: 16px; color: var(--neon-bg); background: var(--yellow); padding: 2px 8px; border-radius: 6px; font-family: "RocknRoll One", sans-serif; }
+body.hacked .logo.fixed { background: var(--cream); color: var(--green); padding: 4px 14px; border-radius: 12px; }
+body.hacked .logo.fixed small { color: var(--sub); }
+body.hacked nav a { color: #fff; font-family: "RocknRoll One", sans-serif; transition: transform .15s; }
+body.hacked nav a.on { background: var(--yellow); color: var(--neon-bg); border-radius: 999px; padding: 4px 14px; display: inline-block; transform: rotate(-4deg); box-shadow: 3px 3px 0 var(--neon-bg); }
+body.hacked footer.site { background: var(--yellow); color: var(--neon-bg); font-family: "Dela Gothic One", sans-serif; font-size: 18px; }
+body.hacked .page-title { font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 40px; color: var(--yellow); transform: rotate(-2deg); text-shadow: 4px 4px 0 var(--neon-bg); }
+body.hacked .lead { color: #ffd6ec; }
+body.hacked .box { color: var(--neon-bg); }
+body.hacked .d { color: var(--pink); }
+body.hacked [data-lock]:not(.fixed) h3 { font-family: "Dela Gothic One", sans-serif; font-weight: 400; }
+/* 直った場所は元の見た目に戻る */
+body.hacked .box.fixed, body.hacked .fixed .box { box-shadow: 0 0 0 4px var(--green), 0 3px 0 var(--line); color: var(--ink); font-family: "Noto Serif JP", serif; }
+body.hacked .fixed .d { color: var(--gold); }
+
+/* 文字化け（ときどき） */
+.glitch { position: relative; }
+body.hacked .glitch.flick { color: var(--purple) !important; text-shadow: 2px 0 var(--pink), -2px 0 var(--mint); }
+
+/* =========================================
+   ホーム
+   ========================================= */
+.hero { position: relative; margin: 0 56px; height: 420px; border-radius: 28px; overflow: hidden; background: linear-gradient(#cfe6ef, #eef6e6); }
+.hero .hills { position: absolute; left: 0; bottom: 0; width: 100%; height: 55%; }
+.hero .sun { position: absolute; right: 120px; top: 50px; width: 90px; height: 90px; border-radius: 50%; background: #f3c75f; }
+.hero .sun-bug { position: absolute; right: 90px; top: 18px; width: 160px; }
+.hero h1 { position: absolute; left: 56px; top: 40px; margin: 0; font-family: "Shippori Mincho", serif; font-weight: 800; font-size: 46px; line-height: 1.35; z-index: 2; }
+.hero .sub { position: absolute; left: 58px; top: 186px; margin: 0; font-size: 17px; z-index: 2; }
+body.hacked .hero:not(.fixed) { background: linear-gradient(#5b2bb8, var(--pink)); transform: rotate(1deg); }
+body.hacked .hero:not(.fixed) .hills path:nth-child(1) { fill: #8a4bff; }
+body.hacked .hero:not(.fixed) .hills path:nth-child(2) { fill: #7a3cf0; }
+body.hacked .hero:not(.fixed) .hills path:nth-child(3) { fill: #5b2bb8; }
+body.hacked .hero:not(.fixed) .hills path:nth-child(4) { fill: #3a1d6e; }
+body.hacked .hero:not(.fixed) h1 { top: 20px; font-size: 22px; color: #fff6; }
+body.hacked .hero:not(.fixed) h1 .oldh { text-decoration: line-through 4px var(--yellow); }
+.newh { display: block; font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 38px; line-height: 1.2; color: var(--yellow); text-shadow: 4px 4px 0 var(--neon-bg); transform: rotate(-3deg); margin-top: 30px; }
+.rule { position: absolute; left: 56px; top: 236px; z-index: 7; background: #fff; color: var(--neon-bg); padding: 10px 16px; border-radius: 14px; transform: rotate(-2deg); font-size: 15px; max-width: 560px; line-height: 1.6; }
+.rule button { margin-top: 6px; font: inherit; font-size: 13px; background: var(--pink); color: #fff; border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.hero.fixed .rule { display: none; }
+
+/* バグりんとごみ箱・充電ケーブル（ホームのヒーローの上） */
+.arena { position: absolute; inset: 0; z-index: 6; touch-action: none; }
+.arena .boss { position: absolute; width: 150px; left: 0; top: 0; cursor: grab; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 6px 10px #0006); }
+.arena .boss.weak { cursor: grab; }
+.arena .boss.dragging { cursor: grabbing; }
+.arena .boss-bub { position: absolute; background: var(--yellow); color: var(--neon-bg); border: 3px solid var(--neon-bg); border-radius: 14px; padding: 6px 12px; font-family: "RocknRoll One", sans-serif; font-size: 14px; white-space: nowrap; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.arena .boss-bub.show { opacity: 1; }
+.arena .battery { position: absolute; width: 90px; height: 16px; border: 3px solid #fff; border-radius: 4px; background: #0006; display: none; }
+.arena .battery i { display: block; height: 100%; background: var(--mint); }
+.arena .battery.low i { background: var(--pink); }
+.arena .trash { position: absolute; left: 24px; bottom: 18px; width: 110px; height: 120px; opacity: 0; visibility: hidden; transition: opacity .6s; pointer-events: none; }
+.arena .trash.ready { opacity: 1; visibility: visible; }
+.arena .trash.hot { transform: scale(1.12); }
+.arena .outlet { position: absolute; right: 24px; bottom: 40px; width: 54px; height: 74px; border-radius: 10px; background: #f4f4f4; border: 3px solid #555; opacity: 0; visibility: hidden; transition: opacity .6s; }
+.arena .outlet::before, .arena .outlet::after { content: ""; position: absolute; top: 24px; width: 6px; height: 18px; background: #333; border-radius: 2px; }
+.arena .outlet::before { left: 14px; } .arena .outlet::after { right: 14px; }
+.arena .outlet.ready { opacity: 1; visibility: visible; }
+.arena svg.cable { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .6s; }
+.arena svg.cable.ready { opacity: 1; visibility: visible; }
+.arena .plug { position: absolute; width: 44px; height: 40px; border-radius: 8px; background: #222; border: 3px solid var(--yellow); opacity: 0; visibility: hidden; pointer-events: none; cursor: grab; }
+.arena .plug.ready { opacity: 1; visibility: visible; pointer-events: auto; }
+.arena .sec-gauge { position: absolute; font-size: 12px; color: #fff; background: #0007; padding: 2px 8px; border-radius: 8px; white-space: nowrap; }
+body.restored .arena { display: none; }
+
+.three { display: flex; gap: 22px; margin: 36px 56px; }
+.three > div { flex: 1; padding: 22px 26px; position: relative; }
+.three b { font-family: "Shippori Mincho", serif; font-weight: 800; font-size: 28px; color: var(--green); }
+.three b > span:first-child { color: var(--gold); }
+.three p { margin: 6px 0 0; font-size: 15px; }
+body.hacked .three:not(.fixed) > div { background: var(--yellow); color: var(--neon-bg); box-shadow: none; }
+body.hacked .three:not(.fixed) > div:nth-child(1) { transform: rotate(-7deg) translateY(10px); }
+body.hacked .three:not(.fixed) > div:nth-child(2) { transform: rotate(2deg) translateY(-8px); background: var(--mint); }
+body.hacked .three:not(.fixed) > div:nth-child(3) { transform: rotate(6deg); background: var(--pink); color: #fff; }
+body.hacked .three:not(.fixed) b { font-family: "Dela Gothic One", sans-serif; font-weight: 400; color: inherit; font-size: 24px; }
+body.hacked .three:not(.fixed) b > span:first-child { color: var(--purple); }
+.three { position: relative; }
+.three > .lockmark, .three > .fixedmark { top: -18px !important; right: 0 !important; }
+
+.sec-title { margin: 10px 56px 16px; font-size: 24px; font-family: "Shippori Mincho", serif; font-weight: 800; }
+body.hacked .sec-title { font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 34px; color: var(--yellow); transform: rotate(-2deg); }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 0 56px; }
+.card { overflow: hidden; }
+.card .ph { height: 150px; }
+.card .t { padding: 14px 18px; }
+.card p { margin: 0; font-size: 13px; line-height: 1.6; }
+.selfie { background: #e9e1f7; display: flex; align-items: center; justify-content: center; }
+.selfie img { height: 150px; width: auto; object-fit: contain; }
+body.hacked .cards:not(.fixed) .card:nth-child(1) { transform: rotate(-4deg); }
+body.hacked .cards:not(.fixed) .card:nth-child(2) { transform: rotate(3deg) translateY(14px); }
+body.hacked .cards:not(.fixed) .card:nth-child(3) { transform: rotate(-2deg); }
+body.hacked .cards:not(.fixed) .card:nth-child(4) { transform: rotate(5deg) translateY(8px); }
+
+/* 説明（オープニングの代わりにバグりんがしゃべる） */
+.intro { position: fixed; inset: 0; z-index: 100; background: #1b1030cc; display: none; align-items: center; justify-content: center; }
+.intro.show { display: flex; }
+.intro .panel { display: flex; align-items: center; gap: 24px; max-width: 900px; padding: 0 30px; }
+.intro img { width: 300px; flex: none; filter: drop-shadow(0 10px 20px #0008); }
+.intro .talk { background: #fff; color: var(--neon-bg); border-radius: 22px; padding: 26px 30px; font-family: "RocknRoll One", sans-serif; font-size: 21px; line-height: 1.7; position: relative; min-height: 150px; }
+.intro .talk small { display: block; margin-top: 14px; font-size: 13px; color: #8a7aa8; }
+
+/* エンディング（仮） */
+.ending { position: fixed; inset: 0; z-index: 110; background: #f6f1e4ee; display: none; align-items: center; justify-content: center; text-align: center; }
+.ending.show { display: flex; }
+.ending h2 { font-family: "Shippori Mincho", serif; font-size: 42px; color: var(--green); margin: 0 0 10px; }
+.ending p { font-size: 18px; }
+.ending button { font: inherit; padding: 8px 20px; border-radius: 999px; border: 2px solid var(--green); background: #fff; cursor: pointer; }
+
+/* =========================================
+   活動記録
+   ========================================= */
+.row { display: flex; gap: 24px; padding: 16px; margin-bottom: 18px; position: relative; align-items: center; }
+.row .ph { width: 240px; height: 150px; border-radius: 14px; flex: none; }
+.row h3 { font-size: 24px; }
+.row p { margin: 6px 0 10px; font-size: 15px; }
+.more { font-size: 14px; font-weight: 700; color: var(--green); }
+body.hacked .more { color: var(--pink); }
+body.hacked [data-lock]:not(.fixed).row .tx { filter: blur(4px); }
+body.hacked .rows > .row:nth-child(odd) { transform: rotate(-1.2deg); }
+body.hacked .rows > .row:nth-child(even) { transform: rotate(1.4deg); }
+body.hacked .rows > .row.fixed { transform: none; }
+
+/* 夏合宿の記事 */
+.art { padding: 28px 32px; position: relative; }
+.art .txt { font-size: 16px; line-height: 1.9; }
+.pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 10px; }
+.pcard { background: #fff; padding: 10px; border-radius: 14px; box-shadow: 0 2px 6px #0002; order: var(--h); transition: transform .4s; }
+.pcard .ph { height: 180px; border-radius: 10px; }
+.pcard p { margin: 8px 2px 0; font-size: 14px; font-weight: 700; }
+body.hacked .art:not(.fixed) .pcard { transform: rotate(var(--r)); }
+.art.fixed .pcard, body.restored .pcard { order: var(--n); }
+
+/* ギャラリー */
+.gg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.g { position: relative; overflow: hidden; }
+.g .ph { height: 180px; border-radius: 20px 20px 0 0; }
+.g p { margin: 0; padding: 12px 16px; font-weight: 700; font-size: 14px; }
+
+/* 修理手順書 */
+.doc { padding: 34px 44px; position: relative; max-width: 900px; margin: 0 auto; background: #fffdf7; }
+.doc .dh { font-family: "Shippori Mincho", serif; font-weight: 800; font-size: 22px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 8px; }
+.doc .dh span { font-size: 13px; color: var(--sub); }
+.st { display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px dashed #c9bfa6; }
+.st .no { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; }
+.st h3 { font-size: 19px; }
+.st p { margin: 4px 0 0; font-size: 16px; line-height: 1.8; }
+.st code { background: #f0ead8; padding: 1px 6px; border-radius: 4px; }
+body.hacked .doc:not(.fixed) { color: var(--neon-bg); transform: rotate(-1deg); }
+body.hacked .doc:not(.fixed) .no { background: var(--pink); }
+.ly { color: #e0342b; font-family: "Yomogi", cursive; font-size: 19px; font-weight: 700; }
+.sig { font-family: "Yomogi", cursive; color: var(--purple); }
+.stamp { display: none; }
+body.hacked .doc:not(.fixed) .stamp { display: block; position: absolute; right: 130px; top: 20px; border: 4px solid #e0342b; color: #e0342b; font-family: "Dela Gothic One", sans-serif; font-size: 26px; padding: 4px 14px; transform: rotate(12deg); border-radius: 10px; }
+
+/* =========================================
+   修理用画面（コンソール）
+   ========================================= */
+body.console-page { background: var(--neon-bg) repeating-conic-gradient(var(--neon-bg2) 0 25%, var(--neon-bg) 0 50%) 0 0/60px 60px; }
+.term { margin: 30px auto 0; width: min(1000px, 92vw); height: 70vh; min-height: 460px; background: #0d0a18; border-radius: 14px; box-shadow: 0 0 0 3px var(--mint), 0 20px 60px #0008; display: flex; flex-direction: column; overflow: hidden; }
+.term .bar { background: #1d1533; padding: 10px 16px; font-size: 14px; color: #9e8fc9; display: flex; gap: 8px; align-items: center; font-family: "RocknRoll One", sans-serif; }
+.term .bar i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.term .bar a { margin-left: auto; color: var(--mint); }
+.term .out { flex: 1; overflow-y: auto; padding: 18px 24px 6px; font-family: "DotGothic16", monospace; font-size: 19px; line-height: 1.6; color: #c8f7ef; white-space: pre-wrap; word-break: break-all; }
+.term .line { display: flex; align-items: center; padding: 6px 24px 18px; font-family: "DotGothic16", monospace; font-size: 19px; color: #c8f7ef; }
+.term input { flex: 1; background: transparent; border: 0; outline: 0; color: #fff; font: inherit; caret-color: var(--mint); margin-left: 8px; }
+.c-ok { color: #5dff9b; } .c-ng { color: var(--pink); } .c-dim { color: #6c6390; } .c-y { color: var(--yellow); } .c-m { color: var(--mint); }
+body.console-page .resident { width: 230px; right: 24px; bottom: 30px; }
+body.console-page .resident-bub { right: 230px; bottom: 230px; font-size: 18px; }
+
+/* 直った場所は、いたずら中のページの中でも元の文字色・書体に戻す */
+body.hacked .fixed { color: var(--ink); font-family: "Noto Serif JP", serif; }
+body.hacked .hero.fixed h1, body.hacked .hero.fixed .sub { color: var(--ink); }
+
+/* ---------- 問題（🔒を押すと出る） ---------- */
+body.hacked [data-lock]:not(.fixed) > .lockmark { z-index: 9; cursor: pointer; transition: transform .15s; }
+body.hacked [data-lock]:not(.fixed) > .lockmark::after { content: " ▶問題"; font-size: 11px; color: var(--mint); }
+body.hacked [data-lock]:not(.fixed) > .lockmark:hover { transform: scale(1.08) rotate(-3deg); background: var(--pink); }
+.logo { position: relative; }
+body.hacked .logo:not(.fixed) > .lockmark { position: static; margin-left: 12px; letter-spacing: 0; transform: rotate(4deg); }
+body.hacked .logo.fixed > .fixedmark { top: auto; bottom: -26px; right: auto; left: 0; }
+.pz-overlay { position: fixed; inset: 0; z-index: 200; background: #12062acc; display: none; align-items: center; justify-content: center; padding: 30px; }
+.pz-overlay.show { display: flex; }
+.pz-card { position: relative; background: #fff; color: #2a1450; border: 5px solid var(--yellow, #ffe14d); border-radius: 20px; padding: 26px 30px 20px; width: min(720px, 100%); box-shadow: 10px 10px 0 #ff3fa4; }
+.pz-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 3px dashed #2a145033; padding-bottom: 10px; margin-bottom: 14px; }
+.pz-no { background: #2a1450; color: #ffe14d; border-radius: 10px; padding: 2px 10px; font-family: "RocknRoll One", sans-serif; font-size: 14px; }
+.pz-title { font-family: "Dela Gothic One", sans-serif; font-size: 22px; flex: 1; }
+.pz-state { font-size: 12px; font-weight: 700; border-radius: 10px; padding: 2px 10px; }
+.pz-state.ok { background: #3d6b35; color: #fff; }
+.pz-state.ng { background: #ff3fa4; color: #fff; }
+.pz-body { font-size: 16px; line-height: 1.8; max-height: 62vh; overflow: auto; }
+.pz-list .pz-body { max-height: none; }
+.pz-body img { max-width: 100%; border-radius: 10px; }
+.pz-tbd { color: #8a7aa8; }
+.pz-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; font-size: 13px; color: #5b4a7a; }
+.pz-close { background: #2a1450; color: #fff; border: 0; border-radius: 12px; padding: 8px 16px; font: inherit; font-weight: 700; cursor: pointer; }
+.pz-bug { position: absolute; right: -40px; top: -70px; width: 110px; transform: rotate(10deg); pointer-events: none; }
+.pz-bub { position: absolute; right: 60px; top: -40px; background: #ffe14d; border: 3px solid #2a1450; border-radius: 14px; padding: 4px 12px; font-family: "RocknRoll One", sans-serif; font-size: 13px; max-width: min(440px, 70vw); }
+.pz-list { max-width: 900px; margin: 50px auto 40px; }
+.pz-item { background: #fff; color: #2a1450; border-radius: 16px; padding: 18px 24px; margin: 16px 0; border: 4px solid #ffe14d; }
+.pz-item.solved { border-color: #3d6b35; background: #eef3e8; }
+.pz-empty { color: #fff; background: #0005; border-radius: 12px; padding: 14px 18px; }
+body.restored .pz-empty { color: var(--ink); background: #fff; }
+.pz-list .sec-title { margin-left: 0; }
+
+/* ---------- いたずら（js/fun.js） ---------- */
+body.cursor-bug, body.cursor-bug * { cursor: url("../assets/bugrin/cursor.png") 6 6, auto !important; }
+@keyframes doze { from { opacity: .35; } to { opacity: .55; } }
+.dodgy { position: relative; }
+.fakewarn { position: fixed; inset: 0; z-index: 300; display: none; align-items: center; justify-content: center; background: #0006; }
+.fakewarn.show { display: flex; }
+.fw-box { position: relative; width: 460px; background: #f0f0f0; border: 2px solid #888; border-radius: 6px; box-shadow: 0 20px 50px #000a; font-family: "Noto Sans JP", sans-serif; color: #222; animation: fwin .25s ease-out; }
+@keyframes fwin { from { transform: scale(.7); opacity: 0; } }
+.fw-bar { background: linear-gradient(#d33, #a11); color: #fff; font-weight: 700; padding: 6px 12px; border-radius: 4px 4px 0 0; }
+.fw-main { display: flex; gap: 16px; align-items: center; padding: 18px; }
+.fw-main img { width: 120px; animation: fwshake .4s infinite alternate; }
+@keyframes fwshake { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+.fw-main b { font-size: 20px; color: #c00; }
+.fw-main p { margin: 6px 0 0; font-size: 14px; }
+.fw-btns { display: flex; justify-content: flex-end; gap: 10px; padding: 0 18px 16px; }
+.fw-btns button { min-width: 90px; padding: 6px 14px; border: 1px solid #777; border-radius: 4px; background: #fff; font: inherit; cursor: pointer; }
+.fw-after { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%) rotate(-6deg) scale(0); background: var(--yellow); color: var(--neon-bg); border: 4px solid var(--neon-bg); border-radius: 16px; padding: 10px 22px; font-family: "Dela Gothic One", sans-serif; font-size: 30px; white-space: nowrap; transition: transform .25s cubic-bezier(.3,1.6,.6,1); }
+.fakewarn.answered .fw-after { transform: translate(-50%,-50%) rotate(-6deg) scale(1); }
+/* 最後のバトル：分裂・ごみ箱 */
+.arena .mini { position: absolute; left: 0; top: 0; width: 72px; cursor: grab; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 4px 6px #0006); z-index: 2; }
+.arena .mini.dragging { cursor: grabbing; }
+.arena .trash.gulp { animation: gulp .4s; }
+@keyframes gulp { 40% { transform: scale(1.18, .9); } }
+#trash-lid { transform-box: fill-box; transform-origin: 0% 100%; }
+.arena .trash.rattle #trash-lid { animation: rattle .9s; }
+@keyframes rattle { 10% { transform: translateY(-8px) rotate(-12deg); } 25% { transform: none; } 40% { transform: translateY(-4px) rotate(-6deg); } 55% { transform: none; } }
+
+/* ---------- 問題：図・ヒント・解除キー ---------- */
+.pz-fig { background: #f2f0ec; border-radius: 12px; padding: 10px; margin: 0 0 10px; max-width: 420px; }
+.pz-fig svg { display: block; width: 100%; height: auto; }
+.pz-fig svg text { font-family: "Zen Kaku Gothic New", "Noto Sans JP", system-ui, sans-serif; }
+.pz-ask { font-weight: 700; margin: 6px 0; }
+.pz-sub { font-size: 14px; color: #5b4a7a; }
+.pz-hints { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: flex-start; }
+.pz-hint-btn { background: #fff; border: 2px dashed #2a1450; color: #2a1450; border-radius: 10px; padding: 3px 12px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.pz-hint-btn.open { background: #2a1450; color: #ffe14d; border-style: solid; }
+.pz-hint { display: none; flex-basis: 100%; margin: 0; background: #fff8d6; border-radius: 10px; padding: 6px 12px; font-size: 14px; }
+.pz-hint.open { display: block; }
+.pz-key, .pz-letters { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 22px; font-weight: 900; }
+.pz-key .lbl, .pz-letters .lbl { font-size: 12px; font-weight: 700; background: #2a1450; color: #fff; border-radius: 8px; padding: 2px 8px; margin-right: 8px; }
+.pz-key span { color: #8a7aa8; }
+b.glow, .c-glow { color: #ff3fa4; text-shadow: 0 0 6px #ffe14d, 0 0 14px #ff3fa4; }
+.pz-letters b.glow { background: #2a1450; border-radius: 8px; padding: 0 8px; }
+.pz-letters b.empty { color: #c9bfdc; background: #f0ecf7; border-radius: 8px; padding: 0 8px; }
+
+/* ---------- ロック12：間違い探し ---------- */
+.spot-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.spot-pair img { width: 100%; display: block; border-radius: 8px; }
+.spot-r { position: relative; }
+.spot-r img { cursor: crosshair; }
+.spot-ring { position: absolute; aspect-ratio: 1; border: 3px solid #ff3fa4; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; box-shadow: 0 0 0 2px #fff; }
+.spot-n { margin: 6px 0 0; font-weight: 700; }
+.spot-n b { color: #ff3fa4; font-size: 20px; }
+.spot-key { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 1px; pointer-events: none; }
+.spot-key span { font-family: "Dela Gothic One", sans-serif; font-size: clamp(16px, 2.6vw, 34px); color: #fff; background: #2a1450cc; border-radius: 6px; padding: 0 3px; }
+.pz-card:has(.spot) { width: min(1100px, 100%); }
+.spot-key.fresh span { animation: jiwa 2.6s ease-out both; animation-delay: calc(var(--i) * .3s); }
+@keyframes jiwa { from { opacity: 0; filter: blur(10px); transform: scale(1.3); } to { opacity: 1; filter: none; transform: none; } }
+
+/* ---------- 修理手順書（暗号化版） ---------- */
+.doc .gal { font-family: "Yomogi", cursive; font-size: 17px; color: #ff3fa4; letter-spacing: .02em; }
+.doc .samurai { font-family: "Shippori Mincho", serif; font-weight: 800; font-size: 17px; }
+.doc .gov { font-size: 13px; line-height: 1.7; text-align: justify; color: #333; margin: 6px 0; }
+.doc .ink { color: #fffdf7; }
+.doc .ink::selection { color: #fff; background: #2a1450; }
+.doc .gated { display: none; }
+.doc.agreed .gated { display: block; }
+.agree { margin-top: 12px; padding: 12px 14px; border: 1px solid #999; background: #f7f7f7; font-size: 14px; color: #222; }
+.agree label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.agree input { width: 18px; height: 18px; }
+.agree-btns { display: flex; gap: 10px; margin-top: 10px; }
+.agree-btns button { font: inherit; padding: 6px 18px; border: 1px solid #666; background: #fff; border-radius: 4px; cursor: pointer; }
+.agree-btns #agree-yes { background: #1f4fa8; color: #fff; border-color: #1f4fa8; }
+.agree-msg { color: #c00; margin: 8px 0 0; min-height: 1em; font-size: 13px; }
+.agree-done { display: none; margin: 6px 0 0; color: #3d6b35; font-weight: 700; }
+.doc.agreed .agree-btns, .doc.agreed .agree label, .doc.agreed .agree-msg { display: none; }
+.doc.agreed .agree-done { display: block; }
+
+/* ---------- ロック5：写真の並べ替え ---------- */
+.sortgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; }
+.sortcard { position: relative; background: #fff; border-radius: 10px; padding: 6px 6px 8px; box-shadow: 0 3px 8px #0003; cursor: pointer; user-select: none; -webkit-user-select: none; transition: transform .15s, box-shadow .15s; }
+.sortcard .ph { aspect-ratio: 4 / 3; border-radius: 6px; }
+.sortcard p { margin: 6px 2px 0; font-size: 13px; }
+.sortcard.sel { transform: translateY(-6px) rotate(-2deg); box-shadow: 0 0 0 4px #ff3fa4, 0 10px 16px #0004; }
+.sortgrid.done .sortcard { cursor: default; }
+body.hacked [data-lock="5"]:not(.fixed) .sortcard:nth-child(odd) { transform: rotate(-3deg); }
+body.hacked [data-lock="5"]:not(.fixed) .sortcard:nth-child(even) { transform: rotate(2.5deg); }
+body.hacked [data-lock="5"]:not(.fixed) .sortcard.sel { transform: translateY(-6px) rotate(0); }
+.sortcard .no { position: absolute; left: 10px; top: 10px; z-index: 2; background: #2a1450; color: #fff; border-radius: 8px; padding: 0 8px; font-size: 12px; font-weight: 700; }
+.sortcard .key { position: absolute; inset: 6px 6px auto; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; pointer-events: none;
+  font-family: "Dela Gothic One", sans-serif; font-size: clamp(30px, 6vw, 64px); color: #fff; text-shadow: 0 0 8px #2a1450, 0 0 20px #ff3fa4; opacity: 0; }
+.sortgrid.done .sortcard .key { opacity: 1; }
+.sortgrid.fresh .sortcard .key { animation: jiwa 2.8s ease-out both; animation-delay: calc(var(--i) * .35s); }
+.sort-msg { margin: 10px 0 0; font-size: 14px; color: #5b4a7a; }
+@media (max-width: 760px) { .sortgrid { grid-template-columns: repeat(2, 1fr); } }
+
+/* 活動記録：ロック6のおしらせ */
+.note6 { position: relative; padding: 18px 24px; margin-bottom: 18px; }
+.note6 ol { margin: 6px 0 0; padding-left: 1.4em; }
+
+/* ---------- エンディング：手紙・ひょっこりバグりん ---------- */
+.ending-in { max-width: 640px; padding: 20px; }
+.letter { text-align: left; background: #fffdf5; border: 1px solid #d9cfb5; border-radius: 6px; padding: 18px 26px; margin: 16px auto 20px;
+  box-shadow: 0 6px 16px #0002; transform: rotate(-1deg); font-family: "Yomogi", cursive;
+  background-image: repeating-linear-gradient(transparent 0 33px, #e8dfc8 33px 34px); }
+.letter .lt-head { font-family: "Shippori Mincho", serif; font-weight: 800; color: var(--green); margin-bottom: 8px; }
+.letter p { margin: 0; line-height: 34px; font-size: 17px; }
+.letter .lt-sign { text-align: right; margin-top: 6px; }
+.card .ph .trash-pic { object-fit: contain; background: #e9f1df; padding: 10px; }
+.hero .sun { z-index: 2; }
+.peek { display: none; position: absolute; right: 122px; top: 52px; width: 88px; z-index: 1; transition: transform 1.4s ease-in-out; pointer-events: none; }
+body.restored .peek { display: block; }
+.peek.out { transform: translateX(68px) rotate(8deg); }
+.card-new { display: none; order: -1; }
+body.restored .card-new { display: block; }
+body.restored .cards { grid-template-columns: repeat(5, 1fr); }
+
+/* =========================================
+   スマホ（画面の幅が 700px より狭いとき）
+   ========================================= */
+@media (max-width: 700px) {
+  html, body { overflow-x: hidden; }
+  header.site, body.hacked header.site { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 16px; margin: 0; }
+  .logo { font-size: 26px; flex-wrap: wrap; row-gap: 4px; }
+  .logo small { font-size: 11px; margin-left: 8px; }
+  body.hacked .bug { font-size: 28px; }
+  body.hacked [data-lock="1"]:not(.fixed) .old, body.hacked .new { font-size: 12px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  nav a { margin-left: 0; font-size: 14px; }
+  nav a.on, body.hacked nav a.on { padding: 2px 10px; }
+  main { margin: 10px 14px 0; }
+  .page-title, body.hacked .page-title { font-size: 26px; }
+  .lead { font-size: 14px; }
+  footer.site, body.hacked footer.site { font-size: 13px; }
+
+  /* ホーム */
+  .hero { margin: 0 12px; height: 560px; border-radius: 20px; }
+  .hero h1 { left: 20px; top: 24px; font-size: 30px; }
+  .hero .sub { left: 20px; top: 150px; font-size: 14px; right: 20px; }
+  .hero .sun { right: 24px; top: 28px; width: 64px; height: 64px; }
+  .hero .sun-bug { right: 6px; top: 6px; width: 110px; }
+  body.hacked .hero:not(.fixed) h1 { font-size: 16px; right: 20px; }
+  .newh { font-size: 24px; margin-top: 14px; }
+  .rule { left: 12px; right: 12px; top: 210px; max-width: none; font-size: 13px; padding: 8px 12px; }
+  .arena .boss { width: 100px; }
+  .arena .mini { width: 56px; }
+  .arena .trash { width: 84px; height: 92px; left: 12px; }
+  .peek { right: 30px; top: 32px; width: 62px; }
+  .peek.out { transform: translateX(46px) rotate(8deg); }
+  .three { flex-direction: column; gap: 18px; margin: 36px 16px 30px; }
+  body.hacked .three:not(.fixed) > div:nth-child(n) { transform: rotate(-1.5deg); }
+  body.hacked .three:not(.fixed) > div:nth-child(2) { transform: rotate(1.5deg); }
+  .sec-title, body.hacked .sec-title { margin: 10px 16px 14px; font-size: 22px; }
+  .cards, body.restored .cards { grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 0 14px; }
+  .card .ph, .selfie img { height: 110px; }
+  .card .t { padding: 10px 12px; }
+  .card h3 { font-size: 16px; }
+
+  /* 活動記録 */
+  .row { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; }
+  .row .ph { width: 100%; height: 160px; }
+  .row h3 { font-size: 20px; }
+  .note6 { padding: 14px 16px; }
+
+  /* 夏合宿・ギャラリー */
+  .art { padding: 18px 14px; }
+  .art .txt { font-size: 14px; }
+  .sortgrid { gap: 10px; }
+  .gg { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .g .ph { height: 120px; }
+  .g p { padding: 8px 10px; font-size: 13px; }
+
+  /* ロックの札は小さめ */
+  body.hacked [data-lock]:not(.fixed) > .lockmark { font-size: 11px; padding: 2px 7px; top: 8px; right: 8px; border-width: 2px; }
+  body.hacked .logo:not(.fixed) > .lockmark { margin-left: 6px; }
+  body.hacked .logo.fixed > .fixedmark { bottom: auto; top: 50%; left: 100%; margin-left: 8px; transform: translateY(-50%); }
+
+  /* 修理手順書 */
+  .doc { padding: 20px 16px; }
+  .doc .dh { font-size: 17px; }
+  .st { gap: 10px; }
+  .st .no { width: 30px; height: 30px; font-size: 14px; }
+  .st h3 { font-size: 16px; }
+  .st p, .doc .gal, .doc .samurai { font-size: 14px; }
+  body.hacked .doc:not(.fixed) .stamp { right: 12px; top: 48px; font-size: 18px; }
+  .agree-btns { flex-wrap: wrap; }
+
+  /* 問題 */
+  .pz-overlay { padding: 70px 10px 14px; align-items: flex-start; overflow-y: auto; }
+  .pz-card { padding: 18px 14px 14px; box-shadow: 6px 6px 0 #ff3fa4; }
+  .pz-title { font-size: 18px; }
+  .pz-body { max-height: none; font-size: 15px; }
+  .pz-bug { right: -6px; top: -62px; width: 76px; }
+  .pz-bub { right: 70px; top: -48px; font-size: 12px; max-width: 62vw; }
+  .pz-foot { flex-wrap: wrap; }
+  .spot-pair { grid-template-columns: 1fr; }
+  .pz-item { padding: 14px; }
+
+  /* 画面の端のバグりん */
+  .resident { width: 64px; right: 4px; bottom: 10px; }
+  .resident-bub { right: 50px; bottom: 70px; max-width: 70vw; font-size: 13px; }
+  body.console-page .resident { width: 100px; right: 8px; bottom: 10px; }
+  body.console-page .resident-bub { right: 80px; bottom: 100px; font-size: 14px; }
+
+  /* 修理用画面 */
+  .term { margin: 10px auto 0; width: 96vw; height: 74vh; min-height: 0; }
+  .term .bar { font-size: 11px; padding: 8px 10px; flex-wrap: wrap; }
+  .term .out { font-size: 14px; padding: 12px 12px 4px; }
+  .term .line { font-size: 16px; padding: 6px 12px 14px; }
+
+  /* 説明・エンディング */
+  .intro .panel { flex-direction: column; gap: 10px; padding: 0 14px; }
+  .intro img { width: 150px; }
+  .intro .talk { font-size: 16px; padding: 18px; min-height: 0; }
+  .ending { overflow-y: auto; align-items: flex-start; }
+  .ending h2 { font-size: 28px; }
+  .ending p { font-size: 15px; }
+  .letter { padding: 14px 16px; }
+  .letter p { font-size: 14px; }
+}
+
+/* 退治したあと：乗っ取りの幕が端から消えていく */
+.wipe { position: fixed; inset: 0; z-index: 105; pointer-events: none; display: none;
+  background: var(--neon-bg) repeating-conic-gradient(var(--neon-bg2) 0 25%, var(--neon-bg) 0 50%) 0 0/60px 60px;
+  clip-path: inset(0 0 0 0); }
+.wipe.on { display: block; animation: wipein .4s; }
+@keyframes wipein { from { opacity: 0; } to { opacity: 1; } }
+.wipe.go { clip-path: inset(0 0 0 100%); transition: clip-path 3.2s cubic-bezier(.5,0,.3,1); }
+.wipe::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 26px;
+  background: repeating-linear-gradient(var(--pink) 0 14px, var(--mint) 14px 22px, var(--yellow) 22px 30px); }
+.wipe.go::after { left: 100%; transition: left 3.2s cubic-bezier(.5,0,.3,1); }
+.done-toast { position: fixed; left: 50%; top: 40%; z-index: 106; transform: translate(-50%, -50%) scale(.8); opacity: 0; pointer-events: none;
+  background: #fff; border: 3px solid var(--green); border-radius: 20px; padding: 22px 34px; text-align: center; box-shadow: 0 12px 40px #0003; transition: .4s; }
+.done-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.done-toast b { display: block; font-family: "Shippori Mincho", serif; font-size: 34px; color: var(--green); }
+.done-toast span { font-size: 15px; }
+.mail-note { position: fixed; right: 18px; bottom: 18px; z-index: 90; display: none; text-align: left; cursor: pointer;
+  background: #fff; border: 0; border-left: 6px solid var(--gold); border-radius: 12px; padding: 12px 18px; font: inherit; box-shadow: 0 8px 24px #0003; }
+.mail-note.show { display: block; animation: mailin .5s cubic-bezier(.3,1.5,.6,1); }
+.mail-note b { display: block; color: var(--green); }
+.mail-note span { font-size: 13px; color: var(--sub); }
+@keyframes mailin { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 700px) { .done-toast { width: 86vw; padding: 18px; } .done-toast b { font-size: 26px; } .mail-note { right: 10px; bottom: 10px; } }
