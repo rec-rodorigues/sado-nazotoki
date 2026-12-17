@@ -116,31 +116,24 @@
     save(st);
     return { status: "ok", lock: lock, key: st.keys[lock.id] };
   }
-  // 運営用：進み具合を決まった段階まで一気に進める（合言葉は staffreset と同じ）
-  //   0 … 手順書の同意とロック0まで
-  //   1 … ごみ箱側の問題（ロック1〜5）まで。ごみ箱の最後のロックの直前
-  //   2 … ごみ箱を開放（最後のロック F1 まで）
-  //   3 … ケーブル側の問題（ロック6〜12）まで。ケーブルの最後のロックの直前
-  //   4 … ケーブルを開放（F2 まで）。ホームでの対決の直前
-  //   end … バグりんを退治したあと
-  const STAGES = { "0": ["0"], "1": ["0", "1", "2", "3", "4", "5"], "2": ["F1"], "3": ["6", "7", "8", "9", "10", "11", "12"], "4": ["F2"] };
-  async function staffJump(stage, pass) {
+  // 運営用：指定したロックの直前まで一気に進める（rec29 5 → ロック0〜4を解除済みにして、ロック5から）
+  //   順番：0 1 2 3 4 5 F1 6 7 8 9 10 11 12 F2 end（end … バグりんを退治したあと）
+  const STAFF_ORDER = ["0", "1", "2", "3", "4", "5", "F1", "6", "7", "8", "9", "10", "11", "12", "F2", "end"];
+  async function staffJump(target, pass) {
     if ((await hash("staff", pass)) !== window.BUGRIN_STAFF) return false;
-    const order = ["0", "1", "2", "3", "4"];
-    const upto = stage === "end" ? 4 : order.indexOf(stage);
+    const upto = STAFF_ORDER.indexOf(String(target).toUpperCase() === "END" ? "end" : String(target).toUpperCase());
     if (upto < 0) return false;
     reset();
     const st = load();
-    st.introSeen = true; st.agreed = Date.now(); st.startedAt = Date.now();
-    for (let i = 0; i <= upto; i++) {
-      for (const id of STAGES[order[i]]) {
-        const lock = findLock(id);
-        st.solved[id] = Date.now();
-        st.keys[id] = await decrypt(lock.staff, "bugrin-enc:staff-" + id + ":" + normalize(pass));
-      }
+    st.introSeen = true; st.firstManual = true; st.startedAt = Date.now();
+    if (upto > 0) st.agreed = Date.now();
+    for (let i = 0; i < upto && STAFF_ORDER[i] !== "end"; i++) {
+      const id = STAFF_ORDER[i], lock = findLock(id);
+      st.solved[id] = Date.now();
+      st.keys[id] = await decrypt(lock.staff, "bugrin-enc:staff-" + id + ":" + normalize(pass));
     }
-    if (upto >= 3) st.spots = [0, 1, 2, 3, 4];
-    if (stage === "end") st.defeated = Date.now();
+    if (st.solved["12"]) st.spots = [0, 1, 2, 3, 4];
+    if (STAFF_ORDER[upto] === "end") st.defeated = Date.now();
     save(st);
     return true;
   }

@@ -9,6 +9,7 @@
   const doc = box.closest(".doc");
   const msg = document.getElementById("agree-msg");
   function show() { doc.classList.toggle("agreed", !!B.load().agreed); }
+  { const st0 = B.load(); if (!st0.firstManual) { st0.firstManual = true; B.save(st0); } }
   document.getElementById("agree-yes").addEventListener("click", function () {
     if (!document.getElementById("agree-chk").checked) {
       msg.textContent = "⚠ チェックボックスにチェックを入れてください。";
