@@ -186,7 +186,9 @@
   const FACES = {
     niyari: "niyari", pupu: "pupu", chi: "chi", wink: "wink", doya: "doya", shibushibu: "shibushibu",
     aseri: "aseri", nigeru: "nigeru", bikkuri: "bikkuri", guttari1: "guttari1", guttari2: "guttari2",
-    taiji: "taiji", peace: "peace", kime: "kime", hengao: "hengao", neoki: "neoki"
+    taiji: "taiji", peace: "peace", kime: "kime", hengao: "hengao", neoki: "neoki",
+    bikkuri2: "bikkuri2", fukidasu: "fukidasu", furueru: "furueru", nemui: "nemui", tokei: "tokei", ousama: "ousama",
+    hanko: "hanko", hetoheto: "hetoheto", juuden: "juuden", naku: "naku", fun: "fun"
   };
   function face(name) { return "assets/bugrin/" + (FACES[name] || "niyari") + ".png"; }
   const IDLE = [

@@ -6,7 +6,7 @@
 
   // ---------- バグりんの説明（オープニングの代わり） ----------
   const INTRO = [
-    ["doya", "やあ。ボクはバグりん。<br>この REC のサイトは、ボクがのっとったよ！"],
+    ["ousama", "やあ。ボクはバグりん。<br>この REC のサイトは、ボクがのっとったよ！"],
     ["niyari", "サイトのあちこちに、ボクがロックをかけておいた。<br>なぞを解いて答えがわかったら、ロックを外せる…らしいよ。"],
     ["shibushibu", "答えを入れる「修理用画面」の使い方は、「修理手順書」に書いてある。<br>…けど、ちょっとだけ書き換えといた。ぷぷっ"],
     ["pupu", "ロックをぜんぶ外したら、ボクを追い出せる…かもね。<br>まあ、ムリだけど！"],
@@ -201,8 +201,8 @@
 
   function recharge(byPlayer) {
     s.weak = false; s.plugged = true; s.battery = 100; s.replugAt = 0;
-    if (byPlayer) talk("え、差してくれるの？ やさし〜♡ 充電完了〜", "wink", 3000);
-    else talk("ふっかーつ！ 充電完了〜 ぷぷっ", "doya", 3000);
+    if (byPlayer) talk("え、差してくれるの？ やさし〜♡ 充電完了〜", "juuden", 3000);
+    else talk("ふっかーつ！ 充電完了〜 ぷぷっ", "juuden", 3000);
   }
   function overTrash(el) {
     const t = trash.getBoundingClientRect(), b = (el || boss).getBoundingClientRect();
@@ -269,7 +269,7 @@
       stopBeg();
       if (overTrash(boss) && s.trashReady) { splitUp(); }
       else if (overTrash(boss)) { talk("ぷぷっ、ごみ箱がないと捨てられないよ", "pupu", 2500); }
-      else { talk("はぁ…はぁ……", "guttari1", 1500); }
+      else { talk("はぁ…はぁ……", "hetoheto", 1500); }
     } else if (s.dragging === "mini") {
       stopBeg();
       const m = s.drag; m.el.classList.remove("dragging");
@@ -294,7 +294,7 @@
   let begTimer, begI = 0;
   function startBeg() {
     clearInterval(begTimer);
-    begTimer = setInterval(function () { talk(BEG[begI++ % BEG.length], null, 1500); }, 1400);
+    begTimer = setInterval(function () { talk(BEG[begI++ % BEG.length], "naku", 1500); }, 1400);
   }
   function stopBeg() { clearInterval(begTimer); }
 
