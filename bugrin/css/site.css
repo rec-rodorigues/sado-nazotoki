@@ -380,6 +380,10 @@ body.hacked [data-lock="5"]:not(.fixed) .sortcard.sel { transform: translateY(-6
 .letter .lt-head { font-family: "Shippori Mincho", serif; font-weight: 800; color: var(--green); margin-bottom: 8px; }
 .letter p { margin: 0; line-height: 34px; font-size: 17px; }
 .letter .lt-sign { text-align: right; margin-top: 6px; }
+.letter { position: relative; }
+.letter .lt-write { position: absolute; right: -18px; top: -46px; width: 104px; transform: rotate(6deg); pointer-events: none; }
+.letter .lt-foot { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 4px; }
+.letter .lt-trash { width: 92px; margin: 0 0 -6px -10px; }
 .card .ph .trash-pic { object-fit: contain; background: #e9f1df; padding: 10px; }
 .hero .sun { z-index: 2; }
 .peek { display: none; position: absolute; right: 122px; top: 52px; width: 88px; z-index: 1; transition: transform 1.4s ease-in-out; pointer-events: none; }
@@ -491,6 +495,8 @@ body.restored .cards { grid-template-columns: repeat(5, 1fr); }
   .ending p { font-size: 15px; }
   .letter { padding: 14px 16px; }
   .letter p { font-size: 14px; }
+  .letter .lt-write { width: 70px; top: -26px; right: -4px; }
+  .letter .lt-trash { width: 70px; }
 }
 
 /* 退治したあと：乗っ取りの幕が端から消えていく */
