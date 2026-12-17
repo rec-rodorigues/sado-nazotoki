@@ -140,6 +140,8 @@ body.restored .arena { display: none; }
 .three b { font-family: "Shippori Mincho", serif; font-weight: 800; font-size: 28px; color: var(--green); }
 .three b > span:first-child { color: var(--gold); }
 .three p { margin: 6px 0 0; font-size: 15px; }
+.three .card-bug { position: absolute; right: -14px; bottom: -22px; width: 86px; pointer-events: none; }
+.three:not(.fixed) > div:has(.card-bug) p { padding-right: 52px; }
 body.hacked .three:not(.fixed) > div { background: var(--yellow); color: var(--neon-bg); box-shadow: none; }
 body.hacked .three:not(.fixed) > div:nth-child(1) { transform: rotate(-7deg) translateY(10px); }
 body.hacked .three:not(.fixed) > div:nth-child(2) { transform: rotate(2deg) translateY(-8px); background: var(--mint); }

@@ -188,16 +188,29 @@
     aseri: "aseri", nigeru: "nigeru", bikkuri: "bikkuri", guttari1: "guttari1", guttari2: "guttari2",
     taiji: "taiji", peace: "peace", kime: "kime", hengao: "hengao", neoki: "neoki",
     bikkuri2: "bikkuri2", fukidasu: "fukidasu", furueru: "furueru", nemui: "nemui", tokei: "tokei", ousama: "ousama",
-    hanko: "hanko", hetoheto: "hetoheto", juuden: "juuden", naku: "naku", fun: "fun"
+    hanko: "hanko", hetoheto: "hetoheto", juuden: "juuden", naku: "naku", fun: "fun",
+    suit: "suit", zou: "zou", kaimono: "kaimono"
   };
-  function face(name) { return "assets/bugrin/" + (FACES[name] || "niyari") + ".png"; }
+  // 同じ気持ちの表情をいくつか用意して、ときどき入れ替える（8秒ごと。毎回変わるとちらつくため）
+  const VARIANTS = {
+    niyari: ["niyari", "suit"], pupu: ["pupu", "fukidasu"], doya: ["doya", "zou", "ousama"],
+    aseri: ["aseri", "furueru"], bikkuri: ["bikkuri", "bikkuri2"], guttari1: ["guttari1", "hetoheto"],
+    shibushibu: ["shibushibu", "fun"], chi: ["chi", "fun"], wink: ["wink", "peace"]
+  };
+  function face(name) {
+    const v = VARIANTS[name];
+    if (v) { let h = 0; for (const c of name) h += c.charCodeAt(0); name = v[(Math.floor(Date.now() / 8000) + h) % v.length]; }
+    return "assets/bugrin/" + (FACES[name] || name || "niyari") + ".png";
+  }
   const IDLE = [
-    "ぷぷっ、直せるもんなら直してみな",
-    "このサイト、居心地いいな〜",
-    "修理手順書？ あれはちょっと書き換えといたよ",
-    "ボクにさわろうとしても無駄だよ",
-    "電気おいしい……",
-    "ヒント？ あげるわけないじゃーん"
+    ["ぷぷっ、直せるもんなら直してみな", "pupu"],
+    ["このサイト、居心地いいな〜", "ousama"],
+    ["修理手順書？ あれはちょっと書き換えといたよ", "suit"],
+    ["ボクにさわろうとしても無駄だよ", "doya"],
+    ["電気おいしい……", "juuden"],
+    ["ヒント？ あげるわけないじゃーん", "fukidasu"],
+    ["ちょっとコンビニ行ってくる〜", "kaimono"],
+    ["ふわぁ……ねむ……", "nemui"]
   ];
   let resImg, resBub, bubTimer;
   function makeResident() {
@@ -211,7 +224,7 @@
     document.body.appendChild(resImg);
     document.body.appendChild(resBub);
     resImg.addEventListener("click", function () {
-      say(IDLE[Math.floor(Math.random() * IDLE.length)], "pupu");
+      const t = IDLE[Math.floor(Math.random() * IDLE.length)]; say(t[0], t[1]);
     });
   }
   function say(text, f, ms) {
