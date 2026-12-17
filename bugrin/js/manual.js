@@ -20,11 +20,11 @@
     B.save(st);
     msg.textContent = "";
     show();
-    B.say("ほんとに全部読んだ〜？ ぷぷっ", "pupu", 4000);
+    B.say("ほんとに全部読んだ〜？ ぷぷっ", "hanko", 4000);
   });
   document.getElementById("agree-no").addEventListener("click", function () {
     msg.textContent = "";
-    B.say("えっ、読まなかったの？ ぷぷっ", "pupu", 3500);
+    B.say("えっ、読まなかったの？ ぷぷっ", "fukidasu", 3500);
   });
   show();
 })();

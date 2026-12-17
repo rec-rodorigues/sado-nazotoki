@@ -92,7 +92,7 @@
       case "nolock": print('<span class="c-ng">✕ ロック' + esc(id) + ' は見つかりません。</span>'); B.say("そんなロック、かけてないよ〜", "niyari"); break;
       case "noagree":
         print('<span class="c-ng">✕ 手順書の注意事項に同意していません</span>');
-        B.say("同意もしないで修理する気〜？ ぷぷっ", "pupu", 3500);
+        B.say("同意もしないで修理する気〜？ ぷぷっ", "fun", 3500);
         break;
       case "already": print('<span class="c-dim">' + L + " はもう解除されています。</span>"); break;
       case "closed0": print('<span class="c-ng">✕ まずセクション0（修理手順書）のロックを外してください。</span>'); break;
@@ -116,8 +116,8 @@
         const st = B.load();
         if (r.lock.mark.length && st.keys[r.lock.id]) print('<span class="c-dim">  解除キー：</span>' + B.keyHTML(r.lock, st) + '<span class="c-dim">　← 光った文字は、最後のロックで使います</span>');
         if (r.lock.id === "0") print('<span class="c-m">  セクション1・2のロックが外せるようになりました。</span>');
-        else if (r.lock.id === "F1") { print('<span class="c-m">  ★ ホームに「ごみ箱」が戻ってきました！</span>'); B.say(okLine(r.lock) || "ご、ごみ箱だけはやめて…！", "aseri", 4000); break; }
-        else if (r.lock.id === "F2") { print('<span class="c-m">  ★ ホームでバグりんの「充電ケーブル」が見えるようになりました！</span>'); B.say(okLine(r.lock) || "そ、そのケーブルにはさわらないで！", "aseri", 4000); break; }
+        else if (r.lock.id === "F1") { print('<span class="c-m">  ★ ホームに「ごみ箱」が戻ってきました！</span>'); B.say(okLine(r.lock) || "ご、ごみ箱だけはやめて…！", "bikkuri2", 4000); break; }
+        else if (r.lock.id === "F2") { print('<span class="c-m">  ★ ホームでバグりんの「充電ケーブル」が見えるようになりました！</span>'); B.say(okLine(r.lock) || "そ、そのケーブルにはさわらないで！", "furueru", 4000); break; }
         else {
           const sec = r.lock.sec, p = B.progress(sec, st);
           print('<span class="c-dim">  ' + "隠されていたものが少し見えるようになった…気がする。（" + p.done + "/" + p.total + "）</span>");
@@ -137,7 +137,7 @@
     const cmd = parts[0].toLowerCase(), args = parts.slice(1);
     if (cmd === "status") status();
     else if (cmd === "unlock") await unlock(args);
-    else if (cmd === "help") { print('<span class="c-ng">help は使えません（バグりんに消されました）</span>'); B.say("教えるわけないじゃーん", "pupu"); }
+    else if (cmd === "help") { print('<span class="c-ng">help は使えません（バグりんに消されました）</span>'); B.say("教えるわけないじゃーん", "fun"); }
     else if (cmd === "clear") { out.innerHTML = ""; keep(); }
     else if (cmd === "rec29" && args.length === 1) {
       // 運営用：rec29 5 → ロック5の直前へ／rec29 end → 退治したあと／rec29 reset → 最初から
@@ -149,7 +149,7 @@
         print('<span class="c-ok">進み具合を「' + label + '」にしました。（運営用）</span>');
       } else print('<span class="c-ng">そんなコマンドはありません。</span>');
     }
-    else if (cmd === "sutats") { print('<span class="c-ng">そんなコマンドはありません。</span>'); B.say("ぷぷっ、ひっかかった〜", "pupu"); }
+    else if (cmd === "sutats") { print('<span class="c-ng">そんなコマンドはありません。</span>'); B.say("ぷぷっ、ひっかかった〜", "fukidasu"); }
     else { print('<span class="c-ng">そんなコマンドはありません。</span>'); B.say(pick(["そんなコマンドありませーん", "なにそれ？", "ちゃんと手順書読んだ？"]), "pupu"); }
   }
 

@@ -98,7 +98,7 @@
       sleeping = true;
       document.body.classList.add("dozing");
       document.dispatchEvent(new CustomEvent("bugrin:sleep"));
-      B.say("zzz… みんなが解けないから、ひまで寝ちゃう…", "neoki", 600000);
+      B.say("zzz… みんなが解けないから、ひまで寝ちゃう…", "nemui", 600000);
     }
   }, 2000);
 
@@ -161,7 +161,7 @@
           // 遅れて開いたページで古い分をまとめて言わないよう、最新の1つだけ話す
           const later = TIME_LINES.some(function (u) { return u[0] > t[0] && min >= u[0]; });
           B.save(st);
-          if (!later) B.say(B.ratio(st) < t[1] ? t[2] : t[3], B.ratio(st) < t[1] ? "pupu" : "aseri", 5000);
+          if (!later) B.say(B.ratio(st) < t[1] ? t[2] : t[3], "tokei", 5000);
           return;
         }
       }
