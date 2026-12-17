@@ -12,7 +12,7 @@ window.BUGRIN_LOCKS = [
    "7413cc62e4bb3747d8aaa81601a120f4a693e20451"
   ],
   "mark": [],
-  "staff": "b70968bfac4d398e4c56c02c24aeffe5bc138c170d"
+  "staff": "4479bf17bb34fbf11af24211d6f4fad93ee59125df"
  },
  {
   "id": "1",
@@ -28,7 +28,7 @@ window.BUGRIN_LOCKS = [
   "mark": [
    2
   ],
-  "staff": "763bcd3e04cf1ce554"
+  "staff": "03c4099891aa018f62"
  },
  {
   "id": "2",
@@ -44,7 +44,7 @@ window.BUGRIN_LOCKS = [
   "mark": [
    2
   ],
-  "staff": "a12f3be1225b1a655c"
+  "staff": "06050e4548702f17c8"
  },
  {
   "id": "3",
@@ -60,7 +60,7 @@ window.BUGRIN_LOCKS = [
   "mark": [
    1
   ],
-  "staff": "3d8b377d605c13191204bd0e"
+  "staff": "75280e8eae6b851316130d7a"
  },
  {
   "id": "4",
@@ -76,7 +76,7 @@ window.BUGRIN_LOCKS = [
   "mark": [
    4
   ],
-  "staff": "bc8a7fa952c780c5bd46ca10bacca587d3d3"
+  "staff": "2447c108d0067b8bead9de6622621b77fccd"
  },
  {
   "id": "5",
@@ -93,7 +93,7 @@ window.BUGRIN_LOCKS = [
    3,
    4
   ],
-  "staff": "129c5b8f7b877302ccb4ef391a836e3bb8cc9df6cb7691ea"
+  "staff": "5f47adce06b8c09657f45cbe558f83770ecd5a754a5f6a17"
  },
  {
   "id": "F1",
@@ -107,7 +107,7 @@ window.BUGRIN_LOCKS = [
    "bc42904f7c98243a428099c9433ebb9c62fc"
   ],
   "mark": [],
-  "staff": "6b2f058839e0e3fb18b92471e274fb3359f2"
+  "staff": "d29a5f54d48ecbf0d9d8dfd3367bad557282"
  },
  {
   "id": "6",
@@ -123,7 +123,7 @@ window.BUGRIN_LOCKS = [
   "mark": [
    7
   ],
-  "staff": "26659b12a46626eb4ebabab3cd146141ea80d14227343201f1dcd1"
+  "staff": "81e7c1ca03ef094671e0a9e9c839b0d107ac4fa5ea35df911b315c"
  },
  {
   "id": "7",
@@ -139,7 +139,7 @@ window.BUGRIN_LOCKS = [
   "mark": [
    2
   ],
-  "staff": "1161d3f0d6b936e6f73103a3"
+  "staff": "f1c6b8c4e3b4e2783d4f132d"
  },
  {
   "id": "8",
@@ -155,7 +155,7 @@ window.BUGRIN_LOCKS = [
   "mark": [
    1
   ],
-  "staff": "cee2f10e5dfa"
+  "staff": "f2975d73845f"
  },
  {
   "id": "9",
@@ -171,7 +171,7 @@ window.BUGRIN_LOCKS = [
   "mark": [
    1
   ],
-  "staff": "0857b4bdd0fc85ab40"
+  "staff": "0e8d4276687f92c708"
  },
  {
   "id": "10",
@@ -187,7 +187,7 @@ window.BUGRIN_LOCKS = [
   "mark": [
    1
   ],
-  "staff": "a993f2b4ca1e"
+  "staff": "270bb48a1447"
  },
  {
   "id": "11",
@@ -203,7 +203,7 @@ window.BUGRIN_LOCKS = [
   "mark": [
    1
   ],
-  "staff": "4554e07ebb1d1fc0a9e9e8dc8e424b32381e"
+  "staff": "6f93267c06fe02cf11209da5d3c2cdff018e"
  },
  {
   "id": "12",
@@ -221,7 +221,7 @@ window.BUGRIN_LOCKS = [
    4,
    5
   ],
-  "staff": "6d8f65eb6bfd6a5cc9568d5559a129a1340aaa9653"
+  "staff": "e57de3b9970e98006601cc8dd88809a0bb4225b6ab"
  },
  {
   "id": "F2",
@@ -235,7 +235,7 @@ window.BUGRIN_LOCKS = [
    "190581a0ff9af5cff53f04884d7715146d7a60732b79b869fd692d"
   ],
   "mark": [],
-  "staff": "771adaf8458abb0bba29fe0d9fdea8d7d7c97a70a05a78432b6af5"
+  "staff": "3cc07a14e212a47b01a1573b9d186a831637a30a725eb31d6624c0"
  }
 ];
-window.BUGRIN_STAFF = "aeb6cd670490ee864e0af89857614ba492c04e8b901679402f4b8efa38c47121";
+window.BUGRIN_STAFF = "1e7f566aa6a215516179f89b080c3df22fdb98c399e652e2017440814b2b7b38";

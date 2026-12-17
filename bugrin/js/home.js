@@ -431,6 +431,8 @@
   // ---------- はじめに ----------
   document.addEventListener("DOMContentLoaded", function () {
     const st = B.load();
+    // はじめてサイトを開いたときは、まず手順書のページへ
+    if (!st.firstManual) { st.firstManual = true; B.save(st); location.replace("manual.html"); return; }
     refresh(st);
     newTarget(); s.x = s.tx; s.y = s.ty; newTarget();
     if (!st.defeated) {
