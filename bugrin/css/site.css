@@ -525,3 +525,22 @@ body.restored .cards { grid-template-columns: repeat(5, 1fr); }
 .mail-note span { font-size: 13px; color: var(--sub); }
 @keyframes mailin { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (max-width: 700px) { .done-toast { width: 86vw; padding: 18px; } .done-toast b { font-size: 26px; } .mail-note { right: 10px; bottom: 10px; } }
+
+/* はじめて開いたとき：正常なサイトが乗っ取られていく */
+body.pretake .resident, body.pretake .resident-bub, body.pretake .arena, body.pretake .peek, body.pretake .card-new, body.pretake .lockmark { display: none !important; }
+body.glitch1 main, body.glitch1 header { animation: glitch1 .35s steps(2) infinite; }
+@keyframes glitch1 { 0% { filter: none; transform: none; } 50% { filter: hue-rotate(160deg) saturate(2); transform: translateX(3px); } 100% { filter: none; transform: translateX(-2px); } }
+body.glitch2 main, body.glitch2 header { animation: glitch2 .18s steps(2) infinite; }
+@keyframes glitch2 { 0% { filter: hue-rotate(220deg) saturate(3) contrast(1.4); transform: translate(8px, -3px) skewX(-4deg); } 100% { filter: invert(.15) hue-rotate(90deg); transform: translate(-9px, 4px) skewX(5deg); } }
+.take-toast { position: fixed; left: 50%; top: 40%; z-index: 106; transform: translate(-50%, -50%) scale(.8); opacity: 0; pointer-events: none;
+  background: #fff; border: 4px solid #e0402a; border-radius: 12px; padding: 18px 26px; text-align: center; transition: opacity .3s, transform .3s; box-shadow: 0 10px 30px #0005; }
+.take-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); animation: taketoast .25s steps(2) infinite; }
+@keyframes taketoast { 50% { transform: translate(calc(-50% + 4px), -50%) scale(1); } }
+.take-toast b { display: block; font-size: 24px; color: #e0402a; }
+.take-toast span { font-size: 14px; color: #333; }
+.wipe.cover { display: block; clip-path: inset(0 0 0 100%); }
+.wipe.cover.go2 { clip-path: inset(0 0 0 0); transition: clip-path 2.2s cubic-bezier(.5,0,.3,1); }
+.wipe.cover::after { left: 100%; }
+.wipe.cover.go2::after { left: 0; transition: left 2.2s cubic-bezier(.5,0,.3,1); }
+.wipe.cover.fade { opacity: 0; transition: opacity .8s; }
+@media (max-width: 700px) { .take-toast { width: 86vw; padding: 14px; } .take-toast b { font-size: 19px; } }

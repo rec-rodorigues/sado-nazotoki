@@ -29,6 +29,7 @@
     if (introStep >= INTRO.length) {
       document.getElementById("intro").classList.remove("show");
       const st = B.load(); st.introSeen = true; B.save(st);
+      if (goManual) { goManual = false; setTimeout(function () { location.href = "manual.html"; }, 300); }
       return;
     }
     drawIntro();
@@ -400,6 +401,39 @@
     }, 450 + 3300);
     setTimeout(showMail, 450 + 3300 + 800);
   }
+  // はじめて開いたとき：正常なサイトがバグりんに乗っ取られていく
+  let goManual = false;
+  function takeover(st) {
+    const body = document.body;
+    body.classList.remove("hacked"); body.classList.add("restored", "pretake");
+    document.querySelectorAll("[data-lock]").forEach(function (el) { el.classList.add("fixed"); });
+    window.scrollTo(0, 0);
+    const toast = document.getElementById("take-toast");
+    setTimeout(function () { body.classList.add("glitch1"); }, 2600);            // 画面がちらつく
+    setTimeout(function () { toast.classList.add("show"); }, 3600);              // 警告
+    setTimeout(function () { body.classList.add("glitch2"); }, 4600);            // 大きくゆれる
+    setTimeout(function () {                                                      // 右から乗っ取りの幕
+      toast.classList.remove("show");
+      const w = document.getElementById("wipe");
+      w.classList.add("cover");
+      requestAnimationFrame(function () { requestAnimationFrame(function () { w.classList.add("go2"); }); });
+    }, 5600);
+    setTimeout(function () {                                                      // 幕の下で乗っ取られたサイトに
+      body.classList.remove("restored", "pretake", "glitch1", "glitch2");
+      B.apply();
+      refresh(B.load());
+      requestAnimationFrame(tick);
+      const w = document.getElementById("wipe");
+      w.classList.add("fade");
+    }, 5600 + 2300);
+    setTimeout(function () {
+      const w = document.getElementById("wipe");
+      w.classList.remove("cover", "go2", "fade");
+      const s2 = B.load(); s2.firstManual = true; B.save(s2);
+      goManual = true;
+      showIntro();
+    }, 5600 + 2300 + 900);
+  }
   function showMail() {
     const st = B.load();
     if (!st.defeated || st.letterRead) return;
@@ -431,8 +465,8 @@
   // ---------- はじめに ----------
   document.addEventListener("DOMContentLoaded", function () {
     const st = B.load();
-    // はじめてサイトを開いたときは、まず手順書のページへ
-    if (!st.firstManual) { st.firstManual = true; B.save(st); location.replace("manual.html"); return; }
+    // はじめてサイトを開いたときは、正常なサイト → 乗っ取られる演出 → バグりんの説明 → 手順書のページへ
+    if (!st.firstManual) { takeover(st); return; }
     refresh(st);
     newTarget(); s.x = s.tx; s.y = s.ty; newTarget();
     if (!st.defeated) {
