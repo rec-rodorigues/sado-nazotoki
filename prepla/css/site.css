@@ -849,3 +849,15 @@ body.hacked .shop .item[data-lock]:not(.fixed) .item-t h2 { padding-right: 150px
 @media (max-width: 600px) { body.hacked .shop .item[data-lock]:not(.fixed) .item-t h2 { padding-right: 0; padding-top: 34px; } }
 /* 12/22 問題一覧：まだ現れていない最後のロック */
 .pz-item.pz-wait { opacity: .75; border-style: dashed; }
+
+/* 12/23 乗っ取り演出の前の「スタート」画面（正常なサイトの上に出す） */
+.tk-layer.waiting { pointer-events: auto; }
+.tk-layer.waiting .tk-skip { display: none; }
+.tk-start { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(40, 26, 57, .45); pointer-events: auto !important; transition: opacity .35s; }
+.tk-start.out { opacity: 0; }
+.tk-start-card { background: #fff; color: #281a39; border-radius: 14px; padding: 34px 48px 26px; text-align: center; box-shadow: 0 18px 50px #0006; max-width: 88vw; }
+.tk-start-sub { margin: 0; font-family: "Josefin Sans", sans-serif; letter-spacing: .12em; font-size: 15px; }
+.tk-start-t { margin: 4px 0 22px; font-size: 34px; font-weight: 700; letter-spacing: .2em; }
+.tk-start-btn { font: inherit; font-size: 22px; font-weight: 700; letter-spacing: .3em; padding: 14px 48px 14px 56px; border: 0; border-radius: 40px; background: #281a39; color: #fff; cursor: pointer; transition: transform .15s, background .15s; }
+.tk-start-btn:hover { transform: scale(1.05); background: #4a2f6b; }
+.tk-start-note { margin: 16px 0 0; font-size: 12px; color: #777; }
