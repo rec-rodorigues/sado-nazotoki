@@ -1,0 +1,851 @@
+/* =========================================
+   バグりん謎解き（プレプラ版）：見た目
+   ・ふだんは「正常な Precious Plastic Waseda のサイト」（公式サイト preciousplasticwaseda.com の見た目を手でまねたもの）
+     ライトグレーの背景 × 濃い紫の文字、ゴシック体
+   ・body.hacked のあいだは、バグりんにいたずらされた見た目（ネオン×チェック柄）
+   ・data-lock のついた場所は、ロックが外れると .fixed がつき、元の内容に戻る
+   ========================================= */
+@import url("https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+JP:wght@400;700;900&family=Shippori+Mincho:wght@500;800&family=Dela+Gothic+One&family=RocknRoll+One&family=Yomogi&family=DotGothic16&display=swap");
+
+/* 変数名は REC 版のまま（--green＝基本の色、--cream＝背景）。値だけプレプラの色にしてある */
+:root { --cream: #f4f4f4; --green: #281a39; --ink: #281a39; --gold: #6b5a86; --sub: #6f6680; --line: #dcdcdc; --gray: #e6e6e6;
+        --pp-font: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+        --neon-bg: #2a1450; --neon-bg2: #3a1d6e; --pink: #ff3fa4; --yellow: #ffe14d; --mint: #2ee6d6; --purple: #7a3cf0; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { margin: 0; font-family: var(--pp-font); background: var(--cream); color: var(--ink); min-height: 100vh; overflow-x: hidden; letter-spacing: .04em; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+
+/* ---------- いたずら／正常の切り替え ---------- */
+.h { display: none; }
+body.hacked .h { display: revert; }
+body.hacked .n { display: none; }
+.fixed .h { display: none !important; }
+body:not(.hacked) .h { display: none !important; }   /* .h は乗っ取り中だけ。ほかの指定（display: block など）より優先 */
+.fixed .n { display: revert !important; }
+
+/* ---------- ヘッダー（公式サイトと同じ：ロゴ＋SNS＋お問い合わせ／その下にメニューの帯） ---------- */
+header.site { position: sticky; top: 0; z-index: 40; background: var(--cream); }
+.hd-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 28px 10px 14px; }
+.logo { display: flex; align-items: center; gap: 12px; color: var(--ink); position: relative; }
+.logo-img { width: 50px; height: 50px; border-radius: 50%; }
+.logo-t { font-family: "Josefin Sans", sans-serif; font-size: 18px; line-height: 1.15; letter-spacing: .06em; display: flex; flex-direction: column; }
+.logo-t .lw { white-space: nowrap; }
+.rec { position: relative; }
+.hd-r { display: flex; align-items: center; gap: 22px; }
+.sns { display: inline-flex; gap: 12px; align-items: center; }
+.sns img { width: 30px; height: 30px; display: block; }
+.contact { font: inherit; font-size: 13px; letter-spacing: .08em; color: var(--ink); background: rgba(40, 26, 57, .12); border: 0; border-radius: 60px; padding: 10px 28px; cursor: pointer; }
+nav { display: flex; justify-content: space-around; border-top: 2px solid #d4d4d4; border-bottom: 2px solid #d4d4d4; background: var(--cream); }
+nav a { flex: 1; text-align: center; font-family: Helvetica, Arial, sans-serif; font-size: 15px; letter-spacing: .08em; padding: 9px 4px 8px; color: #000; position: relative; }
+nav a:hover { background: #ebebeb; }
+nav a.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: var(--ink); }
+
+/* ---------- フッター（公式サイトと同じ：ロゴ・団体名・メール・SNS） ---------- */
+footer.site { margin-top: 70px; padding: 26px 34px 18px; background: var(--cream); color: var(--ink); font-size: 13px; border-top: 1px solid #e4e4e4; }
+.ft { display: flex; align-items: center; gap: 16px; }
+.ft-logo { width: 50px; height: 50px; border-radius: 50%; }
+.ft-t p { margin: 2px 0; }
+.ft-sns { margin-left: auto; }
+.ft-copy { margin-top: 14px; font-size: 11px; color: #8a8494; text-align: right; }
+.copy { cursor: default; }
+
+/* ---------- 共通の部品 ---------- */
+main { margin: 30px auto 0; padding: 0 40px; max-width: 1040px; position: relative; }
+.page-title { font-family: var(--pp-font); font-weight: 500; font-size: 40px; margin: 20px 0 6px; text-align: center; letter-spacing: .06em; }
+.lead { margin: 0 0 30px; color: var(--sub); text-align: center; }
+.box { background: #fff; border-radius: 0; box-shadow: none; border: 1px solid #e2e2e2; }
+.d { font-size: 13px; color: var(--sub); font-weight: 500; }
+h3 { font-family: var(--pp-font); font-weight: 700; margin: 4px 0; }
+.ph { position: relative; overflow: hidden; background: #dfe6ee; }
+.ph img, .ph canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 写真がまだないところ（あとで差し替え）：再生プラスチックの板っぽい模様 */
+.ph:empty, .strip .sp:empty, .ni-ph, .pl .ph { background:
+  radial-gradient(circle at 20% 30%, #f4b6c8 0 9%, transparent 10%), radial-gradient(circle at 70% 60%, #9ec7e8 0 12%, transparent 13%),
+  radial-gradient(circle at 45% 80%, #ffffff 0 8%, transparent 9%), radial-gradient(circle at 85% 20%, #b9a6d8 0 7%, transparent 8%),
+  radial-gradient(circle at 30% 65%, #7fa8d4 0 6%, transparent 7%), linear-gradient(135deg, #cfe0ef, #e9e3f2); }
+.mosaic-canvas { position: absolute; inset: 0; image-rendering: pixelated; display: none !important; }
+body.hacked [data-lock]:not(.fixed) .mosaic-canvas { display: block !important; }
+.lockmark { display: none; }
+body.hacked [data-lock]:not(.fixed) > .lockmark { display: inline-block; position: absolute; z-index: 4; top: 12px; right: 12px;
+  background: var(--neon-bg); color: var(--yellow); border: 3px solid var(--yellow); border-radius: 12px; padding: 3px 10px;
+  font-family: "RocknRoll One", sans-serif; font-size: 13px; white-space: nowrap; letter-spacing: 0; }
+.fixedmark { display: none; }
+body.hacked .fixed > .fixedmark { display: inline-block; position: absolute; z-index: 4; top: 10px; right: 12px; background: var(--green);
+  color: #fff; border-radius: 10px; padding: 2px 10px; font-size: 12px; font-weight: 700; }
+
+/* ---------- 画面の端にいるバグりん ---------- */
+.resident { position: fixed; right: 16px; bottom: 50px; width: 170px; z-index: 50; cursor: pointer; filter: drop-shadow(0 6px 10px #0005); transition: transform .2s; }
+.resident:hover { transform: scale(1.06) rotate(-4deg); }
+.resident-bub { position: fixed; right: 170px; bottom: 190px; max-width: 320px; background: var(--yellow); color: var(--neon-bg); border: 3px solid var(--neon-bg);
+  border-radius: 16px; padding: 8px 14px; z-index: 51; font-family: "RocknRoll One", sans-serif; font-size: 15px; opacity: 0; transform: translateY(8px); transition: .2s; pointer-events: none; }
+.resident-bub.show { opacity: 1; transform: none; }
+body.restored .resident, body.restored .resident-bub { display: none; }
+
+/* =========================================
+   いたずら後の見た目（body.hacked）
+   ========================================= */
+body.hacked { background: var(--neon-bg) repeating-conic-gradient(var(--neon-bg2) 0 25%, var(--neon-bg) 0 50%) 0 0/60px 60px; color: #fff; font-family: "RocknRoll One", sans-serif; letter-spacing: 0; }
+body.hacked header.site { background: var(--pink); }
+body.hacked .hd-top { transform: rotate(-.6deg); }
+body.hacked .logo { color: #fff; }
+body.hacked .logo-img { animation: spin 6s linear infinite; filter: hue-rotate(200deg) saturate(2); }
+@keyframes spin { to { transform: rotate(360deg); } }
+body.hacked .logo.fixed .logo-img { animation: none; filter: none; }
+body.hacked [data-lock="1"]:not(.fixed) .rec::after { content: ""; position: absolute; left: -4px; right: -4px; top: 32%; height: 3px; background: var(--yellow); box-shadow: 0 6px 0 var(--yellow); }
+body.hacked .bug { font-family: "Dela Gothic One", sans-serif; font-size: 26px; color: var(--yellow); text-shadow: 3px 3px 0 var(--neon-bg); margin-left: 8px; display: inline-block; transform: rotate(-6deg); }
+body.hacked .fixed .bug { display: none; }
+body.hacked .new { font-size: 12px; color: var(--neon-bg); background: var(--yellow); padding: 1px 8px; border-radius: 6px; font-family: "RocknRoll One", sans-serif; margin-left: 8px; letter-spacing: 0; }
+body.hacked .logo.fixed { background: var(--cream); color: var(--ink); padding: 4px 14px 4px 6px; border-radius: 40px; }
+body.hacked .contact { background: var(--yellow); color: var(--neon-bg); font-family: "RocknRoll One", sans-serif; }
+body.hacked .sns img { filter: invert(1); }
+body.hacked nav { background: var(--neon-bg); border-color: var(--yellow); }
+body.hacked nav a { color: #fff; font-family: "RocknRoll One", sans-serif; }
+body.hacked nav a:hover { background: var(--purple); }
+body.hacked nav a.on { background: var(--yellow); color: var(--neon-bg); }
+body.hacked nav a.on::after { display: none; }
+body.hacked footer.site { background: var(--yellow); color: var(--neon-bg); border: 0; }
+body.hacked footer.site .ft-t { font-family: "Dela Gothic One", sans-serif; font-size: 16px; }
+body.hacked .ft-logo { filter: hue-rotate(200deg) saturate(2); transform: rotate(-12deg); }
+body.hacked .ft-copy { color: var(--neon-bg); font-size: 14px; }
+body.hacked .page-title { font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 40px; color: var(--yellow); transform: rotate(-2deg); text-shadow: 4px 4px 0 var(--neon-bg); }
+body.hacked .lead { color: #ffd6ec; }
+body.hacked .box { color: var(--neon-bg); border: 0; border-radius: 18px; }
+body.hacked .d { color: var(--pink); }
+body.hacked [data-lock]:not(.fixed) h3 { font-family: "Dela Gothic One", sans-serif; font-weight: 400; }
+/* 直った場所は元の見た目に戻る */
+body.hacked .box.fixed, body.hacked .fixed .box { box-shadow: 0 0 0 4px #9ec7e8; border-radius: 0; color: var(--ink); font-family: var(--pp-font); }
+body.hacked .fixed .d { color: var(--sub); }
+
+/* 文字化け（ときどき） */
+.glitch { position: relative; }
+body.hacked .glitch.flick { color: var(--purple) !important; text-shadow: 2px 0 var(--pink), -2px 0 var(--mint); }
+
+/* =========================================
+   ホーム
+   ========================================= */
+/* ヒーロー：公式サイトのトップ画像（大隈像と時計台＋PRECIOUS PLASTIC WASEDA の文字） */
+.hero { position: relative; height: min(83vw, 760px); min-height: 460px; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: #56636f url("../assets/ppw/hero.jpg") center / cover no-repeat; }
+.hero .sun-bug { position: absolute; right: 6%; top: 24px; width: 150px; z-index: 3; }
+.hero h1 { position: absolute; left: 0; right: 0; top: 40px; margin: 0; text-align: center; z-index: 2; }
+body.hacked .hero:not(.fixed) .hero-bg { filter: hue-rotate(230deg) saturate(2.4) contrast(1.1); transform: rotate(1deg) scale(1.05); }
+body.hacked .hero:not(.fixed)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#5b2bb855, #ff3fa455); pointer-events: none; }
+body.hacked .newh { display: inline-block; }
+.newh { font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 44px; line-height: 1.25; color: var(--yellow); text-shadow: 4px 4px 0 var(--neon-bg); transform: rotate(-3deg); }
+.rule { position: absolute; left: 50%; top: 210px; transform: translateX(-50%) rotate(-2deg); z-index: 7; background: #fff; color: var(--neon-bg); padding: 10px 16px; border-radius: 14px; font-size: 15px; width: min(560px, 90%); line-height: 1.6; }
+.rule button { margin-top: 6px; font: inherit; font-size: 13px; background: var(--pink); color: #fff; border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.hero.fixed .rule { display: none; }
+.hero > .lockmark, .hero > .fixedmark { top: 16px !important; left: 16px; right: auto !important; }
+
+/* バグりんとごみ箱・充電ケーブル（ホームのヒーローの上） */
+/* バグりんの部屋は、説明の白い箱（.rule）より手前。何もないところはクリックが下に通る */
+.arena { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+.arena .boss, .arena .mini, .arena .plug.ready { pointer-events: auto; touch-action: none; }
+.arena .boss { position: absolute; width: 150px; left: 0; top: 0; cursor: grab; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 6px 10px #0006); }
+.arena .boss.weak { cursor: grab; }
+.arena .boss.dragging { cursor: grabbing; }
+.arena .boss-bub { position: absolute; background: var(--yellow); color: var(--neon-bg); border: 3px solid var(--neon-bg); border-radius: 14px; padding: 6px 12px; font-family: "RocknRoll One", sans-serif; font-size: 14px; white-space: nowrap; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.arena .boss-bub.show { opacity: 1; }
+.arena .battery { position: absolute; width: 90px; height: 16px; border: 3px solid #fff; border-radius: 4px; background: #0006; display: none; }
+.arena .battery i { display: block; height: 100%; background: var(--mint); }
+.arena .battery.low i { background: var(--pink); }
+.arena .trash { position: absolute; left: 24px; bottom: 18px; width: 110px; height: 120px; opacity: 0; visibility: hidden; transition: opacity .6s; pointer-events: none; }
+.arena .trash.ready { opacity: 1; visibility: visible; }
+.arena .trash.hot { transform: scale(1.12); }
+.arena .outlet { position: absolute; right: 24px; bottom: 40px; width: 54px; height: 74px; border-radius: 10px; background: #f4f4f4; border: 3px solid #555; opacity: 0; visibility: hidden; transition: opacity .6s; }
+.arena .outlet::before, .arena .outlet::after { content: ""; position: absolute; top: 24px; width: 6px; height: 18px; background: #333; border-radius: 2px; }
+.arena .outlet::before { left: 14px; } .arena .outlet::after { right: 14px; }
+.arena .outlet.ready { opacity: 1; visibility: visible; }
+.arena svg.cable { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .6s; }
+.arena svg.cable.ready { opacity: 1; visibility: visible; }
+.arena .plug { position: absolute; width: 44px; height: 40px; border-radius: 8px; background: #222; border: 3px solid var(--yellow); opacity: 0; visibility: hidden; pointer-events: none; cursor: grab; }
+.arena .plug.ready { opacity: 1; visibility: visible; pointer-events: auto; }
+.arena .sec-gauge { position: absolute; font-size: 12px; color: #fff; background: #0007; padding: 2px 8px; border-radius: 8px; white-space: nowrap; }
+body.restored .arena { display: none; }
+
+/* 公式サイトの各セクション */
+.pp-sec { position: relative; max-width: 1000px; margin: 0 auto; padding: 60px 40px 10px; text-align: center; }
+.pp-h { font-family: var(--pp-font); font-weight: 500; font-size: 40px; margin: 0 0 30px; letter-spacing: .06em; }
+.pp-big { font-family: var(--pp-font); font-weight: 700; font-size: 36px; margin: 30px 0 34px; letter-spacing: .12em; }
+.pp-sec .c { font-size: 17px; line-height: 2; margin: 0 0 22px; }
+.news { background: var(--gray); max-width: 760px; margin: 0 auto; padding: 22px 50px 26px; text-align: left; position: relative; }
+.nw { display: flex; gap: 30px; padding: 10px 0; font-size: 16px; }
+.nd { flex: none; width: 150px; }
+.more-link { position: absolute; right: 50px; bottom: 30px; font-size: 14px; }
+.catch .c { font-size: 18px; }
+.catch .links { text-align: left; margin: 26px 0 0; line-height: 2; font-size: 16px; }
+.catch .links a { text-decoration: underline; text-underline-offset: 3px; }
+.strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 30px; }
+.strip .sp { aspect-ratio: 4 / 3; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #e9e1f7; }
+.strip .sp img { height: 90%; }
+body.hacked .strip:not(.fixed) .sp:nth-child(odd) { transform: rotate(-3deg); }
+body.hacked .strip:not(.fixed) .sp:nth-child(even) { transform: rotate(3deg) translateY(10px); }
+.rodo { text-align: left; padding-top: 30px; }
+.rodo p { border-left: 2px solid #cfcfcf; padding-left: 14px; font-size: 14px; line-height: 2; margin: 0; }
+.fake-link { text-decoration: underline; text-underline-offset: 3px; cursor: default; }
+.impact { padding-top: 70px; }
+.impact .pp-big { margin-bottom: 4px; }
+.asof { font-size: 22px; margin: 0 0 40px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.stat b { font-size: 56px; font-weight: 700; letter-spacing: .02em; }
+.stat i { font-style: normal; font-size: 22px; margin-left: 6px; }
+.stat i sub { font-size: 13px; }
+.stat p { font-size: 16px; margin: 22px 0 0; }
+.impact > .fake-link-p { text-align: left; margin-top: 40px; font-size: 16px; }
+body.hacked .impact:not(.fixed) .stat { background: var(--yellow); color: var(--neon-bg); border-radius: 16px; padding: 18px 6px; }
+body.hacked .impact:not(.fixed) .stat:nth-child(1) { transform: rotate(-6deg) translateY(10px); }
+body.hacked .impact:not(.fixed) .stat:nth-child(2) { transform: rotate(3deg) translateY(-8px); background: var(--mint); }
+body.hacked .impact:not(.fixed) .stat:nth-child(3) { transform: rotate(-2deg); background: var(--pink); color: #fff; }
+body.hacked .impact:not(.fixed) .stat:nth-child(4) { transform: rotate(5deg); }
+body.hacked .impact:not(.fixed) .stat b { font-family: "Dela Gothic One", sans-serif; font-weight: 400; }
+.impact > .lockmark, .impact > .fixedmark { top: 30px !important; right: 40px !important; }
+
+.sec-title { position: relative; }
+body.hacked .sec-title { font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 34px; color: var(--yellow); transform: rotate(-2deg); }
+body.hacked .pp-h, body.hacked .pp-big { font-family: "Dela Gothic One", sans-serif; font-weight: 400; color: var(--yellow); text-shadow: 3px 3px 0 var(--neon-bg); }
+body.hacked .news { background: #fff; color: var(--neon-bg); border-radius: 16px; transform: rotate(-1deg); }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; text-align: left; }
+.card { background: #f6f6f6; border: 1px solid #dedede; overflow: hidden; display: flex; flex-direction: column; color: var(--ink); }
+.card .ph { height: 220px; }
+.card .t { padding: 18px 22px; flex: 1; }
+.card h3 { font-size: 21px; font-weight: 700; line-height: 1.45; }
+.card p { margin: 10px 0 0; font-size: 13px; line-height: 1.7; }
+.card .meta { display: flex; gap: 14px; border-top: 1px solid #dedede; margin: 0 22px; padding: 10px 0 14px; font-size: 12px; color: var(--sub); }
+.card .meta .hrt { margin-left: auto; color: #e0342b; }
+.more-c { margin: 30px 0 0; }
+.more-c a { display: inline-block; padding: 8px 26px; border: 1px solid var(--ink); font-size: 14px; }
+body.hacked .more-c a { border-color: var(--yellow); color: var(--yellow); }
+.selfie { background: #e9e1f7; display: flex; align-items: center; justify-content: center; }
+.selfie img { height: 200px; width: auto; object-fit: contain; }
+body.hacked .cards:not(.fixed) .card { background: #fff; border-radius: 18px; color: var(--neon-bg); }
+body.hacked .cards:not(.fixed) .card:nth-child(1) { transform: rotate(-4deg); }
+body.hacked .cards:not(.fixed) .card:nth-child(2) { transform: rotate(3deg) translateY(14px); }
+body.hacked .cards:not(.fixed) .card:nth-child(3) { transform: rotate(-2deg); }
+body.hacked .cards:not(.fixed) .card:nth-child(4) { transform: rotate(5deg) translateY(8px); }
+body.hacked .cards:not(.fixed) .card:nth-child(5) { transform: rotate(-3deg) translateY(6px); }
+
+.sns-cap { font-size: 14px; margin: 6px 0 14px; }
+.sns-big { display: flex; justify-content: center; gap: 30px; }
+.sns-big img { width: 46px; height: 46px; }
+body.hacked .sns-big img { filter: invert(1); }
+.form-mock { max-width: 640px; margin: 34px auto 0; background: #fff; border: 1px solid #ddd; text-align: left; }
+.form-mock .fm-top { height: 110px; background:
+  radial-gradient(circle at 15% 40%, #f4b6c8 0 14%, transparent 15%), radial-gradient(circle at 55% 60%, #9ec7e8 0 18%, transparent 19%),
+  radial-gradient(circle at 85% 35%, #ffffff 0 12%, transparent 13%), linear-gradient(135deg, #7a8ea8, #c7d3e3); }
+.form-mock .fm-in { padding: 18px 24px; border-top: 8px solid #9ec7e8; }
+.form-mock b { font-size: 22px; font-weight: 500; }
+.form-mock p { font-size: 13px; color: var(--sub); }
+body.hacked .form-mock { color: var(--neon-bg); border-radius: 16px; overflow: hidden; transform: rotate(1deg); }
+body.hacked .form-mock .fm-top { filter: hue-rotate(230deg) saturate(2); }
+
+/* ヒーローの外のバグりん（退治したあとにひょっこり顔を出す） */
+.peek { display: none; position: absolute; right: 18%; bottom: 0; width: 90px; z-index: 1; transition: transform 1.4s ease-in-out; pointer-events: none; transform: translateY(70%); }
+body.restored .peek { display: block; }
+.peek.out { transform: translateY(20%) rotate(-6deg); }
+
+/* 説明（オープニングの代わりにバグりんがしゃべる） */
+.intro { position: fixed; inset: 0; z-index: 100; background: #1b1030cc; display: none; align-items: center; justify-content: center; }
+.intro.show { display: flex; }
+.intro .panel { display: flex; align-items: center; gap: 24px; max-width: 900px; padding: 0 30px; }
+@media (max-width: 900px) { .intro .panel { flex-direction: column; gap: 10px; padding: 0 16px; } .intro img { width: 170px; } .intro .talk { font-size: 18px; padding: 20px; min-height: 0; } }
+.intro img { width: 300px; flex: none; filter: drop-shadow(0 10px 20px #0008); }
+.intro .talk { background: #fff; color: var(--neon-bg); border-radius: 22px; padding: 26px 30px; font-family: "RocknRoll One", sans-serif; font-size: 21px; line-height: 1.7; position: relative; min-height: 150px; }
+.intro .talk small { display: block; margin-top: 14px; font-size: 13px; color: #8a7aa8; }
+
+/* エンディング（仮） */
+.ending { position: fixed; inset: 0; z-index: 110; background: #f6f1e4ee; display: none; align-items: center; justify-content: center; text-align: center; }
+.ending.show { display: flex; }
+.ending h2 { font-family: var(--pp-font); font-size: 42px; color: var(--green); margin: 0 0 10px; }
+.ending p { font-size: 18px; }
+.ending button { font: inherit; padding: 8px 20px; border-radius: 999px; border: 2px solid var(--green); background: #fff; cursor: pointer; }
+
+/* =========================================
+   活動記録
+   ========================================= */
+.row { display: flex; gap: 24px; padding: 16px; margin-bottom: 18px; position: relative; align-items: center; }
+.row .ph { width: 240px; height: 160px; flex: none; }
+.row h3 { font-size: 24px; }
+.row p { margin: 6px 0 10px; font-size: 15px; }
+.more { font-size: 14px; font-weight: 700; color: var(--green); }
+body.hacked .more { color: var(--pink); }
+body.hacked [data-lock]:not(.fixed).row .tx { filter: blur(4px); }
+body.hacked .rows > .row:nth-child(odd) { transform: rotate(-1.2deg); }
+body.hacked .rows > .row:nth-child(even) { transform: rotate(1.4deg); }
+body.hacked .rows > .row.fixed { transform: none; }
+
+/* 夏合宿の記事 */
+.art { padding: 28px 32px; position: relative; }
+.art .txt { font-size: 16px; line-height: 1.9; }
+.pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 10px; }
+.pcard { background: #fff; padding: 10px; border-radius: 14px; box-shadow: 0 2px 6px #0002; order: var(--h); transition: transform .4s; }
+.pcard .ph { height: 180px; border-radius: 10px; }
+.pcard p { margin: 8px 2px 0; font-size: 14px; font-weight: 700; }
+body.hacked .art:not(.fixed) .pcard { transform: rotate(var(--r)); }
+.art.fixed .pcard, body.restored .pcard { order: var(--n); }
+
+/* ギャラリー */
+.gg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.g { position: relative; overflow: hidden; }
+.g .ph { height: 180px; border-radius: 20px 20px 0 0; }
+.g p { margin: 0; padding: 12px 16px; font-weight: 700; font-size: 14px; }
+
+/* 修理手順書 */
+.doc { padding: 34px 44px; position: relative; max-width: 900px; margin: 0 auto; background: #fffdf7; }
+.doc .dh { font-family: var(--pp-font); font-weight: 800; font-size: 22px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 8px; }
+.doc .dh span { font-size: 13px; color: var(--sub); }
+.st { display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px dashed #c9bfa6; }
+.st .no { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; }
+.st h3 { font-size: 19px; }
+.st p { margin: 4px 0 0; font-size: 16px; line-height: 1.8; }
+.st code { background: #f0ead8; padding: 1px 6px; border-radius: 4px; }
+body.hacked .doc:not(.fixed) { color: var(--neon-bg); transform: rotate(-1deg); }
+body.hacked .doc:not(.fixed) .no { background: var(--pink); }
+.ly { color: #e0342b; font-family: "Yomogi", cursive; font-size: 19px; font-weight: 700; }
+.sig { font-family: "Yomogi", cursive; color: var(--purple); }
+.stamp { display: none; }
+body.hacked .doc:not(.fixed) .stamp { display: block; position: absolute; right: 130px; top: 20px; border: 4px solid #e0342b; color: #e0342b; font-family: "Dela Gothic One", sans-serif; font-size: 26px; padding: 4px 14px; transform: rotate(12deg); border-radius: 10px; }
+
+/* =========================================
+   修理用画面（コンソール）
+   ========================================= */
+body.console-page { background: var(--neon-bg) repeating-conic-gradient(var(--neon-bg2) 0 25%, var(--neon-bg) 0 50%) 0 0/60px 60px; }
+.term { margin: 30px auto 0; width: min(1000px, 92vw); height: 70vh; min-height: 460px; background: #0d0a18; border-radius: 14px; box-shadow: 0 0 0 3px var(--mint), 0 20px 60px #0008; display: flex; flex-direction: column; overflow: hidden; }
+.term .bar { background: #1d1533; padding: 10px 16px; font-size: 14px; color: #9e8fc9; display: flex; gap: 8px; align-items: center; font-family: "RocknRoll One", sans-serif; }
+.term .bar i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.term .bar a { margin-left: auto; color: var(--mint); }
+.term .out { flex: 1; overflow-y: auto; padding: 18px 24px 6px; font-family: "DotGothic16", monospace; font-size: 19px; line-height: 1.6; color: #c8f7ef; white-space: pre-wrap; word-break: break-all; }
+.term .line { display: flex; align-items: center; padding: 6px 24px 18px; font-family: "DotGothic16", monospace; font-size: 19px; color: #c8f7ef; }
+.term input { flex: 1; background: transparent; border: 0; outline: 0; color: #fff; font: inherit; caret-color: var(--mint); margin-left: 8px; }
+.c-ok { color: #5dff9b; } .c-ng { color: var(--pink); } .c-dim { color: #6c6390; } .c-y { color: var(--yellow); } .c-m { color: var(--mint); }
+body.console-page .resident { width: 230px; right: 24px; bottom: 30px; }
+body.console-page .resident-bub { right: 230px; bottom: 230px; font-size: 18px; }
+
+/* 直った場所は、いたずら中のページの中でも元の文字色・書体に戻す */
+body.hacked .fixed { color: var(--ink); font-family: var(--pp-font); }
+body.hacked .pp-sec.fixed, body.hacked .strip.fixed { background: var(--cream); }
+body.hacked .pp-sec.fixed .pp-big, body.hacked .pp-sec.fixed .pp-h { color: var(--ink); text-shadow: none; font-family: var(--pp-font); }
+
+/* ---------- 問題（🔒を押すと出る） ---------- */
+body.hacked [data-lock]:not(.fixed) > .lockmark { z-index: 9; cursor: pointer; transition: transform .15s; }
+body.hacked [data-lock]:not(.fixed) > .lockmark::after { content: " ▶問題"; font-size: 11px; color: var(--mint); }
+body.hacked [data-lock]:not(.fixed) > .lockmark:hover { transform: scale(1.08) rotate(-3deg); background: var(--pink); }
+.logo { position: relative; }
+body.hacked .logo:not(.fixed) > .lockmark { position: static; margin-left: 12px; letter-spacing: 0; transform: rotate(4deg); }
+body.hacked .logo.fixed > .fixedmark { top: auto; bottom: -26px; right: auto; left: 0; }
+.pz-overlay { position: fixed; inset: 0; z-index: 200; background: #12062acc; display: none; align-items: center; justify-content: center; padding: 30px; }
+.pz-overlay.show { display: flex; }
+.pz-card { position: relative; background: #fff; color: #2a1450; border: 5px solid var(--yellow, #ffe14d); border-radius: 20px; padding: 26px 30px 20px; width: min(720px, 100%); box-shadow: 10px 10px 0 #ff3fa4; }
+.pz-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 3px dashed #2a145033; padding-bottom: 10px; margin-bottom: 14px; }
+.pz-no { background: #2a1450; color: #ffe14d; border-radius: 10px; padding: 2px 10px; font-family: "RocknRoll One", sans-serif; font-size: 14px; }
+.pz-title { font-family: "Dela Gothic One", sans-serif; font-size: 22px; flex: 1; }
+.pz-state { font-size: 12px; font-weight: 700; border-radius: 10px; padding: 2px 10px; }
+.pz-state.ok { background: #3d6b35; color: #fff; }
+.pz-state.ng { background: #ff3fa4; color: #fff; }
+.pz-body { font-size: 16px; line-height: 1.8; max-height: 62vh; overflow: auto; }
+.pz-list .pz-body { max-height: none; }
+.pz-body img { max-width: 100%; border-radius: 10px; }
+.pz-tbd { color: #8a7aa8; }
+.pz-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; font-size: 13px; color: #5b4a7a; }
+.pz-close { background: #2a1450; color: #fff; border: 0; border-radius: 12px; padding: 8px 16px; font: inherit; font-weight: 700; cursor: pointer; }
+.pz-bug { position: absolute; right: -40px; top: -70px; width: 110px; transform: rotate(10deg); pointer-events: none; }
+.pz-bub { position: absolute; right: 60px; top: -40px; background: #ffe14d; border: 3px solid #2a1450; border-radius: 14px; padding: 4px 12px; font-family: "RocknRoll One", sans-serif; font-size: 13px; max-width: min(440px, 70vw); }
+.pz-list { max-width: 900px; margin: 50px auto 40px; }
+.pz-item { background: #fff; color: #2a1450; border-radius: 16px; padding: 18px 24px; margin: 16px 0; border: 4px solid #ffe14d; }
+.pz-item.solved { border-color: #3d6b35; background: #eef3e8; }
+.pz-empty { color: #fff; background: #0005; border-radius: 12px; padding: 14px 18px; }
+body.restored .pz-empty { color: var(--ink); background: #fff; }
+.pz-list .sec-title { margin-left: 0; }
+
+/* ---------- いたずら（js/fun.js） ---------- */
+body.cursor-bug, body.cursor-bug * { cursor: url("../assets/bugrin/cursor.png") 6 6, auto !important; }
+@keyframes doze { from { opacity: .35; } to { opacity: .55; } }
+.dodgy { position: relative; }
+.fakewarn { position: fixed; inset: 0; z-index: 300; display: none; align-items: center; justify-content: center; background: #0006; }
+.fakewarn.show { display: flex; }
+.fw-box { position: relative; width: 460px; background: #f0f0f0; border: 2px solid #888; border-radius: 6px; box-shadow: 0 20px 50px #000a; font-family: "Noto Sans JP", sans-serif; color: #222; animation: fwin .25s ease-out; }
+@keyframes fwin { from { transform: scale(.7); opacity: 0; } }
+.fw-bar { background: linear-gradient(#d33, #a11); color: #fff; font-weight: 700; padding: 6px 12px; border-radius: 4px 4px 0 0; }
+.fw-main { display: flex; gap: 16px; align-items: center; padding: 18px; }
+.fw-main img { width: 120px; animation: fwshake .4s infinite alternate; }
+@keyframes fwshake { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+.fw-main b { font-size: 20px; color: #c00; }
+.fw-main p { margin: 6px 0 0; font-size: 14px; }
+.fw-btns { display: flex; justify-content: flex-end; gap: 10px; padding: 0 18px 16px; }
+.fw-btns button { min-width: 90px; padding: 6px 14px; border: 1px solid #777; border-radius: 4px; background: #fff; font: inherit; cursor: pointer; }
+.fw-after { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%) rotate(-6deg) scale(0); background: var(--yellow); color: var(--neon-bg); border: 4px solid var(--neon-bg); border-radius: 16px; padding: 10px 22px; font-family: "Dela Gothic One", sans-serif; font-size: 30px; white-space: nowrap; transition: transform .25s cubic-bezier(.3,1.6,.6,1); }
+.fakewarn.answered .fw-after { transform: translate(-50%,-50%) rotate(-6deg) scale(1); }
+/* 最後のバトル：分裂・ごみ箱 */
+.arena .mini { position: absolute; left: 0; top: 0; width: 72px; cursor: grab; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 4px 6px #0006); z-index: 2; }
+.arena .mini.dragging { cursor: grabbing; }
+.arena .trash.gulp { animation: gulp .4s; }
+@keyframes gulp { 40% { transform: scale(1.18, .9); } }
+#trash-lid { transform-box: fill-box; transform-origin: 0% 100%; }
+.arena .trash.rattle #trash-lid { animation: rattle .9s; }
+@keyframes rattle { 10% { transform: translateY(-8px) rotate(-12deg); } 25% { transform: none; } 40% { transform: translateY(-4px) rotate(-6deg); } 55% { transform: none; } }
+
+/* ---------- 問題：図・ヒント・解除キー ---------- */
+.pz-fig { background: #f2f0ec; border-radius: 12px; padding: 10px; margin: 0 0 10px; max-width: 420px; }
+.pz-fig svg { display: block; width: 100%; height: auto; }
+.pz-fig svg text { font-family: "Zen Kaku Gothic New", "Noto Sans JP", system-ui, sans-serif; }
+.pz-ask { font-weight: 700; margin: 6px 0; }
+.pz-sub { font-size: 14px; color: #5b4a7a; }
+.pz-hints { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: flex-start; }
+.pz-hint-btn { background: #fff; border: 2px dashed #2a1450; color: #2a1450; border-radius: 10px; padding: 3px 12px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.pz-hint-btn.open { background: #2a1450; color: #ffe14d; border-style: solid; }
+.pz-hint { display: none; flex-basis: 100%; margin: 0; background: #fff8d6; border-radius: 10px; padding: 6px 12px; font-size: 14px; }
+.pz-hint.open { display: block; }
+.pz-key, .pz-letters { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 22px; font-weight: 900; }
+.pz-key .lbl, .pz-letters .lbl { font-size: 12px; font-weight: 700; background: #2a1450; color: #fff; border-radius: 8px; padding: 2px 8px; margin-right: 8px; }
+.pz-key span { color: #8a7aa8; }
+b.glow, .c-glow { color: #ff3fa4; text-shadow: 0 0 6px #ffe14d, 0 0 14px #ff3fa4; }
+.pz-letters b.glow { background: #2a1450; border-radius: 8px; padding: 0 8px; }
+.pz-letters b.empty { color: #c9bfdc; background: #f0ecf7; border-radius: 8px; padding: 0 8px; }
+
+/* ---------- ロック12：間違い探し ---------- */
+.spot-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.spot-pair img { width: 100%; display: block; border-radius: 8px; }
+.spot-r { position: relative; }
+.spot-r img { cursor: crosshair; }
+.spot-ring { position: absolute; aspect-ratio: 1; border: 3px solid #ff3fa4; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; box-shadow: 0 0 0 2px #fff; }
+.spot-n { margin: 6px 0 0; font-weight: 700; }
+.spot-n b { color: #ff3fa4; font-size: 20px; }
+.spot-key { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 1px; pointer-events: none; }
+.spot-key span { font-family: "Dela Gothic One", sans-serif; font-size: clamp(16px, 2.6vw, 34px); color: #fff; background: #2a1450cc; border-radius: 6px; padding: 0 3px; }
+.pz-card:has(.spot) { width: min(1100px, 100%); }
+.spot-key.fresh span { animation: jiwa 2.6s ease-out both; animation-delay: calc(var(--i) * .3s); }
+@keyframes jiwa { from { opacity: 0; filter: blur(10px); transform: scale(1.3); } to { opacity: 1; filter: none; transform: none; } }
+
+/* ---------- 修理手順書（暗号化版） ---------- */
+.doc .gal { font-family: "Yomogi", cursive; font-size: 17px; color: #ff3fa4; letter-spacing: .02em; }
+.doc .samurai { font-family: "Shippori Mincho", serif; font-weight: 800; font-size: 17px; }
+.doc .gov { font-size: 13px; line-height: 1.7; text-align: justify; color: #333; margin: 6px 0; }
+.doc .ink { color: #fffdf7; }
+.doc .ink::selection { color: #fff; background: #2a1450; }
+.doc .gated { display: none; }
+.doc.agreed .gated { display: block; }
+.agree { margin-top: 12px; padding: 12px 14px; border: 1px solid #999; background: #f7f7f7; font-size: 14px; color: #222; }
+.agree label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.agree input { width: 18px; height: 18px; }
+.agree-btns { display: flex; gap: 10px; margin-top: 10px; }
+.agree-btns button { font: inherit; padding: 6px 18px; border: 1px solid #666; background: #fff; border-radius: 4px; cursor: pointer; }
+.agree-btns #agree-yes { background: #1f4fa8; color: #fff; border-color: #1f4fa8; }
+.agree-msg { color: #c00; margin: 8px 0 0; min-height: 1em; font-size: 13px; }
+.agree-done { display: none; margin: 6px 0 0; color: #3d6b35; font-weight: 700; }
+.doc.agreed .agree-btns, .doc.agreed .agree label, .doc.agreed .agree-msg { display: none; }
+.doc.agreed .agree-done { display: block; }
+
+/* ---------- ロック5：写真の並べ替え ---------- */
+.sortgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; }
+.sortcard { position: relative; background: #fff; border-radius: 10px; padding: 6px 6px 8px; box-shadow: 0 3px 8px #0003; cursor: pointer; user-select: none; -webkit-user-select: none; transition: transform .15s, box-shadow .15s; }
+.sortcard .ph { aspect-ratio: 4 / 3; border-radius: 6px; }
+.sortcard p { margin: 6px 2px 0; font-size: 13px; }
+.sortcard.sel { transform: translateY(-6px) rotate(-2deg); box-shadow: 0 0 0 4px #ff3fa4, 0 10px 16px #0004; }
+.sortgrid.done .sortcard { cursor: default; }
+body.hacked [data-lock="5"]:not(.fixed) .sortcard:nth-child(odd) { transform: rotate(-3deg); }
+body.hacked [data-lock="5"]:not(.fixed) .sortcard:nth-child(even) { transform: rotate(2.5deg); }
+body.hacked [data-lock="5"]:not(.fixed) .sortcard.sel { transform: translateY(-6px) rotate(0); }
+.sortcard .no { position: absolute; left: 10px; top: 10px; z-index: 2; background: #2a1450; color: #fff; border-radius: 8px; padding: 0 8px; font-size: 12px; font-weight: 700; }
+.sortcard .key { position: absolute; inset: 6px 6px auto; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; pointer-events: none;
+  font-family: "Dela Gothic One", sans-serif; font-size: clamp(30px, 6vw, 64px); color: #fff; text-shadow: 0 0 8px #2a1450, 0 0 20px #ff3fa4; opacity: 0; }
+.sortgrid.done .sortcard .key { opacity: 1; }
+.sortgrid.fresh .sortcard .key { animation: jiwa 2.8s ease-out both; animation-delay: calc(var(--i) * .35s); }
+.sort-msg { margin: 10px 0 0; font-size: 14px; color: #5b4a7a; }
+@media (max-width: 760px) { .sortgrid { grid-template-columns: repeat(2, 1fr); } }
+
+/* 活動記録：ロック6のおしらせ */
+.note6 { position: relative; padding: 18px 24px; margin-bottom: 18px; }
+.note6 ol { margin: 6px 0 0; padding-left: 1.4em; }
+
+/* ---------- エンディング：手紙・ひょっこりバグりん ---------- */
+.ending-in { max-width: 640px; padding: 20px; }
+.letter { text-align: left; background: #fffdf5; border: 1px solid #d9cfb5; border-radius: 6px; padding: 18px 26px; margin: 16px auto 20px;
+  box-shadow: 0 6px 16px #0002; transform: rotate(-1deg); font-family: "Yomogi", cursive;
+  background-image: repeating-linear-gradient(transparent 0 33px, #e8dfc8 33px 34px); }
+.letter .lt-head { font-family: "Shippori Mincho", serif; font-weight: 800; color: var(--green); margin-bottom: 8px; }
+.letter p { margin: 0; line-height: 34px; font-size: 17px; }
+.letter .lt-sign { text-align: right; margin-top: 6px; }
+.card .ph .trash-pic { object-fit: contain; background: #e9f1df; padding: 10px; }
+.card-new { display: none; order: -1; }
+body.restored .card-new { display: block; }
+
+/* =========================================
+   スマホ（画面の幅が 700px より狭いとき）
+   ========================================= */
+@media (max-width: 700px) {
+  html, body { overflow-x: hidden; }
+  .hd-top { padding: 8px 10px; gap: 6px 8px; flex-wrap: wrap; }
+  .hd-r { margin-left: auto; }
+  .logo-img { width: 40px; height: 40px; }
+  .logo-t { font-size: 14px; }
+  .hd-r { gap: 8px; }
+  .hd-top .sns { display: none; }
+  .contact { padding: 7px 12px; font-size: 11px; }
+  body.hacked .bug { font-size: 18px; }
+  nav a { font-size: 12px; padding: 8px 2px; letter-spacing: 0; }
+  main { margin: 20px auto 0; padding: 0 14px; }
+  .page-title, body.hacked .page-title { font-size: 26px; }
+  .lead { font-size: 14px; }
+  footer.site { padding: 20px 14px 14px; font-size: 11px; }
+  .ft { flex-wrap: wrap; }
+  .ft-sns { margin-left: 0; }
+  body.hacked footer.site .ft-t { font-size: 13px; }
+
+  /* ホーム */
+  .hero { height: 600px; min-height: 0; }
+  .hero h1 { top: 24px; padding: 0 14px; }
+  .newh { font-size: 21px; }
+  .hero h1 { top: 48px; }
+  .hero .sun-bug { right: 6px; top: 6px; width: 90px; }
+  .rule { top: 120px; font-size: 13px; padding: 8px 12px; }
+  .arena .boss { width: 100px; }
+  .arena .mini { width: 56px; }
+  .arena .trash { width: 84px; height: 92px; left: 12px; }
+  .peek { width: 62px; }
+  .pp-sec { padding: 40px 16px 6px; }
+  .pp-h, .pp-big { font-size: 24px; letter-spacing: .04em; }
+  .pp-sec .c, .catch .c { font-size: 14px; }
+  .news { padding: 16px 16px 46px; }
+  .nw { flex-direction: column; gap: 0; font-size: 14px; }
+  .more-link { right: 16px; bottom: 16px; }
+  .strip { grid-template-columns: repeat(2, 1fr); padding: 0 10px; }
+  .stats { grid-template-columns: repeat(2, 1fr); row-gap: 26px; }
+  .stat b { font-size: 40px; }
+  .stat p { margin-top: 8px; font-size: 13px; }
+  .impact > .lockmark, .impact > .fixedmark { top: 10px !important; right: 10px !important; }
+  .cards { grid-template-columns: 1fr; gap: 18px; }
+  .card .ph { height: 180px; }
+  .selfie img { height: 160px; }
+  .card h3 { font-size: 18px; }
+
+  /* 活動記録 */
+  .row { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; }
+  .row .ph { width: 100%; height: 160px; }
+  .row h3 { font-size: 20px; }
+  .note6 { padding: 14px 16px; }
+
+  /* 夏合宿・ギャラリー */
+  .art { padding: 18px 14px; }
+  .art .txt { font-size: 14px; }
+  .sortgrid { gap: 10px; }
+  .gg { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .g .ph { height: 120px; }
+  .g p { padding: 8px 10px; font-size: 13px; }
+
+  /* ロックの札は小さめ */
+  body.hacked [data-lock]:not(.fixed) > .lockmark { font-size: 11px; padding: 2px 7px; top: 8px; right: 8px; border-width: 2px; }
+  body.hacked .logo:not(.fixed) > .lockmark { margin-left: 6px; }
+  body.hacked .logo.fixed > .fixedmark { bottom: auto; top: 50%; left: 100%; margin-left: 8px; transform: translateY(-50%); }
+
+  /* 修理手順書 */
+  .doc { padding: 20px 16px; }
+  .doc .dh { font-size: 17px; }
+  .st { gap: 10px; }
+  .st .no { width: 30px; height: 30px; font-size: 14px; }
+  .st h3 { font-size: 16px; }
+  .st p, .doc .gal, .doc .samurai { font-size: 14px; }
+  body.hacked .doc:not(.fixed) .stamp { right: 12px; top: 48px; font-size: 18px; }
+  .agree-btns { flex-wrap: wrap; }
+
+  /* 問題 */
+  .pz-overlay { padding: 70px 10px 14px; align-items: flex-start; overflow-y: auto; }
+  .pz-card { padding: 18px 14px 14px; box-shadow: 6px 6px 0 #ff3fa4; }
+  .pz-title { font-size: 18px; }
+  .pz-body { max-height: none; font-size: 15px; }
+  .pz-bug { right: -6px; top: -62px; width: 76px; }
+  .pz-bub { right: 70px; top: -48px; font-size: 12px; max-width: 62vw; }
+  .pz-foot { flex-wrap: wrap; }
+  .spot-pair { grid-template-columns: 1fr; }
+  .pz-item { padding: 14px; }
+
+  /* 画面の端のバグりん */
+  .resident { width: 64px; right: 4px; bottom: 10px; }
+  .resident-bub { right: 50px; bottom: 70px; max-width: 70vw; font-size: 13px; }
+  body.console-page .resident { width: 100px; right: 8px; bottom: 10px; }
+  body.console-page .resident-bub { right: 80px; bottom: 100px; font-size: 14px; }
+
+  /* 修理用画面 */
+  .term { margin: 10px auto 0; width: 96vw; height: 74vh; min-height: 0; }
+  .term .bar { font-size: 11px; padding: 8px 10px; flex-wrap: wrap; }
+  .term .out { font-size: 14px; padding: 12px 12px 4px; }
+  .term .line { font-size: 16px; padding: 6px 12px 14px; }
+
+  /* 説明・エンディング */
+  .intro .panel { flex-direction: column; gap: 10px; padding: 0 14px; }
+  .intro img { width: 150px; }
+  .intro .talk { font-size: 16px; padding: 18px; min-height: 0; }
+  .ending { overflow-y: auto; align-items: flex-start; }
+  .ending h2 { font-size: 28px; }
+  .ending p { font-size: 15px; }
+  .letter { padding: 14px 16px; }
+  .letter p { font-size: 14px; }
+}
+
+/* 退治したあと：乗っ取りの幕が端から消えていく */
+.wipe { position: fixed; inset: 0; z-index: 105; pointer-events: none; display: none;
+  background: var(--neon-bg) repeating-conic-gradient(var(--neon-bg2) 0 25%, var(--neon-bg) 0 50%) 0 0/60px 60px;
+  clip-path: inset(0 0 0 0); }
+.wipe.on { display: block; animation: wipein .4s; }
+@keyframes wipein { from { opacity: 0; } to { opacity: 1; } }
+.wipe.go { clip-path: inset(0 0 0 100%); transition: clip-path 3.2s cubic-bezier(.5,0,.3,1); }
+.wipe::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 26px;
+  background: repeating-linear-gradient(var(--pink) 0 14px, var(--mint) 14px 22px, var(--yellow) 22px 30px); }
+.wipe.go::after { left: 100%; transition: left 3.2s cubic-bezier(.5,0,.3,1); }
+.done-toast { position: fixed; left: 50%; top: 40%; z-index: 106; transform: translate(-50%, -50%) scale(.8); opacity: 0; pointer-events: none;
+  background: #fff; border: 3px solid var(--green); border-radius: 20px; padding: 22px 34px; text-align: center; box-shadow: 0 12px 40px #0003; transition: .4s; }
+.done-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.done-toast b { display: block; font-family: var(--pp-font); font-size: 34px; color: var(--green); }
+.done-toast span { font-size: 15px; }
+.mail-note { position: fixed; right: 18px; bottom: 18px; z-index: 90; display: none; text-align: left; cursor: pointer;
+  background: #fff; border: 0; border-left: 6px solid var(--gold); border-radius: 12px; padding: 12px 18px; font: inherit; box-shadow: 0 8px 24px #0003; }
+.mail-note.show { display: block; animation: mailin .5s cubic-bezier(.3,1.5,.6,1); }
+.mail-note b { display: block; color: var(--green); }
+.mail-note span { font-size: 13px; color: var(--sub); }
+@keyframes mailin { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 700px) { .done-toast { width: 86vw; padding: 18px; } .done-toast b { font-size: 26px; } .mail-note { right: 10px; bottom: 10px; } }
+.ft-mark { display: block; line-height: 0; flex: none; }
+
+/* =========================================
+   公式サイトのタブ（News・About Us・What We Do・Our Products・Shop・お問い合わせ）
+   ========================================= */
+nav { overflow-x: auto; scrollbar-width: none; }
+nav::-webkit-scrollbar { display: none; }
+nav a { flex: 1 0 auto; white-space: nowrap; padding-left: 10px; padding-right: 10px; }
+a.contact { display: inline-block; }
+
+.pp-page { max-width: 1000px; margin: 0 auto; padding: 20px 40px 0; position: relative; }
+.pp-title { font-family: var(--pp-font); font-weight: 400; font-size: 56px; text-align: right; margin: 40px 0 30px; letter-spacing: .02em; }
+body.hacked .pp-title { font-family: "Dela Gothic One", sans-serif; color: var(--yellow); text-shadow: 4px 4px 0 var(--neon-bg); transform: rotate(-2deg); }
+
+/* ページ上部の写真＋白い箱（公式の About Us・What We Do・Our Products と同じ形） */
+.pg-hero { position: relative; padding-bottom: 10px; }
+.pg-hero-img { height: 230px; background: center / cover no-repeat; }
+.pg-hero-box { position: relative; max-width: 980px; margin: -80px auto 0; background: var(--cream); padding: 50px 60px 30px; text-align: center; }
+.pg-hero-box h1 { font-family: var(--pp-font); font-weight: 500; font-size: 40px; line-height: 1.35; margin: 0 0 20px; letter-spacing: .06em; }
+.pg-hero-box h1 small { font-size: 34px; font-weight: 400; }
+.pg-hero-box .sub { font-size: 24px; margin: -6px 0 26px; }
+.pg-hero-box p { font-size: 15px; line-height: 1.9; text-align: left; }
+body.hacked .pg-hero:not(.fixed) .pg-hero-img { filter: hue-rotate(230deg) saturate(2.2); }
+body.hacked .pg-hero-box { background: #fff; color: var(--neon-bg); border-radius: 18px; transform: rotate(-1deg); }
+body.hacked .pg-hero-box h1 { font-family: "Dela Gothic One", sans-serif; font-weight: 400; }
+.pp-intro { text-align: center; font-size: 15px; line-height: 2.1; margin: 20px auto 50px; max-width: 800px; }
+
+/* News */
+.newslist { list-style: none; padding: 0; margin: 0; }
+.ni { position: relative; display: flex; gap: 40px; align-items: flex-start; padding: 26px 0 34px; border-bottom: 1px solid #cfcfcf; }
+.ni-t { flex: 1; }
+.ni-d { font-size: 13px; font-weight: 700; margin: 0 0 10px; }
+.ni h2 { font-family: var(--pp-font); font-weight: 500; font-size: 28px; margin: 0 0 14px; }
+.ni p { font-size: 15px; line-height: 2; margin: 0; }
+.ni-ph { flex: none; width: 260px; aspect-ratio: 4 / 3; }
+.ni-ph img { object-fit: contain !important; padding: 10px; }
+body.hacked .ni:not(.fixed) { background: #fff; color: var(--neon-bg); border-radius: 16px; padding: 22px 24px 26px; margin-bottom: 18px; border: 0; }
+body.hacked .ni:not(.fixed):nth-child(odd) { transform: rotate(-.8deg); }
+body.hacked .ni:not(.fixed):nth-child(even) { transform: rotate(.8deg); }
+body.hacked .ni:not(.fixed) .ni-ph { background: #f1e9ff; border-radius: 12px; }
+body.hacked .ni:not(.fixed) h2 { font-family: "Dela Gothic One", sans-serif; font-weight: 400; }
+body.hacked .ni.fixed { background: var(--cream); padding: 22px 24px; margin-bottom: 18px; }
+
+/* About Us */
+.ab-sec { position: relative; padding: 30px 0 40px; font-size: 16px; line-height: 2.1; }
+.ab-sec h2, .greet h2 { font-family: var(--pp-font); font-weight: 500; font-size: 34px; margin: 0 0 24px; }
+.ab-c { text-align: center; }
+.ab-c .sub { font-size: 14px; }
+.pill { display: inline-block; padding: 12px 40px; border-radius: 40px; background: var(--ink); color: #fff; font-size: 15px; margin-top: 6px; }
+.ab-quote { text-align: center; font-size: 20px; line-height: 2.1; padding: 40px 0 10px; }
+body.hacked .ab-sec:not(.fixed), body.hacked .ab-quote { background: #fff; color: var(--neon-bg); border-radius: 18px; padding: 26px 30px 30px; margin-bottom: 24px; }
+body.hacked .ab-sec:not(.fixed) h2 { font-family: "Dela Gothic One", sans-serif; font-weight: 400; color: var(--pink); }
+body.hacked .ab-sec.fixed { background: var(--cream); padding: 26px 30px; margin-bottom: 24px; }
+body.hacked .pill { background: var(--pink); }
+
+/* 代表あいさつ（くしゃみ） */
+.greet { background: var(--yellow); color: var(--neon-bg); border-radius: 20px; padding: 26px 30px 34px; margin: 0 0 40px; border: 4px solid var(--neon-bg); }
+body.hacked .greet h2 { font-family: "Dela Gothic One", sans-serif; font-weight: 400; }
+.greet-in { display: flex; gap: 30px; align-items: flex-start; }
+.greet-face { position: sticky; top: 140px; flex: none; width: 170px; text-align: center; background: #fff; border-radius: 16px; padding: 12px 10px 6px; }
+.greet-face img { width: 140px; height: 140px; object-fit: contain; }
+.greet-face p { margin: 4px 0; font-size: 14px; }
+.greet-t { flex: 1; font-size: 17px; line-height: 2; }
+.greet-t p { margin: 0 0 6px; }
+.greet-t hr { border: 0; border-top: 2px dashed #2a145055; margin: 18px 0; }
+.greet .tg { color: #6b2fb3; font-size: 15px; }
+.greet .tg2 { color: #6b2fb3; }
+.hex { font-family: "Dela Gothic One", sans-serif; display: inline-block; transform-origin: left center; }
+.hex.go { animation: muzu 1.2s ease-in-out infinite; }
+.hx1 { font-size: 22px; } .hx2 { font-size: 30px; } .hx3 { font-size: 40px; }
+.hx2.go { animation-duration: .8s; } .hx3.go { animation-duration: .35s; }
+@keyframes muzu { 0%, 100% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(-2px, 1px) rotate(-1deg); } 75% { transform: translate(2px, -1px) rotate(1deg); } }
+.achoo { font-family: "Dela Gothic One", sans-serif; font-size: 44px; line-height: 1.2; color: var(--pink); text-shadow: 3px 3px 0 var(--neon-bg); margin: 14px 0 !important; word-break: break-all; }
+.achoo.go { animation: achoo .5s cubic-bezier(.2, 1.8, .5, 1) both; }
+@keyframes achoo { from { transform: scale(.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+body.quake { animation: quake .9s linear; }
+@keyframes quake { 0%, 100% { transform: none; } 10% { transform: translate(-14px, 6px) rotate(-1deg); } 20% { transform: translate(12px, -8px) rotate(1deg); } 30% { transform: translate(-10px, 4px); } 40% { transform: translate(9px, 5px) rotate(.6deg); } 50% { transform: translate(-6px, -4px); } 60% { transform: translate(5px, 3px); } 70% { transform: translate(-3px, -2px); } 80% { transform: translate(2px, 1px); } }
+
+/* What We Do */
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; }
+.pl { position: relative; font-size: 14px; line-height: 1.9; }
+.pl .ph { aspect-ratio: 4 / 3; margin-bottom: 14px; }
+.pl h2 { font-family: var(--pp-font); font-weight: 500; font-size: 22px; margin: 0 0 10px; }
+.pl p { margin: 0; }
+body.hacked .pl { background: #fff; color: var(--neon-bg); border-radius: 16px; padding: 12px 12px 18px; }
+body.hacked .pl:nth-child(odd) { transform: rotate(-1.5deg); }
+body.hacked .pl:nth-child(even) { transform: rotate(1.5deg); }
+body.hacked .pl h2 { font-family: "Dela Gothic One", sans-serif; font-weight: 400; }
+.crush { font-family: "Dela Gothic One", sans-serif; font-size: 26px; line-height: 1.5; color: var(--pink); }
+.demand { position: relative; margin: 18px 0 0 auto; width: 230px; background: #fff59a; color: var(--neon-bg); padding: 12px 14px; font-size: 14px; line-height: 1.6; transform: rotate(6deg); box-shadow: 0 8px 16px #0005; z-index: 3; font-family: "Yomogi", cursive; }
+.demand .big { font-family: "Dela Gothic One", sans-serif; font-size: 34px; color: var(--pink); }
+.demand::before { content: ""; position: absolute; top: -10px; left: 50%; width: 70px; height: 20px; margin-left: -35px; background: #ff3fa466; transform: rotate(-4deg); }
+section.art { margin-top: 70px; padding: 24px 26px 30px; position: relative; }
+.art-h { font-family: var(--pp-font); font-weight: 500; font-size: 28px; margin: 0 0 8px; }
+body.hacked .art-h { font-family: "Dela Gothic One", sans-serif; font-weight: 400; }
+.art .txt { line-height: 1.9; }
+
+/* Our Products */
+.prod { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 60px; align-items: center; padding: 60px 40px; border-bottom: 1px solid #8a8494; }
+.prod .ph { aspect-ratio: 4 / 3.4; }
+.prod .no { font-size: 28px; font-weight: 700; margin: 0 0 6px; }
+.prod h2 { font-family: var(--pp-font); font-weight: 400; font-size: 30px; line-height: 1.4; margin: 0 0 16px; }
+.prod p { font-size: 15px; line-height: 2; }
+body.hacked .prod:not(.fixed) { background: #fff; color: var(--neon-bg); border-radius: 18px; margin-bottom: 26px; border: 0; padding: 30px; }
+body.hacked .prod:not(.fixed) .ph { transform: rotate(-3deg); border-radius: 12px; }
+body.hacked .prod:not(.fixed) h2 { font-family: "Dela Gothic One", sans-serif; }
+body.hacked .prod.fixed { background: var(--cream); margin-bottom: 26px; }
+.reviews { background: #fff; color: #0f1111; border-radius: 10px; padding: 24px 30px; margin: 20px 0 40px; font-family: Arial, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; letter-spacing: 0; }
+.reviews h2 { font-size: 22px; margin: 0 0 10px; }
+.reviews h2 small { font-size: 15px; color: #c45500; margin-left: 10px; }
+.rv { border-top: 1px solid #ddd; padding: 16px 0 10px; }
+.rv-s { color: #ffa41c; font-size: 18px; margin: 0; }
+.rv-s b { color: #0f1111; font-size: 16px; margin-left: 4px; }
+.rv-by { color: #565959; font-size: 13px; margin-left: 8px; }
+.rv-m { color: #565959; font-size: 12px; margin: 4px 0 8px; }
+.rv p { font-size: 15px; line-height: 1.9; margin: 0; }
+.star5 { color: #ffa41c; }
+
+/* Shop */
+.shop { background: #fff; color: #222; border-radius: 0; padding-top: 30px; padding-bottom: 30px; margin-top: 20px; }
+.shop-top { display: flex; align-items: center; gap: 30px; border-bottom: 1px solid #e5e5e5; padding-bottom: 26px; }
+.shop-logo { width: 90px; height: 90px; border-radius: 50%; }
+.shop h1 { font-family: "Lato", Arial, sans-serif; font-weight: 400; font-size: 22px; letter-spacing: .06em; margin: 0; }
+.shop-sub { font-size: 13px; color: #666; margin: 6px 0 0; }
+.shop-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 30px; }
+.item { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+.item-ph { position: relative; }
+.item-ph img { width: 100%; display: block; }
+.soldout { position: absolute; left: 10px; bottom: 10px; background: #999; color: #fff; font-size: 12px; padding: 3px 8px; border-radius: 3px; letter-spacing: .08em; }
+.item h2 { font-weight: 400; font-size: 20px; line-height: 1.5; margin: 0 0 10px; }
+.price { font-size: 28px; margin: 0 0 14px; }
+.price small { font-size: 13px; }
+.vars { list-style: none; padding: 0; margin: 0 0 16px; border-top: 1px solid #e5e5e5; }
+.vars li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid #e5e5e5; font-size: 14px; }
+.vars li > span:nth-child(2), .vars li > span:nth-child(3) { grid-column: 1; font-size: 13px; color: #555; }
+.vars .cart { grid-column: 2; grid-row: 1 / span 2; background: #0074d4; color: #fff; border: 0; border-radius: 4px; padding: 10px 18px; font: inherit; font-size: 14px; cursor: pointer; }
+.desc { font-size: 13px; line-height: 2; color: #444; }
+body.hacked .shop { background: #fff; color: var(--neon-bg); border-radius: 18px; }
+body.hacked .item:not(.fixed) .item-ph img { filter: hue-rotate(230deg) saturate(1.6); }
+body.hacked .item:not(.fixed) .soldout { background: var(--pink); font-size: 16px; transform: rotate(-6deg); }
+body.hacked .item:not(.fixed) .price { color: var(--pink); font-family: "Dela Gothic One", sans-serif; }
+body.hacked .vars .cart { background: var(--pink); }
+.cart-toast { position: fixed; left: 50%; bottom: 30px; transform: translate(-50%, 30px); opacity: 0; pointer-events: none; transition: .25s; background: #222; color: #fff; padding: 12px 22px; border-radius: 10px; z-index: 80; font-size: 14px; text-align: center; letter-spacing: 0; }
+.cart-toast b { display: block; }
+.cart-toast.show { opacity: 1; transform: translate(-50%, 0); }
+body.hacked .cart-toast { background: var(--yellow); color: var(--neon-bg); border: 3px solid var(--neon-bg); font-family: "RocknRoll One", sans-serif; }
+
+/* お問い合わせ */
+a.form-mock { display: block; color: inherit; }
+.cform label { display: block; font-size: 14px; margin: 16px 0 0; }
+.cform input, .cform textarea { display: block; width: 100%; margin-top: 6px; font: inherit; font-size: 16px; padding: 8px 10px; border: 0; border-bottom: 1px solid #999; background: #fafafa; }
+.cf-row { position: relative; display: flex; justify-content: center; margin-top: 24px; min-height: 50px; }
+.cf-send { font: inherit; font-size: 15px; background: #673ab7; color: #fff; border: 0; border-radius: 6px; padding: 10px 30px; cursor: pointer; transition: transform .22s cubic-bezier(.3, 1.6, .6, 1); }
+.cf-msg { display: none; margin-top: 14px; font-size: 14px; color: var(--ink); background: #f1e9ff; padding: 10px 14px; border-radius: 8px; }
+.cf-msg.show { display: block; }
+
+@media (max-width: 760px) {
+  .pp-page { padding: 10px 14px 0; }
+  .pp-title, body.hacked .pp-title { font-size: 34px; margin: 20px 0; }
+  .pg-hero-img { height: 140px; }
+  .pg-hero-box { margin: -40px 12px 0; padding: 26px 16px 16px; }
+  .pg-hero-box h1 { font-size: 24px; } .pg-hero-box h1 small { font-size: 20px; }
+  .pg-hero-box .sub { font-size: 16px; }
+  .pp-intro { font-size: 14px; text-align: left; }
+  .ni { flex-direction: column; gap: 14px; }
+  .ni h2 { font-size: 21px; }
+  .ni-ph { width: 100%; max-width: 320px; }
+  .ab-sec h2, .greet h2 { font-size: 24px; }
+  .ab-sec { font-size: 14px; }
+  .ab-quote { font-size: 16px; }
+  .greet { padding: 18px 14px 24px; }
+  .greet-in { flex-direction: column; gap: 14px; }
+  .greet-face { position: sticky; top: 100px; z-index: 2; width: 120px; align-self: flex-end; }
+  .greet-face img { width: 90px; height: 90px; }
+  .greet-t { font-size: 15px; }
+  .hx3 { font-size: 30px; } .achoo { font-size: 30px; }
+  .pillars { grid-template-columns: minmax(0, 1fr); }
+  .demand { position: relative; right: auto; bottom: auto; margin: 16px auto 0; }
+  .prod { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 30px 6px; }
+  .prod.rev .ph { order: -1; }
+  .prod h2 { font-size: 22px; }
+  .reviews { padding: 16px; }
+  .item { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .shop-top { gap: 14px; }
+  .shop-logo { width: 60px; height: 60px; }
+}
+
+/* 追加イラスト（12/18） */
+.ph-bug { object-fit: contain !important; background: #f1e9ff; }
+.crush-img { display: block; width: 150px; margin: 8px auto 0; }
+body.hacked .crush-img { display: block; }
+.demand img { float: left; width: 80px; margin: -6px 8px 0 -6px; }
+.rv-img { float: right; width: 120px; margin: 0 0 6px 12px; }
+.shop-bug { width: 140px; margin-left: auto; }
+.cart-toast img { display: block; width: 90px; margin: 0 auto 4px; }
+.cf-msg img { float: left; width: 90px; margin: 0 12px 4px 0; }
+.cf-msg { overflow: hidden; }
+.impact-bug { position: absolute; left: 40px; top: 40px; width: 140px; transform: rotate(-8deg); }
+@media (max-width: 760px) { .impact-bug { width: 80px; left: 6px; top: 14px; } .shop-bug { width: 80px; } .rv-img { width: 80px; } }
+
+/* リンク（12/18） */
+a.fake-link { cursor: pointer; }
+a.fake-link:hover, a.more-link:hover { opacity: .7; }
+.sns a { display: block; }
+.sns-big a { display: block; }
+
+/* =========================================
+   乗っ取りの演出（はじめてホームを開いたとき。js/home.js の takeover）
+   ========================================= */
+body.tk .resident, body.tk .resident-bub, body.tk .arena, body.tk .intro { display: none !important; }
+.tk-layer { position: fixed; inset: 0; z-index: 150; pointer-events: none; }
+.tk-layer > * { pointer-events: none; }
+.tk-noise { position: absolute; inset: 0; opacity: 0; transition: opacity .3s;
+  background: repeating-linear-gradient(0deg, #ffffff22 0 2px, transparent 2px 5px), repeating-linear-gradient(90deg, #ff3fa422 0 3px, transparent 3px 9px); }
+body.tk-2 .tk-noise { opacity: 1; animation: tknoise .18s steps(3) infinite; }
+@keyframes tknoise { 0% { background-position: 0 0, 0 0; } 33% { background-position: 0 3px, 5px 0; } 66% { background-position: 0 -2px, -4px 0; } 100% { background-position: 0 1px, 2px 0; } }
+body.tk-2 { animation: quake .7s linear infinite; }
+.tk-glitch { animation: tkg .18s steps(2) infinite; }
+@keyframes tkg { 0% { transform: translate(3px, -2px); filter: hue-rotate(120deg) saturate(3); text-shadow: 3px 0 #ff3fa4, -3px 0 #2ee6d6; }
+  50% { transform: translate(-4px, 2px) skewX(10deg); filter: invert(1); } 100% { transform: none; filter: none; } }
+.tk-warn { position: absolute; left: 50%; top: 18px; transform: translate(-50%, -80px); background: #c62828; color: #fff; padding: 10px 22px; border-radius: 8px;
+  font-family: "RocknRoll One", sans-serif; font-size: 16px; box-shadow: 0 6px 16px #0006; transition: transform .35s cubic-bezier(.3, 1.6, .6, 1); white-space: nowrap; }
+.tk-warn.show { transform: translate(-50%, 0); }
+.tk-crawl { position: absolute; width: 130px; left: -160px; top: 46%; transition: left 1.4s linear, transform 1.4s; filter: drop-shadow(0 6px 10px #0007); }
+.tk-crawl.go { left: calc(100% + 40px); transform: rotate(360deg); }
+.tk-pop { position: absolute; width: 290px; background: #fff; border: 2px solid #222; box-shadow: 5px 5px 0 #0007; font-family: "DotGothic16", monospace; animation: tkpop .15s both; }
+.tk-pop .bar { background: #b71c1c; color: #fff; padding: 3px 10px; font-size: 13px; }
+.tk-pop p { margin: 0; padding: 14px 12px; font-size: 14px; color: #222; }
+@keyframes tkpop { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+.tk-flash { position: absolute; inset: 0; background: #fff; opacity: 0; transition: opacity .15s; }
+.tk-flash.on { opacity: 1; }
+.tk-done { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; font-family: "Dela Gothic One", sans-serif;
+  font-size: 68px; color: var(--yellow); text-shadow: 5px 5px 0 var(--neon-bg), -2px -2px 0 var(--pink); animation: achoo .5s cubic-bezier(.2, 1.8, .5, 1) both; }
+.tk-skip { position: absolute; right: 14px; bottom: 14px; pointer-events: auto !important; font: inherit; font-size: 13px; background: #000a; color: #fff; border: 1px solid #fff8; border-radius: 20px; padding: 6px 14px; cursor: pointer; }
+@media (max-width: 760px) { .tk-warn { font-size: 12px; white-space: normal; width: 90%; text-align: center; } .tk-pop { width: 220px; } .tk-done { font-size: 40px; } .tk-crawl { width: 90px; } }
+
+/* 画像の問題（12/20） */
+.pz-img img { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; }
+.pz-fig.pz-img { max-width: 100%; width: 100%; padding: 0; background: none; }
+
+/* 12/22 Shop：ロックのマークが商品名にかぶらないよう、商品名の右に余白を空ける */
+body.hacked .shop .item[data-lock]:not(.fixed) .item-t h2 { padding-right: 150px; }
+@media (max-width: 600px) { body.hacked .shop .item[data-lock]:not(.fixed) .item-t h2 { padding-right: 0; padding-top: 34px; } }
+/* 12/22 問題一覧：まだ現れていない最後のロック */
+.pz-item.pz-wait { opacity: .75; border-style: dashed; }
