@@ -445,7 +445,10 @@
     layer.innerHTML = '<div class="tk-noise"></div><div class="tk-flash"></div>' +
       '<div class="tk-warn">⚠ 不明なプログラムがサイトに侵入しています…</div>' +
       '<img class="tk-crawl" src="' + B.face("niyari") + '" alt="">' +
-      '<button type="button" class="tk-skip">スキップ ▶▶</button>';
+      '<button type="button" class="tk-skip">スキップ ▶▶</button>' +
+      '<div class="tk-start"><div class="tk-start-card"><p class="tk-start-sub">Precious Plastic Waseda</p>' +
+      '<p class="tk-start-t">謎解き</p><button type="button" class="tk-start-btn">スタート</button>' +
+      '</div></div>';
     body.appendChild(layer);
     const warn = layer.querySelector(".tk-warn"), crawl = layer.querySelector(".tk-crawl"), flash = layer.querySelector(".tk-flash");
 
@@ -470,19 +473,30 @@
       layer.appendChild(p);
     }
 
-    // 0〜3.2秒：正常なサイトのまま
-    at(3200, function () { warn.classList.add("show"); glitchSome(2); });
-    at(3800, function () { crawl.classList.add("go"); glitchSome(3); });
-    at(4600, function () { glitchSome(4); });
-    // 5.2秒〜：ノイズ・ゆれ・エラー画面
-    at(5200, function () { body.classList.add("tk-2"); warn.textContent = "⚠⚠ 警告：サイトが のっとられています ⚠⚠"; });
-    for (let i = 0; i < 8; i++) at(5400 + i * 190, function () { popup(i); glitchSome(3); });
-    // 6.9秒〜：正常と乗っ取りが点滅
-    at(6900, function () {
-      flickT = setInterval(function () { body.classList.toggle("hacked"); glitchSome(4); }, 140);
+    // 12/23〜「スタート」を押すまでは、正常なサイトの上にスタート画面を出して待つ
+    const startBox = layer.querySelector(".tk-start");
+    layer.classList.add("waiting");
+    layer.querySelector(".tk-start-btn").addEventListener("click", function () {
+      startBox.classList.add("out");
+      layer.classList.remove("waiting");
+      setTimeout(function () { startBox.remove(); }, 400);
+      run();
     });
-    // 8.4秒：白く光って、のっとり完了
-    at(8400, finish);
+    function run() {
+      // 押してから1.5秒：正常なサイトのまま
+      at(1500, function () { warn.classList.add("show"); glitchSome(2); });
+      at(2100, function () { crawl.classList.add("go"); glitchSome(3); });
+      at(2900, function () { glitchSome(4); });
+      // 3.5秒〜：ノイズ・ゆれ・エラー画面
+      at(3500, function () { body.classList.add("tk-2"); warn.textContent = "⚠⚠ 警告：サイトが のっとられています ⚠⚠"; });
+      for (let i = 0; i < 8; i++) at(3700 + i * 190, function () { popup(i); glitchSome(3); });
+      // 5.2秒〜：正常と乗っ取りが点滅
+      at(5200, function () {
+        flickT = setInterval(function () { body.classList.toggle("hacked"); glitchSome(4); }, 140);
+      });
+      // 6.7秒：白く光って、のっとり完了
+      at(6700, finish);
+    }
     function finish() {
       if (ended) return;
       ended = true;
