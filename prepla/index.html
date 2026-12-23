@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>早稲田大学 環境ロドリゲス Precious Plastic Waseda</title>
+<meta name="claude:search" content="ウイルスのバグりんに乗っ取られたウェブサイトを舞台にした謎解きゲーム。サイトのあちこちにかかったロックを、問題を解いて修理用画面で外していく。ネオン色のいたずら画面から、ライトグレーの元のサイトに戻していく脱出ゲーム風の作り。">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-no-resident>
+<div id="site-header"></div>
+
+<!-- ヒーロー（ロック2）＋ バグりんの部屋 -->
+<div class="hero" data-lock="end">
+  <div class="hero-bg"></div>
+  <img class="peek" id="peek" src="assets/bugrin/niyari.png" alt="">
+  <img class="sun-bug h" src="assets/bugrin/wink.png" alt="">
+  <h1><span class="newh h">このサイトは<br>ぼくがいたずらしちゃったもんねー</span></h1>
+  <div class="rule h">このサイトはボクがのっとりました。くやしかったら直してみな。ぷぷっ<br>
+    <small>※ボクがかけたロックを、修理用画面で外せたら返してあげる。…まあムリだけど。</small><br>
+    <button type="button" id="replay-intro" class="dodgy">バグりんの説明をもう一度きく</button></div>
+
+  <div class="arena" id="arena">
+    <svg class="cable" id="cable"><path id="cable-path" d="" fill="none" stroke="#222" stroke-width="7" stroke-linecap="round"/></svg>
+    <div class="outlet" id="outlet"></div>
+    <div class="plug" id="plug" title="充電ケーブル"></div>
+    <svg class="trash" id="trash" viewBox="0 0 110 120">
+      <g id="trash-lid"><rect x="8" y="14" width="94" height="12" rx="4" fill="#b9c0cc" stroke="#3a4150" stroke-width="3"/>
+      <rect x="40" y="4" width="30" height="12" rx="4" fill="#b9c0cc" stroke="#3a4150" stroke-width="3"/></g>
+      <path d="M16 28 H94 L86 116 H24 Z" fill="#d7dce4" stroke="#3a4150" stroke-width="3"/>
+      <path d="M38 40 V104 M55 40 V104 M72 40 V104" stroke="#8a93a3" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <div class="battery" id="battery"><i></i></div>
+    <img class="boss" id="boss" src="assets/bugrin/niyari.png" alt="バグりん" draggable="false">
+    <div class="boss-bub" id="boss-bub"></div>
+  </div>
+</div>
+
+<!-- NEWS（最後にバグりんを退治すると戻る） -->
+<section class="pp-sec" data-lock="end">
+  <h2 class="pp-h"><span class="n">NEWS</span><span class="h">BUG NEWS</span></h2>
+  <div class="news">
+    <div class="nw"><span class="nd"><span class="n">2026年11月7日</span><span class="h">2026年12月19日</span></span><span class="nt"><span class="n">早稲田祭2026</span><span class="h">バグりん、このサイトに引っ越す</span></span></div>
+    <div class="nw"><span class="nd"><span class="n">2026年10月25日</span><span class="h">2026年12月19日</span></span><span class="nt"><span class="n">新宿区立障碍者福祉センター祭</span><span class="h">ロックをいっぱいかける（疲れた）</span></span></div>
+    <div class="nw"><span class="nd"><span class="n">2026年10月18日</span><span class="h">2026年12月19日</span></span><span class="nt"><span class="n">稲門祭</span><span class="h">ごみ箱がこわくて眠れない</span></span></div>
+    <div class="nw"><span class="nd"><span class="n">2025年11月8日</span><span class="h">20XX年バグ月バグ日</span></span><span class="nt"><span class="n">品川　CAP to CUP　プロジェクト</span><span class="h">充電ケーブルだけはさわらないでね</span></span></div>
+    <a class="more-link" href="news.html"><span class="n">お知らせ一覧</span><span class="h">ぜんぶボクのお知らせ</span> ›</a>
+  </div>
+</section>
+
+<!-- キャッチコピー -->
+<section class="pp-sec catch" data-lock="end">
+  <h2 class="pp-big"><span class="n">ごみを、楽しく、生まれ変わらせる。</span><span class="h">サイトを、楽しく、のっとらせる。</span></h2>
+  <p class="c"><span class="n">廃プラスチックを、学生の手で資源に変える。</span><span class="h">このサイトを、ボクの手で遊び場に変える。</span><br>
+    <span class="n">Precious Plastic Wasedaは、誰でも気軽に参加できる、"楽しい"環境アクションです。</span><span class="h">バグりんは、誰でも気軽にのっとれる、"楽しい"いたずらアクションです。</span></p>
+  <p class="links"><a href="katsudo.html"><span class="n">＞活動に参加してみる</span><span class="h">＞ボクの活躍を見てみる</span></a><br>
+    <a href="about.html"><span class="n">＞私たちについて知る</span><span class="h">＞ボクについて知る</span></a></p>
+</section>
+
+<!-- Precious Plastic Waseda って？ -->
+<section class="pp-sec about" data-lock="end">
+  <h2 class="pp-big"><span class="n">Precious Plastic Waseda って？</span><span class="h">バグりん って？</span></h2>
+  <p class="c"><span class="n">早稲田大学の学生による、プラスチックごみを再資源化するプロジェクトです。<br>
+    回収したキャップや容器を、粉砕・加熱・成型し、櫛などに生まれ変わらせています。</span>
+    <span class="h">電気が大好きな、ちょっぴりいたずら好きのウイルスです。<br>
+    このサイトを、粉砕・加熱・成型して、ボク好みに生まれ変わらせました。</span></p>
+  <p class="c"><span class="n">「リサイクルって、実はたのしい」<br>
+    ——そんな価値観を広げながら、環境への関心と行動を身近に届ける活動を行っています。</span>
+    <span class="h">「のっとりって、実はたのしい」<br>
+    ——そんな価値観を広げながら、みんなのサイトを身近なところから狙っています。</span></p>
+</section>
+<!-- 写真の帯（写真はあとで差し替え） -->
+<div class="strip" data-lock="end">
+  <div class="sp n"></div><div class="sp n"></div><div class="sp n"></div><div class="sp n"></div>
+  <div class="sp h"><img src="assets/bugrin/peace.png" alt=""></div><div class="sp h"><img src="assets/bugrin/kime.png" alt=""></div>
+  <div class="sp h"><img src="assets/bugrin/hengao.png" alt=""></div><div class="sp h"><img src="assets/bugrin/wink.png" alt=""></div>
+</div>
+<section class="pp-sec rodo" data-lock="end">
+  <p><span class="n">この活動は、早稲田大学 公認サークル「環境ロドリゲス」の一企画として運営されています。</span><span class="h">この活動は、ボクひとりで勝手に運営されています。</span><br>
+    <a class="fake-link" data-n="https://www.rodorigues.com" data-h="index.html"><span class="n">＞環境ロドリゲスのHPはこちら</span><span class="h">＞ボクのHPはここ（のっとったから）</span></a></p>
+</section>
+
+<!-- 活動によるインパクト（ロック3） -->
+<section class="pp-sec impact" data-lock="3">
+  <img class="h impact-bug" src="assets/bugrin/manpuku.png" alt="">
+  <h2 class="pp-big"><span class="n">活動によるインパクト</span><span class="h">ボクによるインパクト</span></h2>
+  <p class="asof"><span class="n">2026年9月時点</span><span class="h">いま現在</span></p>
+  <div class="stats">
+    <div class="stat"><b><span class="n">25.5</span><span class="h">0.0</span></b><i>kg</i><p><span class="n">再活用したプラスチック</span><span class="h">ボクの体重（データだから）</span></p></div>
+    <div class="stat"><b><span class="n">55.5</span><span class="h">9999</span></b><i><span class="n">kg-CO<sub>2</sub></span><span class="h">kWh</span></i><p><span class="n">環境負荷の低減量</span><span class="h">ボクが食べた電気</span></p></div>
+    <div class="stat"><b><span class="n">3162</span><span class="h">1</span></b><i><span class="n">人</span><span class="h">匹</span></i><p><span class="n">参加人数</span><span class="h">参加人数（ボクだけ）</span></p></div>
+    <div class="stat"><b><span class="n">41</span><span class="h">404</span></b><i>回</i><p><span class="n">出展回数</span><span class="h">ページが見つからなかった回数</span></p></div>
+  </div>
+  <p class="fake-link-p"><a class="fake-link" data-n="whatwedo.html" data-h="whatwedo.html"><span class="n">＞環境負荷について詳しく知る</span><span class="h">＞ボクの好物について詳しく知る</span></a></p>
+  <span class="lockmark">🔒 ロック3</span><span class="fixedmark">修理済み</span>
+</section>
+
+<!-- BLOG（最後にバグりんを退治すると戻る） -->
+<section class="pp-sec">
+  <h2 class="pp-h sec-title" data-lock="end"><span class="n">BLOG</span><span class="h">★ 最近のボク</span></h2>
+  <div class="cards" data-lock="end">
+    <a class="card" href="katsudo.html"><div class="ph n"></div><div class="ph selfie h"><img src="assets/bugrin/peace.png" alt=""></div>
+      <div class="t"><h3><span class="n">2026.11.07-08　早稲田祭2026</span><span class="h">ピース！</span></h3>
+      <p><span class="n">早稲田祭2026に出展しました。当日の様子をレポートします。</span><span class="h">今日も元気にのっとり中。</span></p></div>
+      <div class="meta"><span>👁 6</span><span>💬 0</span><span class="hrt">1 ♡</span></div></a>
+    <a class="card" href="katsudo.html"><div class="ph n"></div><div class="ph selfie h"><img src="assets/bugrin/kime.png" alt=""></div>
+      <div class="t"><h3><span class="n">2026.10.25　センター祭</span><span class="h">キメ顔</span></h3>
+      <p><span class="n">新宿区立障碍者福祉センター祭に出展しました。</span><span class="h">我ながらかっこよすぎる。</span></p></div>
+      <div class="meta"><span>👁 44</span><span>💬 0</span><span class="hrt">1 ♡</span></div></a>
+    <a class="card" href="katsudo.html"><div class="ph n"></div><div class="ph selfie h"><img src="assets/bugrin/hengao.png" alt=""></div>
+      <div class="t"><h3><span class="n">2026.10.18　稲門祭</span><span class="h">変顔</span></h3>
+      <p><span class="n">稲門祭に出展しました。</span><span class="h">これがいちばん盛れた。</span></p></div>
+      <div class="meta"><span>👁 40</span><span>💬 0</span><span class="hrt">6 ♡</span></div></a>
+    <a class="card" href="katsudo.html"><div class="ph n"></div><div class="ph selfie h"><img src="assets/bugrin/neoki.png" alt=""></div>
+      <div class="t"><h3><span class="n">2026.8.5　ランランひろば</span><span class="h">寝起き</span></h3>
+      <p><span class="n">ランランひろばに出展しました。</span><span class="h">サイトのっとるの、つかれた…zzz</span></p></div>
+      <div class="meta"><span>👁 —</span><span>💬 0</span><span class="hrt">♡</span></div></a>
+    <a class="card" href="katsudo.html"><div class="ph n"></div><div class="ph selfie h"><img src="assets/bugrin/wink.png" alt=""></div>
+      <div class="t"><h3><span class="n">2026.6.14　八王子環境フェスティバル</span><span class="h">ウインク</span></h3>
+      <p><span class="n">八王子環境フェスティバルに出展しました。</span><span class="h">ファンサービスもばっちり。</span></p></div>
+      <div class="meta"><span>👁 —</span><span>💬 0</span><span class="hrt">♡</span></div></a>
+    <a class="card card-new" href="katsudo.html"><div class="ph"><img src="assets/bugrin/taiji.png" alt="" class="trash-pic"></div>
+      <div class="t"><h3>2026.12.23　交流会：バグりんを退治しました</h3>
+      <p>サイトをのっとったバグりんを、みんなで力を合わせてごみ箱へ。サイトが元に戻りました。</p></div>
+      <div class="meta"><span>👁 1</span><span>💬 0</span><span class="hrt">99 ♡</span></div></a>
+  </div>
+  <p class="more-c"><a href="katsudo.html">Read more</a></p>
+</section>
+
+<!-- SNS & お問い合わせ -->
+<section class="pp-sec contact-sec" data-lock="end">
+  <h2 class="pp-big"><span class="n">SNS &amp; お問い合わせ</span><span class="h">SNS &amp; 苦情窓口（停止中）</span></h2>
+  <p class="c"><span class="n">活動の様子は、Instagramで随時更新中！DMでの質問や参加希望も受け付けています<br>
+    ちょっとでも気になったら、まずはフォロー＆お気軽にご連絡ください。</span>
+    <span class="h">ボクの様子は、このサイトで随時更新中！苦情や質問は受け付けていません<br>
+    ちょっとでも気になったら、修理用画面からどうぞ。…見つけられたらね。</span></p>
+  <p class="sns-cap">＼Precious Plastic Waseda 各種SNS／</p>
+  <div class="sns-big"><a data-n="https://www.instagram.com/preciousplastic_waseda/" data-h="#bugrin-sns"><img src="assets/ppw/insta.png" alt="Instagram"></a><a data-n="https://x.com/PPwaseda" data-h="#bugrin-sns"><img src="assets/ppw/tw.png" alt="Twitter"></a><a data-n="https://jp.pinterest.com/preciousplasticwaseda" data-h="#bugrin-sns"><img src="assets/ppw/pin.png" alt="Pinterest"></a></div>
+  <a class="form-mock" href="contact.html"><div class="fm-top"></div><div class="fm-in"><b><span class="n">Precious Plastic Waseda お問い合わせフォーム</span><span class="h">バグりん ファンレター受付フォーム</span></b>
+    <p><span class="n">フォームを開く ＞</span><span class="h">いまはボクがフォームを食べちゃったので使えません。</span></p></div></a>
+</section>
+
+<div id="site-footer"></div>
+
+<!-- バグりんの説明 -->
+<div class="intro" id="intro"><div class="panel">
+  <img id="intro-img" src="assets/bugrin/doya.png" alt="バグりん">
+  <div class="talk"><div id="intro-text"></div><small id="intro-next">クリックで次へ ▶</small></div>
+</div></div>
+
+<!-- エンディング -->
+<div class="wipe" id="wipe"></div>
+<div class="done-toast" id="done-toast"><b>🔧 修理完了！</b><span>バグりんをごみ箱に捨てて、プレプラのサイトを取り戻しました。</span></div>
+<button type="button" class="mail-note" id="mail-note"><b>✉ 新着メッセージ（1）</b><span>差出人：ごみ箱</span></button>
+<div class="ending" id="ending"><div class="ending-in">
+  <div class="letter">
+    <div class="lt-head">✉ バグりんから手紙が届いています</div>
+    <p>まずは、サイトを勝手にのっとって、ごめんなさい。</p>
+    <p>たくさんロックをかけて、みんなを困らせちゃいました。</p>
+    <p>くやしいけど、みんなのチームワークにはかないませんでした。</p>
+    <p>ルールを守って、これからはいい子にします。</p>
+    <p>ねんのため言っておくと、ごみ箱の中はけっこう快適です。</p>
+    <p>…リサイクルされたら、くしになれるかな。</p>
+    <div class="lt-sign">バグりんより</div>
+  </div>
+  <button type="button" id="ending-close">とじる</button>
+</div></div>
+
+<script src="js/locks.js"></script>
+<script src="js/puzzles.js"></script>
+<script src="js/core.js"></script>
+<script src="js/fun.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

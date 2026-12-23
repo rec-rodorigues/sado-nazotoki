@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>修理手順書 | 早稲田大学 環境ロドリゲス Precious Plastic Waseda</title>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+  <h1 class="page-title">修理手順書</h1>
+  <p class="lead"><span class="n">サイトに不具合が起きたときの修理方法です。</span><span class="h">ちょっとだけ書き換えといた。ちょっとだけね。</span></p>
+  <div class="box doc" data-lock="0">
+    <div class="dh">Precious Plastic Waseda サイト 修理手順書　<span>第1版　Precious Plastic Waseda サイト管理係</span></div>
+
+    <!-- バグりんに書き換えられた手順書 -->
+    <div class="h">
+    <div class="st"><div class="no">★</div><div><h3>はじめに</h3>
+      <p>この手順書は、Precious Plastic Waseda の公式サイトに不具合が起きたときに、だれでも修理できるようにまとめたもの…らしいよ。サイトの一部が表示されない、文字がおかしい、知らない画像が出てくる（それ、ボクの自撮りね）、といったときは、あわてずにこの手順に従ってみな。修理は5人くらいで分担すると早く終わるんだって。ま、ムリだと思うけど。ぷぷっ</p></div></div>
+    <div class="st"><div class="no">1</div><div><h3>修理用画面をひらく</h3>
+      <p>ページの一番下にあるプレプラのマーク（ロゴ）を押すと、修理用画面がひらくよ。修理用画面は、サイトのどのページからでもひらけるんだ〜。閉じても、それまでのやりとりは消えないよ。べつに教えたくなかったけど。</p></div></div>
+    <div class="st"><div class="no">2</div><div><h3>ロックの状態を確認する</h3>
+      <p>修理用画面に <code>status</code> と入力して Enter キーを押すと、ロックの一覧と、それぞれが解除済みかどうかが出てくるよ。ぜーんぶ「未解除」だと思うけどね〜。</p></div></div>
+    <div class="st"><div class="no">3</div><div><h3>ロックの場所と問題を確認する</h3>
+      <p>ボクがいたずらした場所には「🔒 ロック」のマークがついてるよ。マークを押すと、そのロックを外すための問題が出てくる。一度ひらいた問題は、この手順書の下にまとまるんだ。親切でしょ？</p></div></div>
+    <div class="st"><div class="no">4</div><div><h3>ロックを解除する</h3>
+      <p><code>unlock</code> のあとに、ロック番号と解除キーをスペースで区切って入力するんだよ。（例：<code>unlock 3 かいじょきー</code>）当たったら、そのロックがかかってた部分が元にもどっちゃう。くやしい〜</p></div></div>
+    <div class="st"><div class="no">5</div><div><h3>解除キーのルール</h3>
+      <p>解除キーは、各問題の答えだよ。ひらがなで入力してね。空白や記号は入れなくてもいいよ。カタカナや漢字で入れても、ボクは知らないからね〜</p></div></div>
+    <div class="st"><div class="no">6</div><div><h3>注意事項</h3>
+      <p>同じロックで何度も続けてまちがえると、しばらく入力できなくなるよ。ボクが入力欄をかじっちゃうからね。それから、最後のロックは、ほかのロックを全部外したあとでないと解除できないよ。読んだら、下の「同意する」を押してね。押さないと始まらないよ〜</p>
+      <div class="agree" id="agree">
+        <label><input type="checkbox" id="agree-chk"> 上記の内容を確認し、同意する</label>
+        <div class="agree-btns"><button type="button" id="agree-yes">同意する</button><button type="button" id="agree-no" class="dodgy">同意しない</button></div>
+        <p class="agree-msg" id="agree-msg"></p>
+        <p class="agree-done">✓ 同意済み</p>
+      </div></div></div>
+    <div class="gated">
+    <div class="st"><div class="no">7</div><div><h3>はじめの解除キー</h3>
+      <p>修理を始める前に、まずこの手順書そのものにかかっているロック（ロック0）を外してください。ロック0の解除キーは「<span class="ink">しゅうりかいし</span>」です。ロック0を外すまで、ほかのロックは解除できません。</p></div></div>
+    <div class="st"><div class="no">8</div><div><h3>それでも直らないときは</h3>
+      <p>上の手順をぜんぶためしても直らなかったら、サイトに住みついている「なにか」のせいかもね〜。サイト管理係に連絡してみたら？ …返事が来ればいいけど。ぷぷっ</p></div></div>
+    </div>
+    </div>
+
+    <!-- もとの手順書（ロック0を外すと戻る） -->
+    <div class="n">
+    <div class="st"><div class="no">★</div><div><h3>はじめに</h3>
+      <p>この手順書は、Precious Plastic Waseda の公式サイトに不具合が起きたときに、だれでも修理できるようにまとめたものです。サイトの一部が表示されない、文字がおかしい、知らない画像が出てくる、といったときは、あわてずにこの手順に従ってください。修理は5人くらいで分担すると早く終わります。</p></div></div>
+    <div class="st"><div class="no">1</div><div><h3>修理用画面をひらく</h3>
+      <p>ページの一番下にあるプレプラのマーク（ロゴ）を押すと、修理用画面がひらきます。修理用画面は、サイトのどのページからでもひらけます。閉じても、それまでのやりとりは消えません。</p></div></div>
+    <div class="st"><div class="no">2</div><div><h3>ロックの状態を確認する</h3>
+      <p>修理用画面に <code>status</code> と入力して Enter キーを押すと、ロックの一覧と、それぞれが解除済みかどうかが表示されます。</p></div></div>
+    <div class="st"><div class="no">3</div><div><h3>ロックの場所と問題を確認する</h3>
+      <p>不具合が起きている場所には「🔒 ロック」のマークがついています。マークを押すと、そのロックを外すための問題が表示されます。一度ひらいた問題は、この手順書の下にまとめられます。</p></div></div>
+    <div class="st"><div class="no">4</div><div><h3>ロックを解除する</h3>
+      <p><code>unlock</code> のあとに、ロック番号と解除キーをスペースで区切って入力します。（例：<code>unlock 3 かいじょきー</code>）</p></div></div>
+    <div class="st"><div class="no">5</div><div><h3>解除キーのルール</h3>
+      <p>解除キーは、各問題の答えです。ひらがなで入力してください。空白や記号は入れなくてもかまいません。</p></div></div>
+    <div class="st"><div class="no">6</div><div><h3>注意事項</h3>
+      <p>同じロックで何度も続けてまちがえると、しばらく入力できなくなります。また、最後のロックは、ほかのロックを全部外したあとでないと解除できません。</p></div></div>
+    <div class="st"><div class="no">7</div><div><h3>それでも直らないときは</h3>
+      <p>サイト管理係までご連絡ください。</p></div></div>
+    </div>
+    <div class="stamp">改ざん済み♪</div>
+    <span class="lockmark">🔒 ロック0</span><span class="fixedmark">修理済み</span>
+  </div>
+  <section class="pz-list">
+    <h2 class="sec-title"><span class="n">確認した問題</span><span class="h">見つけた問題</span></h2>
+    <div id="pz-items"></div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="js/locks.js"></script>
+<script src="js/puzzles.js"></script>
+<script src="js/core.js"></script>
+<script src="js/fun.js"></script>
+<script src="js/manual.js"></script>
+</body>
+</html>
